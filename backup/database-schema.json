@@ -1,0 +1,1392 @@
+{
+  "tables": {
+    "_hv_kai_knowledge": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "embedding",
+          "type": "vector",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "metadata",
+          "type": "jsonb",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "_hv_kai_knowledge_emb_idx",
+          "unique": false,
+          "columns": [
+            "embedding"
+          ]
+        },
+        {
+          "name": "_hv_kai_knowledge_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "deepx_runs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "mode",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_type",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target_label",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "request",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "deepx_runs_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "generated_apps": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "html",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "generated_apps_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_agent_jobs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "worker_no",
+          "type": "integer",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "task_type",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'queued'::text"
+        },
+        {
+          "name": "result_summary",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "attempts",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_agent_jobs_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_agent_response_cache": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "question",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": false,
+          "default": "'HAxBRO'::text"
+        },
+        {
+          "name": "verification_status",
+          "type": "text",
+          "nullable": false,
+          "default": "'unverified'::text"
+        },
+        {
+          "name": "sources",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_agent_cache_user_created_idx",
+          "unique": false,
+          "columns": [
+            "user_id",
+            "created_at"
+          ]
+        },
+        {
+          "name": "haxbro_agent_response_cache_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_astra_usage": {
+      "columns": [
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "window_started_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "request_count",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_astra_usage_pkey",
+          "unique": true,
+          "columns": [
+            "username"
+          ]
+        }
+      ]
+    },
+    "haxbro_chat_analytics": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "mode",
+          "type": "text",
+          "nullable": false,
+          "default": "'normal'::text"
+        },
+        {
+          "name": "knowledge_source",
+          "type": "text",
+          "nullable": false,
+          "default": "'none'::text"
+        },
+        {
+          "name": "provider",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "model",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "response_ms",
+          "type": "integer",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "success",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_chat_analytics_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_chat_messages": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "thread_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "sender_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "recipient_id",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "body",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_chat_messages_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_chat_threads": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "user_a",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "user_b",
+          "type": "uuid",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_chat_threads_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "haxbro_chat_threads_user_a_user_b_key",
+          "unique": true,
+          "columns": [
+            "user_a",
+            "user_b"
+          ]
+        }
+      ]
+    },
+    "haxbro_complaints": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": false,
+          "default": "'anonymous'::text"
+        },
+        {
+          "name": "message",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "priority",
+          "type": "text",
+          "nullable": false,
+          "default": "'low'::text"
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": false,
+          "default": "'feedback'::text"
+        },
+        {
+          "name": "signals",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'new'::text"
+        },
+        {
+          "name": "triage",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "resolution",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "resolved_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_complaints_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "haxbro_complaints_queue_idx",
+          "unique": false,
+          "columns": [
+            "status",
+            "created_at",
+            "priority"
+          ]
+        }
+      ]
+    },
+    "haxbro_generated_apps": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "files",
+          "type": "jsonb",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_generated_apps_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_knowledge_bridge_logs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "target",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "ok",
+          "type": "boolean",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "detail",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_knowledge_bridge_logs_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_knowledge_jobs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "target",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "category",
+          "type": "text",
+          "nullable": false,
+          "default": "'general'::text"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'queued'::text"
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "source_url",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "result",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_knowledge_jobs_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_knowledge_workers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "worker_key",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'virtual'::text"
+        },
+        {
+          "name": "jobs_completed",
+          "type": "integer",
+          "nullable": false,
+          "default": "0"
+        },
+        {
+          "name": "last_heartbeat",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_knowledge_workers_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "haxbro_knowledge_workers_worker_key_key",
+          "unique": true,
+          "columns": [
+            "worker_key"
+          ]
+        }
+      ]
+    },
+    "haxbro_marketing_campaigns": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "target_videos",
+          "type": "integer",
+          "nullable": false,
+          "default": "20"
+        },
+        {
+          "name": "target_views",
+          "type": "integer",
+          "nullable": false,
+          "default": "40000"
+        },
+        {
+          "name": "start_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_marketing_campaigns_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_pro_codes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "code",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "reward",
+          "type": "text",
+          "nullable": false,
+          "default": "'HAxBRO PRO'::text"
+        },
+        {
+          "name": "redeemed_by",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "redeemed_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_pro_codes_code_key",
+          "unique": true,
+          "columns": [
+            "code"
+          ]
+        },
+        {
+          "name": "haxbro_pro_codes_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "haxbro_public_traffic": {
+      "columns": [
+        {
+          "name": "visitor_key",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "visit_date",
+          "type": "date",
+          "nullable": false,
+          "default": "CURRENT_DATE"
+        },
+        {
+          "name": "path",
+          "type": "text",
+          "nullable": false,
+          "default": "'/'::text"
+        },
+        {
+          "name": "last_seen",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_public_traffic_date_idx",
+          "unique": false,
+          "columns": [
+            "visit_date"
+          ]
+        },
+        {
+          "name": "haxbro_public_traffic_last_seen_idx",
+          "unique": false,
+          "columns": [
+            "last_seen"
+          ]
+        },
+        {
+          "name": "haxbro_public_traffic_visitor_day_path_uidx",
+          "unique": true,
+          "columns": [
+            "visitor_key",
+            "visit_date",
+            "path"
+          ]
+        }
+      ]
+    },
+    "haxbro_users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "username_key",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "chat_token_hash",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "last_seen_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "haxbro_users_chat_token_hash_key",
+          "unique": true,
+          "columns": [
+            "chat_token_hash"
+          ]
+        },
+        {
+          "name": "haxbro_users_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "haxbro_users_username_key_key",
+          "unique": true,
+          "columns": [
+            "username_key"
+          ]
+        }
+      ]
+    },
+    "kai51_runtime_events": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "username",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "request_id",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "event_type",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "payload",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'{}'::jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "kai51_runtime_events_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "kai_training_examples": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "pack_slug",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "response_contract",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "capability",
+          "type": "text",
+          "nullable": false,
+          "default": "'general'::text"
+        },
+        {
+          "name": "tags",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "weight",
+          "type": "numeric",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "nullable": false,
+          "default": "true"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "kai_training_examples_capability_idx",
+          "unique": false,
+          "columns": [
+            "capability",
+            "enabled"
+          ]
+        },
+        {
+          "name": "kai_training_examples_pack_idx",
+          "unique": false,
+          "columns": [
+            "pack_slug",
+            "enabled"
+          ]
+        },
+        {
+          "name": "kai_training_examples_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "kai_training_packs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "nullable": false,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "name": "slug",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "version",
+          "type": "integer",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "status",
+          "type": "text",
+          "nullable": false,
+          "default": "'active'::text"
+        },
+        {
+          "name": "rules",
+          "type": "jsonb",
+          "nullable": false,
+          "default": "'[]'::jsonb"
+        },
+        {
+          "name": "checksum",
+          "type": "text",
+          "nullable": false,
+          "default": "''::text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "kai_training_packs_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        },
+        {
+          "name": "kai_training_packs_slug_key",
+          "unique": true,
+          "columns": [
+            "slug"
+          ]
+        }
+      ]
+    },
+    "kai_training_sync_state": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "pack_slug",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "pack_version",
+          "type": "integer",
+          "nullable": false,
+          "default": "1"
+        },
+        {
+          "name": "checksum",
+          "type": "text",
+          "nullable": false,
+          "default": "''::text"
+        },
+        {
+          "name": "model_identity",
+          "type": "text",
+          "nullable": false,
+          "default": "'KAI 51 / SmolLM2-360M-Instruct'::text"
+        },
+        {
+          "name": "source",
+          "type": "text",
+          "nullable": false,
+          "default": "'HATCHABLE'::text"
+        },
+        {
+          "name": "last_synced_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        }
+      ],
+      "indexes": [
+        {
+          "name": "kai_training_sync_state_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "netlify_oauth_sessions": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "state",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "access_token",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "netlify_oauth_sessions_pkey",
+          "unique": true,
+          "columns": [
+            "session_id"
+          ]
+        },
+        {
+          "name": "netlify_oauth_sessions_state_key",
+          "unique": true,
+          "columns": [
+            "state"
+          ]
+        }
+      ]
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "email",
+          "type": "text",
+          "nullable": false,
+          "default": null
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "email_verified_at",
+          "type": "timestamp with time zone",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "image",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "hatchable_user_id",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "nullable": false,
+          "default": "now()"
+        },
+        {
+          "name": "google_sub",
+          "type": "text",
+          "nullable": true,
+          "default": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_email_idx",
+          "unique": false,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_email_key",
+          "unique": true,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "users_google_sub_idx",
+          "unique": true,
+          "columns": [
+            "google_sub"
+          ]
+        },
+        {
+          "name": "users_hatchable_user_id_key",
+          "unique": true,
+          "columns": [
+            "hatchable_user_id"
+          ]
+        },
+        {
+          "name": "users_pkey",
+          "unique": true,
+          "columns": [
+            "id"
+          ]
+        }
+      ]
+    }
+  }
+}
