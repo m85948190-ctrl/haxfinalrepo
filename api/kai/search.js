@@ -270,7 +270,7 @@ async function bingRenderedSearch(bingQuery){
   try{
     const result=await Promise.race([
       browser.session(async page=>{
-        await page.goto("https://www.bing.com/search?q="+encodeURIComponent(query));
+        await page.goto("https://www.bing.com/search?q="+encodeURIComponent(bingQuery),{waitUntil:"domcontentloaded"});
         try{await page.waitForSelector("li.b_algo h2 a",{timeout:3500})}catch{}
         return await page.evaluate(()=>{
           const rows=Array.from(document.querySelectorAll("#b_results li.b_algo, li.b_algo")).slice(0,10).map(item=>{
@@ -341,6 +341,20 @@ export default async function(req,res){
         engine:"Bing Search AI Overview",
         readStatus:"bing-ai-overview"
       });
+    }
+    // Browser-assisted retrieval can be unavailable in some hosted sessions.
+    // Fall back to the direct Bing HTML/RSS transport before reporting no evidence.
+    if(!searched.links.length||!searched.links.some(row=>clean(row.text||"",1400).length>40)){
+      const rssRows=await Promise.race([(async()=>{
+        try{
+          const response=await fetch("https://www.bing.com/search?format=rss&q="+encodeURIComponent(bingQuery),{headers:{accept:"application/rss+xml, application/xml, text/xml","user-agent":"Mozilla/5.0 (compatible; HAxBRO-Search/1.0)"}});
+          if(!response.ok)return [];
+          const xml=await response.text(),items=xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi)||[];
+          const decode=value=>String(value||"").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&apos;|&#39;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+          return items.slice(0,8).map(item=>({title:decode((item.match(/<title>([\s\S]*?)<\/title>/i)||[])[1])||"Search result",url:decode((item.match(/<link>([\s\S]*?)<\/link>/i)||[])[1]),text:decode((item.match(/<description>([\s\S]*?)<\/description>/i)||[])[1]),engine:"Bing Search RSS"})).filter(row=>/^https?:\/\//i.test(row.url));
+        }catch{return []}
+      })(),new Promise(resolve=>setTimeout(()=>resolve([]),7000))]);
+      if(rssRows.length){searched.links=rssRows;searched.engine="Bing Search RSS";searched.engines={bingRSS:searched.links.length};}
     }
     const wiki=[];
     const links=searched.links||[];

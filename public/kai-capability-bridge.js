@@ -35,7 +35,7 @@
     const hasLanguage=/\b(?:html|python|javascript|typescript|css|sql|bash)\b/i.test(t);
     const isProject=/\b(?:full website|web app|web application|multi.?file|complete project|dashboard|storefront|e.?commerce|game|game engine|backend|database|authentication)\b/i.test(t);
     const isConcept=/\b(?:what is|what does|explain|teach me|learn|how does|how do)\b/i.test(t);
-    return hasAction&&hasLanguage&&!isProject&&!isConcept&&/\b(?:simple|basic|small|single|example|snippet|page|file|script|program|function|form)\b/i.test(t);
+    return hasAction&&hasLanguage&&!isProject&&!isConcept&&/\b(?:simple|basic|small|single|example|snippet|page|file|script|program|function|form|html|python|javascript|typescript|css|sql|bash)\b/i.test(t);
   }
   function isCodeWritingRequest(q){
     const t=String(q||"").trim();
@@ -326,11 +326,11 @@
     });
     const answer=String(generated?.response||generated?.text||generated||"").trim();
     if(!answer)throw new Error("KAI returned an empty local response.");
-    return {response:answer,provider:"Qwen3-0.6B · local KAI",model:"Qwen3-0.6B",local:true,localModel:true,toolsUsed:[],streamed:true};
+    return {response:answer,provider:"HAxBRO AI",model:"HAxBRO AI",local:true,localModel:true,toolsUsed:[],streamed:true};
   }
   async function unified(prompt,history=[],hooks={},options={}){return agent(prompt,history,hooks,options)}
   async function appMaker(prompt,history=[],hooks={},options={}){
-    const q=clean(prompt,1800);
+    const q=clean(prompt,4000);
     if(!q)throw new Error("Describe the application to build.");
     return agent(q,history,hooks,{...options,requiredTool:"code_writer"});
   }

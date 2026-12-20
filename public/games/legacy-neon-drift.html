@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05050b">
+<title>NEON DRIFT RACER — HAxBRO Games</title>
+<link rel="stylesheet" href="/games/games.css?v=2">
+</head>
+<body>
+<div class="game-shell">
+<header class="topbar"><a class="back" href="/app/?guest=1">← HAxBRO</a><div class="brand"><span class="brand-mark">H</span><span>HAxBRO <b>GAMES</b></span></div><span class="online"><i></i> NEON GRID ONLINE</span></header>
+<main class="menu" id="menu">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">HAxBRO ORIGINAL · 3D ARCADE RACING</div><h1>NEON<br><em>DRIFT RACER</em></h1><p>Own the midnight highway. Thread through traffic, collect energy cores and push your machine beyond the redline.</p>
+<div class="actions"><button id="startBtn" class="primary">ENTER THE GRID <span>↗</span></button><button id="howBtn" class="secondary">HOW TO PLAY</button></div>
+<div class="records"><div><small>PERSONAL BEST</small><b id="bestScore">0</b></div><div><small>ENERGY CORES</small><b id="bankedCores">0</b></div><div><small>DRIVE CLASS</small><b>NX-01</b></div></div>
+</div>
+<div class="hero-visual" aria-label="Neon racing car"><div class="sun"></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="visual-road"><i></i><i></i><i></i></div><div class="visual-car"><div class="vc-glow"></div><div class="vc-body"></div><div class="vc-glass"></div><div class="vc-wing"></div><b class="wheel w1"></b><b class="wheel w2"></b><b class="wheel w3"></b><b class="wheel w4"></b><i class="lamp l1"></i><i class="lamp l2"></i></div><span class="visual-code">NX / 01 — NIGHT SPEC</span><span class="visual-speed">300 <small>KM/H</small></span></div>
+</section>
+<section class="how" id="how"><div><b>01 / STEER</b><span>← → or A / D</span></div><div><b>02 / ACCELERATE</b><span>↑ / W / touch GO</span></div><div><b>03 / BRAKE</b><span>↓ / S / touch BRAKE</span></div><div><b>04 / SURVIVE</b><span>Avoid traffic · collect cores</span></div></section>
+</main>
+</div>
+<section id="race" class="race" hidden>
+<canvas id="world" aria-label="Neon Drift Racer 3D game"></canvas>
+<div class="hud"><button id="exitBtn" class="hud-exit" aria-label="Exit race">×</button><div><small>SPEED</small><b id="speed">000</b><em>KM/H</em></div><div><small>DISTANCE</small><b id="distance">0</b><em>M</em></div><div><small>SCORE</small><b id="score">0</b></div><div><small>ENERGY</small><b id="cores">0</b></div><div class="health"><small>HULL</small><b id="hull">100%</b><i><span id="hullBar"></span></i></div><button id="pauseBtn" class="pause">Ⅱ</button></div>
+<div id="countdown" class="countdown" hidden>3</div>
+<div id="raceMessage" class="race-message" hidden><b>PAUSED</b><span>Take a breath. The grid is waiting.</span><button id="resumeBtn" class="primary">RESUME RACE</button></div>
+<div class="touch"><button data-control="left" aria-label="Steer left">‹</button><div><button data-control="brake">BRAKE</button><button data-control="gas" class="gas">GO</button></div><button data-control="right" aria-label="Steer right">›</button></div>
+<div class="race-foot"><span>NEON GRID // ENDLESS RUN</span><span>ESC TO EXIT · P TO PAUSE</span></div>
+</section>
+<section id="result" class="result" hidden><div class="result-card"><div class="eyebrow">RUN COMPLETE</div><h2 id="resultTitle">NICE RUN.</h2><p id="resultText">The city remembers your line.</p><div class="result-stats"><div><small>SCORE</small><b id="finalScore">0</b></div><div><small>CORES</small><b id="finalCores">0</b></div><div><small>DISTANCE</small><b id="finalDistance">0 M</b></div></div><button id="againBtn" class="primary">RACE AGAIN ↗</button><button id="menuBtn" class="secondary">BACK TO GARAGE</button></div></section>
+<script defer src="/vendor/three.min.js?v=1"></script>
+<script defer src="/games/games.js?v=2"></script>
+</body></html>

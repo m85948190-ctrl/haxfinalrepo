@@ -14,13 +14,13 @@ function validateJavaScript(source){
   catch(error){return {ok:false,validated:true,detail:String(error?.message||error)};}
 }
 function balanced(source,open,close){
-  let depth=0,quote="",escape=false,lineComment=false,blockComment=false;
+  let depth=0,quote="",escape=false,blockComment=false;
   for(let i=0;i<source.length;i++){
     const c=source[i],n=source[i+1];
-    if(lineComment){if(c==="\n")lineComment=false;continue;}
+
     if(blockComment){if(c==="*"&&n==="/"){blockComment=false;i++;}continue;}
     if(quote){if(escape){escape=false;continue;}if(c==="\\"){escape=true;continue;}if(c===quote)quote="";continue;}
-    if(c==="/"&&n==="/"){lineComment=true;i++;continue;}
+
     if(c==="/"&&n==="*"){blockComment=true;i++;continue;}
     if(c==="'"||c==='"'||c==="\x60"){quote=c;continue;}
     if(c===open)depth++;
@@ -56,6 +56,7 @@ export default async function(req,res){
   const hasHtml=files.some(f=>/\.html?$/i.test(f.path));
   const hasPython=files.some(f=>/\.py$/i.test(f.path));
   const hasJs=files.some(f=>/\.(?:js|mjs|cjs|jsx|ts|tsx)$/i.test(f.path));
+  const hasInlineJs=files.some(f=>/\.html?$/i.test(f.path)&&/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script\s*>/i.test(f.content));
   // Restrict the one-file TSX contract to explicit component requests, not full React applications with upload features.
   const reactIntent=/\breact\s+(?:typescript\s+)?component\b|\btsx\s+component\b|\bsingle\s+(?:react\s+)?component\b/i.test(request);
   const reactUploadIntent=reactIntent&&/\bfile.?upload\b|\bupload\b/i.test(request);
@@ -68,7 +69,7 @@ export default async function(req,res){
   }
   if(webIntent&&!hasHtml)return res.status(422).json({ok:false,error:"This request is for a website/web app, but no HTML entry file was generated."});
   if(pythonIntent&&!hasPython)return res.status(422).json({ok:false,error:"This request requires Python source, but no .py file was generated."});
-  if(jsIntent&&!hasJs)return res.status(422).json({ok:false,error:"This request requires JavaScript/TypeScript source, but no matching source file was generated."});
+  if(jsIntent&&!hasJs&&!hasInlineJs)return res.status(422).json({ok:false,error:"This request requires JavaScript/TypeScript source, but no external .js file or inline HTML script was generated."});
   if(!hasHtml&&!hasPython&&!hasJs&&!files.some(f=>/\.(?:java|kt|go|rs|rb|php|cs|cpp|c|swift|sql|sh|yaml|yml|json|md)$/i.test(f.path))){
     return res.status(422).json({ok:false,error:"No recognizable source, configuration, or project file was generated."});
   }
@@ -82,6 +83,21 @@ export default async function(req,res){
     const html=htmlFile?.content||"";
     checks.push({name:"HTML document structure",ok:/<html\b/i.test(html)&&/<\/html\s*>/i.test(html)&&/<body\b/i.test(html),detail:"Basic document structure check."});
     if(/<meta\b[^>]*name=["']viewport["']/i.test(html)===false)warnings.push("No responsive viewport meta tag was found.");
+    const inlineScripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)].filter(match=>{
+      if(/\bsrc\s*=/.test(match[1]))return false;
+      const type=(match[1].match(/\btype\s*=\s*["\']([^"\']+)["\']/i)?.[1]||"").toLowerCase();
+      return !type||["module","text/javascript","application/javascript","text/ecmascript","application/ecmascript"].includes(type);
+    });
+    inlineScripts.forEach((match,index)=>{
+      if(!match[2].trim())return;
+      const result=validateJavaScript(match[2]);
+      checks.push({name:"Inline JavaScript · "+htmlFile.path+"#script"+(index+1),ok:result.ok,detail:result.detail});
+    });
+    const inlineStyles=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style\s*>/gi)];
+    inlineStyles.forEach((match,index)=>{
+      const ok=balanced(match[1],"{","}");
+      checks.push({name:"Inline CSS · "+htmlFile.path+"#style"+(index+1),ok,detail:ok?"CSS braces are balanced.":"Unbalanced inline CSS braces detected."});
+    });
     for(const ref of [...html.matchAll(/(?:src|href)=["']([^"'#]+)["']/gi)].map(m=>m[1])){
       if(/^(?:https?:|data:|mailto:|tel:|#|\/\/)/i.test(ref))continue;
       const target=ref.split(/[?#]/)[0].replace(/^\.\//,"");

@@ -124,3 +124,47 @@
 .static-publish-section .upload-dropzone small{color:#8097ad}.static-publish-section .upload-file-list{border-color:rgba(62,193,255,.22);background:rgba(4,12,22,.8)}.static-publish-section .upload-deploy-actions span{color:#9eb4c8}
 .static-publish-section .upload-deploy-actions button{background:linear-gradient(100deg,#28cfff,#6c8dff);border:1px solid #66dcff;color:#061321;box-shadow:0 0 18px rgba(0,190,255,.22);font-weight:800}.static-publish-section .upload-deploy-actions button:hover:not(:disabled){filter:brightness(1.1);box-shadow:0 0 24px rgba(0,190,255,.34)}
 @media(max-width:650px){.maker-section-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}.maker-tab{white-space:normal;padding:11px 8px;font-size:11px}.static-publish-section .upload-deploy-card{padding:16px}.static-publish-section .upload-deploy-copy h2{font-size:21px}}
+/* HAxBRO premium monochrome finish + reliable mobile navigation */
+.shell{background:radial-gradient(circle at 65% 18%,rgba(255,255,255,.045),transparent 36%),#050505}
+.mark{border-color:#666;background:linear-gradient(145deg,#222,#090909);box-shadow:none}
+.signal i,.pulse{background:#eee;box-shadow:0 0 10px rgba(255,255,255,.28)}
+.hero h1 em{background:linear-gradient(90deg,#fff,#c7c7c7,#888);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scene{background:radial-gradient(circle at center,rgba(255,255,255,.06),transparent 58%),#070707}
+.scene.kai-active:before{color:#eee;border-color:rgba(255,255,255,.2);box-shadow:0 0 20px rgba(255,255,255,.08)}
+.scene.kai-active .scene-label span{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.3)}
+.build{background:linear-gradient(135deg,#fff,#c9c9c9);color:#080808;box-shadow:none}
+.build:hover{box-shadow:0 10px 28px rgba(255,255,255,.1)}
+.status.busy .status-dot{background:#eee;box-shadow:0 0 10px rgba(255,255,255,.35)}
+.publish-badge{color:#eee;border-color:#555;background:#151515}
+.live-link{border-color:#444;background:#101010}
+.live-link a{color:#eee}
+.modify-card{border-color:#444;background:linear-gradient(145deg,#141414,#090909)}
+.modify-row input{background:#080808;border-color:#444}
+.modify-row button{border-color:#777;background:#1a1a1a;color:#fff}
+.stage.active{color:#fff}.stage.active i{background:#eee;border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.45)}
+.stage.done i{background:#888;border-color:#aaa;box-shadow:none}
+.maker-tab.active{color:#080808;border-color:#fff;background:#eee;box-shadow:none}
+.static-publish-section .upload-deploy-card{border-color:#444;background:linear-gradient(145deg,#121212,#080808);box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.static-publish-section .upload-deploy-copy .eyebrow{color:#aaa}
+.static-publish-section .upload-dropzone{border-color:#666;background:#101010;box-shadow:none}
+.static-publish-section .upload-dropzone:hover,.static-publish-section .upload-dropzone.dragover,.static-publish-section .upload-dropzone:focus{border-color:#eee;background:#171717;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.static-publish-section .upload-file-art{background:#171717;border-color:#555;color:#eee;box-shadow:none}
+.static-publish-section .upload-pickers button{border-color:#555;background:#191919;color:#eee}
+.static-publish-section .upload-pickers button:hover{border-color:#aaa;background:#242424;box-shadow:none}
+.static-publish-section .upload-deploy-actions button{background:#eee;border-color:#eee;color:#080808;box-shadow:none}
+.static-publish-section .upload-deploy-actions button:hover:not(:disabled){filter:none;background:#fff;box-shadow:none}
+.top-right .back-to-chat{display:inline-flex;align-items:center;justify-content:center;border:1px solid #555;border-radius:9px;padding:9px 12px;color:#f2f2f2;background:#111;white-space:nowrap;font-size:11px}
+.top-right .back-to-chat:hover{border-color:#aaa;background:#1a1a1a;color:#fff}
+@media(max-width:900px){.top-right a{display:inline-flex!important}.top-right{gap:8px}.top-right .back-to-chat{font-size:10px;padding:8px 9px}.top{padding:0 12px}.brand{gap:8px}.brand strong{font-size:10px}.brand small{font-size:8px}}
+@media(max-width:400px){.top-right .signal{display:none}.top-right .back-to-chat{font-size:9px;padding:7px 8px}.top{height:64px}.workspace{min-height:calc(100vh - 64px)}}
+/* App Maker canvas must remain a single continuous dark surface on desktop and mobile. */
+html,body,.shell,.workspace,.builder,.maker-section,.static-publish-section{background-color:#050505!important;color:#eee}html,body,.shell{width:100%;max-width:100%;overflow-x:hidden}.builder{min-width:0}.preview iframe{background:#080808!important}.live-preview,.preview,.files,.maker-side-panel,.prompt-card,.agent-activity,.live-build{background-color:#090909!important;border-color:#333!important}.result,.live-workspace{min-width:0}.maker-section-tabs{background:#090909!important;border-color:#333!important}.maker-tab{color:#aaa!important}.maker-tab.active{background:#eee!important;color:#080808!important;border-color:#eee!important}
+/* FULL-WIDTH APPLICATION PREVIEW — keep source and agent tools out of the live canvas */
+.preview-mode .live-workspace{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+.preview-mode .live-preview{width:100%!important;max-width:none!important;min-width:0!important;border-radius:16px}
+.preview-mode .live-preview iframe{display:block;width:100%;height:min(78vh,1000px)!important;min-height:520px;border:0;background:#090909!important;color-scheme:dark}
+.preview-mode .maker-side-panel,.preview-mode .artifact-row{display:none!important}
+.preview-mode .preview-head{height:48px;padding:0 16px}
+.preview-mode .preview-head>span{font-size:10px;letter-spacing:.13em}
+.preview-mode .live-link{padding:12px 16px}
+@media(max-width:700px){.preview-mode .live-preview iframe{height:76vh!important;min-height:420px}.preview-mode .live-preview{border-radius:12px}}

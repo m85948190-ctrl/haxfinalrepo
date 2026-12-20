@@ -19,7 +19,7 @@ function ensure(){
  const buildPane=document.createElement("div");buildPane.id="haxbroBuildPane";buildPane.className="haxbro-mode-pane";buildPane.append(buildFrame);
  searchHost=document.createElement("div");searchHost.id="haxbroSearchPane";searchHost.className="haxbro-mode-pane haxbro-search-pane";
  stage.append(buildPane,searchHost);
- buildFrame.addEventListener("load",()=>{try{const d=buildFrame.contentDocument;const a=d.querySelector(".top-right a");if(a)a.remove();d.documentElement.classList.add("haxbro-embedded-maker")}catch{}});
+ buildFrame.loading="eager";buildFrame.addEventListener("load",()=>{try{const d=buildFrame.contentDocument;const a=d.querySelector(".top-right a.back-to-chat")||d.querySelector(".top-right a");if(a){a.textContent="← Back to HAxBRO Chat";a.href="/app/";a.setAttribute("aria-label","Back to HAxBRO Chat");a.addEventListener("click",e=>{e.preventDefault();try{window.parent.HAxBROUnifiedModes?.switchMode("ask")}catch{window.parent.location.href="/app/"}} ,true)}d.documentElement.classList.add("haxbro-embedded-maker")}catch{}});
  window.HAxBROUnifiedModes={switchMode,mode:()=>mode,buildFrame};
  return true;
 }

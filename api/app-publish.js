@@ -41,12 +41,13 @@ function inline(files) {
   });
   const htmlFile = byPath.get("index.html") || byPath.get("index.htm") || files.find((file) => /\.html?$/i.test(file.path));
   if (!htmlFile) return null;
+  const htmlBase = htmlFile.path.split("/").slice(0, -1).join("/");
   let html = new TextDecoder().decode(htmlFile.bytes);
   const cssFiles = files.filter((file) => /\.css$/i.test(file.path));
   const jsFiles = files.filter((file) => /\.(?:m?js)$/i.test(file.path));
   let usedCss = new Set();
   html = html.replace(/<link\b[^>]*href=["']([^"']+\.css(?:\?[^"']*)?)["'][^>]*>/gi, (tag, href) => {
-    const asset = findAsset("", href);
+    const asset = findAsset(htmlBase, href);
     if (!asset) return tag;
     usedCss.add(asset.path);
     return "<style>" + rewriteCss(new TextDecoder().decode(asset.bytes), asset.path).replace(/<\/style/gi, "<\\/style") + "</style>";
@@ -55,7 +56,7 @@ function inline(files) {
   if (extraCss) html = html.replace(/<\/head>/i, "<style>" + extraCss.replace(/<\/style/gi, "<\\/style") + "</style></head>");
   let usedJs = new Set();
   html = html.replace(/<script\b([^>]*?)src=["']([^"']+\.m?js(?:\?[^"']*)?)["']([^>]*)>\s*<\/script>/gi, (tag, before, src, after) => {
-    const asset = findAsset("", src);
+    const asset = findAsset(htmlBase, src);
     if (!asset) return tag;
     usedJs.add(asset.path);
     const type = /\btype=["']module["']/i.test(before + after) ? ' type="module"' : "";
@@ -64,7 +65,7 @@ function inline(files) {
   const extraJs = jsFiles.filter((file) => !usedJs.has(file.path)).map((file) => new TextDecoder().decode(file.bytes)).join("\n");
   if (extraJs) html = html.replace(/<\/body>/i, "<script>" + extraJs.replace(/<\/script/gi, "<\\/script") + "</script></body>");
   html = html.replace(/\b(src|poster|href)=["']([^"']+)["']/gi, (whole, attr, ref) => {
-    const asset = findAsset("", ref);
+    const asset = findAsset(htmlBase, ref);
     if (!asset || /\.css(?:\?|$)/i.test(ref) || /\.m?js(?:\?|$)/i.test(ref) || /\.html?(?:\?|$)/i.test(ref)) return whole;
     return attr + '="' + dataUrl(asset) + '"';
   });

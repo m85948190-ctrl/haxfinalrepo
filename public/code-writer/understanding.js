@@ -82,7 +82,7 @@ function detectLanguage(raw,selected){
 }
 function classify(q){
  const scores={store:0,crm:0,tracker:0,dashboard:0,portfolio:0,landing:0,python:0};
- if(/\b(calculator|arithmetic calculator|math tool|task manager|task list|file organizer|organize files|sort files)\b/.test(q))return {type:"python",scores,evidence:{python:["recognized local Python utility"]},reason:"recognized Python utility"};
+ if(/\b(calculator|arithmetic calculator|math tool|task manager|task list|file organizer|organize files|sort files)\b/.test(q)&&!(/\b(html|css|javascript|typescript|web app|web application|browser app|dashboard|productivity dashboard|responsive)\b/.test(q)))return {type:"python",scores,evidence:{python:["recognized local Python utility"]},reason:"recognized Python utility"};
  const evidence={};
  for(const [type,terms] of TYPE_RULES){
   evidence[type]=terms.filter(term=>q.includes(term));
@@ -93,6 +93,7 @@ function classify(q){
  if(/\b(school|student|attendance|college|university)\b/.test(q)&&/\b(management system|portal|software|app|application)\b/.test(q))return {type:"custom",scores,evidence,reason:"education records workflow"};
  if(/\b(inventory|stock|warehouse)\b/.test(q)&&/\b(management|tracker|system|app|application)\b/.test(q))return {type:"custom",scores,evidence,reason:"inventory records workflow"};
  if(/\b(employee|staff|hr|human resources)\b/.test(q)&&/\b(management|directory|system|app|application)\b/.test(q))return {type:"custom",scores,evidence,reason:"people records workflow"};
+ if(/\bcalculator\b/.test(q)&&/\b(dashboard|productivity)\b/.test(q))scores.dashboard+=12;
  let type=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
  if(!type||scores[type]===0)type=null;
  return {type,scores,evidence,reason:type?"weighted phrase match":"no supported product architecture matched"};
@@ -124,10 +125,10 @@ function parse(request,opts){
  const isRecordWorkflow=projectType==="custom"&&entities.length>0&&actions.length>0;
  const supportedPython=/\b(calculator|arithmetic|math tool|calculate|to.?do|task list|task manager|organize.*files|file organizer|sort.*files|password generator|generate passwords|secure password|json formatter|format json|pretty.?print json|validate json|json validator|csv analyzer|analyze csv|analyse csv|csv summary|inspect csv)\b/.test(q);
  const supportedWeb=["store","crm","tracker","dashboard","portfolio","landing"].includes(projectType)||isRecordWorkflow;
- const supportedLanguage=lang.value===null||lang.value==="python"||lang.value==="html";
+ const supportedLanguage=lang.value===null||["python","html","javascript","typescript"].includes(lang.value);
  const generationSupported=!asksAI&&!asksBackend&&!asksExternal&&supportedLanguage&&(
    lang.value==="python"?supportedPython:
-   lang.value==="html"?supportedWeb:
+   ["html","javascript","typescript"].includes(lang.value)?supportedWeb:
    lang.value===null?(supportedPython||supportedWeb):false
  );
  const unsupportedOrUnverified=[];

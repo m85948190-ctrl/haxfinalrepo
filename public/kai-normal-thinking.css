@@ -147,3 +147,29 @@
 .kai-activity-row{animation:kaiRowLive .32s cubic-bezier(.2,.8,.2,1) both!important}
 @media(max-width:700px){.kai-activity-head{align-items:flex-start!important;flex-direction:column!important;gap:8px!important}}
 @media(prefers-reduced-motion:reduce){.kai-activity:before,.kai-activity-head,.kai-thinking-pill:after,.kai-thinking-pill-dot,.kai-activity-list:after,.kai-activity-row,.kai-activity-row.kai-activity-running:after{animation:none!important;transition:none!important}}
+
+/* HAxBRO thinking v2: restrained monochrome motion, with real search-engine marks. */
+.kai-activity{position:relative!important;width:min(650px,calc(100% - 28px))!important;margin:8px 0 14px 48px!important;padding:2px 0 0!important}
+.kai-activity:before{background:linear-gradient(90deg,transparent,rgba(18,25,32,.24),rgba(18,25,32,.06),transparent)!important;height:1px!important;opacity:1!important}
+.kai-thinking-pill{min-width:178px!important;height:34px!important;border:1px solid rgba(20,28,36,.13)!important;background:rgba(255,255,255,.92)!important;box-shadow:0 5px 18px rgba(15,23,32,.055)!important}
+.kai-thinking-pill-dot{background:#20262c!important;box-shadow:0 0 0 3px rgba(20,28,36,.07)!important;animation:kaiQuietPulse 1.7s ease-in-out infinite!important}
+.kai-thinking-pill-label{color:#48525c!important;letter-spacing:.105em!important}
+.kai-thinking-pill:after{background:linear-gradient(90deg,transparent,rgba(30,38,46,.10),transparent)!important;animation:kaiQuietSheen 3.2s ease-in-out infinite!important}
+.kai-activity-list{gap:7px!important}
+.kai-activity-row[data-activity-provider],.kai-activity-row[data-activity-key="bing-search"]{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;align-items:center!important;column-gap:9px!important;min-height:27px!important;padding:2px 0!important}
+.kai-activity-row[data-activity-provider] .kai-activity-icon,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-icon{position:relative!important;grid-column:1!important;grid-row:1!important;display:grid!important;width:22px!important;height:22px!important;flex:0 0 22px!important;place-items:center!important;border:1px solid rgba(20,28,36,.09)!important;border-radius:7px!important;background:#fff!important;box-shadow:0 2px 8px rgba(15,23,32,.045)!important;overflow:hidden!important}
+.kai-activity-row[data-activity-provider] .kai-activity-icon img,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-icon img{display:block!important;width:15px!important;height:15px!important;object-fit:contain!important}
+.kai-activity-row[data-activity-provider] .kai-activity-copy,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-copy{grid-column:2!important;grid-row:1!important}
+.kai-activity-row[data-activity-provider] .kai-activity-copy>span,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-copy>span{font-size:12px!important;font-weight:650!important;color:#303942!important}
+.kai-activity-row[data-activity-provider] .kai-activity-copy small,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-copy small{padding:0!important;font-size:10px!important;color:#7b858e!important}
+.kai-activity-row[data-activity-provider] .kai-activity-copy small:before,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-copy small:before{display:none!important}
+.kai-activity-row[data-activity-provider]:after,.kai-activity-row[data-activity-key="bing-search"]:after{display:none!important}
+.kai-activity-row[data-activity-key="bing-search"].kai-activity-running .kai-activity-icon:after{content:'';position:absolute;inset:-3px;border:1.5px solid rgba(30,38,46,.45);border-right-color:transparent;border-radius:9px;animation:kaiProviderSpin .9s linear infinite}
+.kai-activity-row[data-activity-provider] .kai-activity-state,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-state{display:none!important}
+.kai-activity-row[data-activity-provider]{opacity:1!important}
+.kai-activity-row[data-activity-provider] .kai-activity-icon{transform:translateZ(0)}
+@keyframes kaiQuietPulse{0%,100%{opacity:.48;transform:scale(.82)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes kaiQuietSheen{0%,100%{transform:translateX(-160%)}50%{transform:translateX(260%)}}
+@keyframes kaiProviderSpin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.kai-activity{margin-left:42px!important}.kai-activity-row[data-activity-provider],.kai-activity-row[data-activity-key="bing-search"]{grid-template-columns:22px minmax(0,1fr)!important}.kai-activity-row[data-activity-provider] .kai-activity-icon,.kai-activity-row[data-activity-key="bing-search"] .kai-activity-icon{width:20px!important;height:20px!important}}
+@media(prefers-reduced-motion:reduce){.kai-thinking-pill-dot,.kai-thinking-pill:after,.kai-activity-row[data-activity-key="bing-search"].kai-activity-running .kai-activity-icon:after{animation:none!important}}

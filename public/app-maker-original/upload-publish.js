@@ -30,6 +30,29 @@
     const ext = path.split(".").pop().toLowerCase();
     return ["html","htm","css","js","mjs","json","txt","svg","xml","webmanifest","md","csv","yaml","yml","toml","map","sql"].includes(ext);
   };
+  function normalizePaths(items) {
+    if (!items.length) return items;
+    const first = items[0].path.split("/")[0];
+    if (first && items.every(item => item.path.startsWith(first + "/"))) {
+      for (const item of items) item.path = item.path.slice(first.length + 1);
+    }
+    let home = items.find(item => /^index\.html?$/i.test(item.path));
+    if (!home) home = items.find(item => /\.html?$/i.test(item.path));
+    if (home) {
+      const oldPath = home.path;
+      const base = oldPath.includes("/") ? oldPath.slice(0, oldPath.lastIndexOf("/")) : "";
+      if (base) {
+        let html = new TextDecoder().decode(home.bytes);
+        html = html.replace(/\b(src|href|poster)=(['"])(?!https?:|\/\/|data:|#|\/)([^'"]+)\2/gi,
+          (whole, attr, quote, ref) => attr + "=" + quote + base + "/" + ref + quote);
+        home.bytes = new TextEncoder().encode(html);
+      }
+      home.path = "index.html";
+      items = items.filter(item => item !== home);
+      items.unshift(home);
+    }
+    return items;
+  }
   async function unpackZip(file) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -78,7 +101,7 @@
   async function readFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length) return [];
-    if (files.length === 1 && files[0].name.toLowerCase().endsWith(".zip")) return unpackZip(files[0]);
+    if (files.length === 1 && files[0].name.toLowerCase().endsWith(".zip")) return normalizePaths(await unpackZip(files[0]));
     if (files.length > 100) throw new Error("Choose no more than 100 files.");
     let total = 0;
     const output = [];
@@ -89,14 +112,7 @@
       if (total > MAX_BYTES) throw new Error("Project exceeds the 6 MB upload limit.");
       output.push({ path, bytes });
     }
-    const hasRootIndex = output.some((x) => x.path.toLowerCase() === "index.html");
-    if (!hasRootIndex && output.length) {
-      const root = output[0].path.split("/")[0];
-      if (root && output.every((x) => x.path.startsWith(root + "/"))) {
-        for (const item of output) item.path = item.path.slice(root.length + 1);
-      }
-    }
-    return output;
+    return normalizePaths(output);
   }
   function display(items) {
     entries = items;
@@ -142,7 +158,7 @@
         if (isText(item.path)) return { path: item.path, content: new TextDecoder().decode(item.bytes) };
         return { path: item.path, contentBase64: toBase64(item.bytes) };
       });
-      const response = await fetch("/api/public-deploy", {
+      const response = await fetch("/api/app-publish", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ name: "haxbro-upload", files })

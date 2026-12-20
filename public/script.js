@@ -1,5 +1,5 @@
 /* Temporary research-focus override removed; normal HAxBRO workspace is active. */
-const $=s=>document.querySelector(s),messages=$('#messages'),input=$('#promptInput');const activeModelName='Qwen3-0.6B';
+const $=s=>document.querySelector(s),messages=$('#messages'),input=$('#promptInput');const activeModelName='HAxBRO AI';
 let kaiImageWorker=null,kaiImageRequestId=0;const kaiImagePending=new Map();
 function getKaiImageWorker(){
   if(kaiImageWorker)return kaiImageWorker;
@@ -58,12 +58,44 @@ async function admin69ExternalHandoff(command){
 function resize(){if(!input)return;input.style.height='auto';input.style.height=Math.min(input.scrollHeight,180)+'px'}function setKaiMode(){kaiMode='deep'}
 function esc(v){const d=document.createElement('div');d.textContent=String(v??'');return d.innerHTML}
 function renderRich(text){
- const raw=String(text??""),fence=String.fromCharCode(96).repeat(3),blocks=[];
- const pattern=new RegExp(fence+"([a-zA-Z0-9_+.-]*)[ \\t]*\\n([\\s\\S]*?)"+fence,"g");
- let marked=raw.replace(pattern,(_,lang,code)=>{const index=blocks.length;blocks.push({lang:(lang||"text").toLowerCase(),code:String(code||"").replace(/\n$/,"")});return "@@HAxBRO_CODE_"+index+"@@";});
+ const raw=String(text??""),fence=String.fromCharCode(96).repeat(3),blocks=[];let marked=raw;
+ const pattern=/```([a-zA-Z0-9_+.-]*)[ \t]*\r?\n([\s\S]*?)\r?\n?```/g;
+ if(!blocks.length&&!raw.includes(fence)){
+  const lower=raw.toLowerCase(),doctype=lower.indexOf("<!doctype html"),htmlTag=lower.indexOf("<html");
+  let htmlStart=doctype;
+  if(htmlStart<0)htmlStart=htmlTag;
+  if(htmlStart<0){
+   const tags=["div","section","article","header","footer","nav","form","table","button","h1","h2","h3","h4","h5","h6","p","main","body","head"];
+   const fragment=lower.search(/<(?:head|body|main|div|section|article|header|footer|nav|form|table|button|h[1-6]|p)\b/);
+   if(fragment>=0&&tags.some(tag=>lower.slice(fragment).includes("</"+tag+">")))htmlStart=fragment;
+  }
+  if(htmlStart>=0){const closeAt=lower.lastIndexOf("</html>"),htmlEnd=closeAt>=htmlStart?closeAt+7:raw.length;blocks.push({lang:"html",code:raw.slice(htmlStart,htmlEnd).trim()});marked=raw.slice(0,htmlStart)+"@@HAxBRO_CODE_0@@"+raw.slice(htmlEnd);}
+ }
+ marked=marked.replace(pattern,(_,lang,code)=>{const index=blocks.length;blocks.push({lang:(lang||"text").toLowerCase(),code:String(code||"").replace(/\n$/,"")});return "@@HAxBRO_CODE_"+index+"@@";});
  if(!blocks.length&&/^\s*(?:<!doctype html>|<html\b|(?:from\s+\w+\s+import\s|import\s+\w|def\s+\w+\s*\(|function\s+\w+\s*\(|const\s+\w+\s*=|SELECT\s+))/i.test(raw)){
   const lang=/^\s*(?:<!doctype html>|<html\b)/i.test(raw)?"html":/^\s*(?:from\s+\w+\s+import|import\s+\w|def\s+\w+)/i.test(raw)?"python":/^\s*SELECT\s+/i.test(raw)?"sql":"javascript";
   blocks.push({lang,code:raw.trim()});marked="@@HAxBRO_CODE_0@@";
+ }
+ if(!blocks.length){
+  const lines=raw.replace(/\r/g,"").split("\n"),label=(lines[0]||"").trim().toLowerCase().replace(/:$/,"");
+  const firstCode=lines.slice(1).find(line=>line.trim())||"";
+  const codeLead=/^(?:#!.*python|from\s+[\w.]+\s+import\s+|import\s+[\w., ]+|async\s+def\s+\w+\s*\(|def\s+\w+\s*\(|class\s+\w+\s*(?:\(|:)|@\w+|if\s+__name__\s*==|print\s*\(|for\s+\w+\s+in\s+.+:|while\s+.+:|try\s*:|with\s+.+\s+as\s+\w+\s*:)/i;
+  if(/^(?:css|scss|sass|less)$/.test(label)&&/^(?::root\s*\{|[.#@][\w-]|[\w*-]+\s*\{)/.test(firstCode.trim())){
+   let end=lines.length;
+   const cssLine=/^(?:\s*(?:[.#@][\w-][^;]*\{|[\w*-]+\s*:\s*[^;]+;?|\}|\s*\*|\/\*.*\*\/)|\s*)$/;
+   for(let i=1;i<lines.length-1;i++)if(!lines[i].trim()&&!cssLine.test(lines[i+1])){end=i;break;}
+   const code=lines.slice(1,end).join("\n").trim(),tail=lines.slice(end).join("\n").trim();
+   if(code){blocks.push({lang:label,code});marked="@@HAxBRO_CODE_0@@"+(tail?"\n\n"+tail:"");}
+  }
+  if(!blocks.length&&/^(?:python|py)$/.test(label)&&codeLead.test(firstCode.trim())){
+   let end=lines.length;
+   for(let i=1;i<lines.length-1;i++)if(!lines[i].trim()&&lines[i+1].trim()&&!/^(?:[ \t]|#|import\b|from\b|def\b|class\b|if\b|elif\b|else\s*:|for\b|while\b|try\s*:|except\b|finally\s*:|with\b|return\b|raise\b|pass\b|break\b|continue\b|print\s*\(|[\w.]+\s*=)/.test(lines[i+1])){end=i;break;}
+   const code=lines.slice(1,end).join("\n").trim(),tail=lines.slice(end).join("\n").trim();
+   if(code){blocks.push({lang:"python",code});marked="@@HAxBRO_CODE_0@@"+(tail?"\n\n"+tail:"");}
+  }
+  const source=raw.trim(),first=source.split(String.fromCharCode(10)).find(line=>line.trim())||"";
+  const python=/^(?:#!.*python|(?:from\s+[\w.]+\s+import\s+|import\s+[\w., ]+|async\s+def\s+\w+\s*\(|def\s+\w+\s*\(|class\s+\w+\s*(?:\(|:)|@\w+|if\s+__name__\s*==|print\s*\(|for\s+\w+\s+in\s+.+:|while\s+.+:|try\s*:|with\s+.+\s+as\s+\w+\s*:))/i.test(first);
+  if(python){blocks.push({lang:"python",code:source});marked="@@HAxBRO_CODE_0@@";}
  }
  let plain=esc(marked).replace(/\n/g,"<br>");
  plain=plain.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener" class="hax-file-link">$1 ↗</a>');
@@ -71,12 +103,12 @@ function renderRich(text){
  plain=plain.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
  if(blocks.length&&!document.getElementById("haxbro-code-style")){
   const style=document.createElement("style");style.id="haxbro-code-style";
-  style.textContent=".hax-code-wrap{margin:14px 0;border:1px solid #344252;border-radius:13px;overflow:hidden;background:#0d1117;color:#e6edf3;max-width:100%}.hax-code-bar{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#171d26;border-bottom:1px solid #344252;font:700 10px/1.2 system-ui;letter-spacing:.08em}.hax-code-brand{color:#f4f7fa}.hax-code-lang{margin-right:auto;color:#9daab8}.hax-code-bar button{border:1px solid #566575;border-radius:7px;background:#222d39;color:#fff;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.hax-code{margin:0;padding:15px;overflow:auto;max-height:520px;white-space:pre;tab-size:2;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6edf3}.hax-code code{font:inherit}.hax-html-preview{display:block;width:100%;height:420px;border:0;border-top:1px solid #344252;background:white}.hax-html-preview[hidden]{display:none}";
+  style.textContent=".hax-code-wrap{margin:14px 0;border:1px solid #344252;border-radius:13px;overflow:hidden;background:#0d1117;color:#e6edf3;max-width:100%}.hax-code-bar{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#171d26;border-bottom:1px solid #344252;font:700 10px/1.2 system-ui;letter-spacing:.08em}.hax-code-brand{color:#f4f7fa}.hax-code-lang{margin-right:auto;color:#9daab8}.hax-code-bar button{border:1px solid #566575;border-radius:7px;background:#222d39;color:#fff;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.hax-code{margin:0;padding:15px;overflow:auto;max-height:520px;white-space:pre;tab-size:2;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#e6edf3}.hax-code code{font:inherit;color:#fff!important;-webkit-text-fill-color:#fff!important}.hax-code,.hax-code *{color:#fff!important;-webkit-text-fill-color:#fff!important}.hax-html-preview{display:block;width:100%;height:420px;border:0;border-top:1px solid #344252;background:white}.hax-html-preview[hidden]{display:none}";
   document.head.appendChild(style);
  }
  return plain.replace(/@@HAxBRO_CODE_(\d+)@@/g,(_,n)=>{
   const item=blocks[Number(n)];if(!item)return "";
-  const id="code_"+uid(),lang=item.lang,html=lang==="html"||lang==="htm";
+  const id="code_"+uid(),lang=item.lang,html=lang==="html"||lang==="htm"||/^\s*(?:<!doctype\s+html|<html\b|<head\b|<body\b)/i.test(item.code);
   return '<div class="hax-code-wrap"><div class="hax-code-bar"><strong class="hax-code-brand">HAxBRO CODE</strong><span class="hax-code-lang">'+esc(lang.toUpperCase())+'</span><button type="button" data-copy-code="'+id+'">COPY CODE</button>'+(html?' <button type="button" data-preview-html="'+id+'">PREVIEW</button>':"")+'</div><pre class="hax-code"><code id="'+id+'">'+esc(item.code)+'</code></pre>'+(html?'<iframe class="hax-html-preview" id="preview_'+id+'" sandbox="allow-scripts" hidden></iframe>':"")+'</div>';
  });
 }
@@ -89,9 +121,13 @@ function bindRichControls(scope){
   if(!copied){const field=document.createElement("textarea");field.value=value;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();try{copied=document.execCommand("copy")}catch{}field.remove();}
   const previous=button.textContent;button.textContent=copied?"COPIED ✓":"SELECT CODE";setTimeout(()=>button.textContent=previous,1400);
  });
- scope.querySelectorAll("[data-preview-html]").forEach(button=>button.onclick=()=>{
-  const id=button.dataset.previewHtml,code=document.getElementById(id),frame=document.getElementById("preview_"+id);
-  if(!code||!frame)return;frame.hidden=!frame.hidden;if(!frame.hidden)frame.srcdoc=code.textContent||"";
+ scope.querySelectorAll("[data-preview-html]").forEach(button=>button.onclick=e=>{
+  e.preventDefault();e.stopPropagation();
+  const wrap=button.closest(".hax-code-wrap");if(!wrap)return;
+  const code=wrap.querySelector("pre.hax-code code"),frame=wrap.querySelector("iframe.hax-html-preview");if(!code||!frame)return;
+  const opening=frame.hidden;
+  if(opening){frame.srcdoc=code.textContent||"<!doctype html><html><body></body></html>";frame.hidden=false;frame.setAttribute("aria-label","HTML code preview");button.textContent="HIDE PREVIEW";button.setAttribute("aria-expanded","true");}
+  else{frame.hidden=true;frame.removeAttribute("srcdoc");button.textContent="PREVIEW";button.setAttribute("aria-expanded","false");}
  });
 }
 function kaiSpeechLocale(text){
@@ -126,7 +162,7 @@ function speakHaxbroText(text,button){
  window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(cleanText); u.lang=kaiSpeechLocale(cleanText); const voice=pickKaiFemaleVoice(u.lang); if(voice)u.voice=voice; u.rate=0.96; u.pitch=1.08; u.volume=1;
  if(button){button.textContent='STOP';u.onend=()=>button.textContent='SPEAK';u.onerror=()=>button.textContent='SPEAK'} window.speechSynthesis.speak(u);
 }
-function addMessage(text,who='bot',saveIt=true,sources=[],researchMeta={}){if(!messages)return;if(!document.getElementById('kai-source-results-style')){const style=document.createElement('style');style.id='kai-source-results-style';style.textContent='.kai-source-results{margin:12px 0 6px;padding:12px 14px;border:1px solid rgba(80,130,180,.22);border-radius:14px;background:rgba(100,150,200,.055)}.kai-source-results-head{font-size:11px;font-weight:800;letter-spacing:.09em;margin-bottom:8px;color:var(--text-secondary,#58708a)}.kai-source-result{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid rgba(100,130,180,.14)}.kai-source-result a{font-size:13px;font-weight:650;color:var(--accent,#168bd2);text-decoration:none}.kai-source-result a:hover{text-decoration:underline}.kai-source-result small{font-size:10px;opacity:.7;overflow-wrap:anywhere}.kai-source-empty{font-size:12px;opacity:.72;padding:5px 0}';document.head.appendChild(style)}const wrap=document.createElement('div');const isUser=who==='user';wrap.className='message '+(isUser?'user-msg':'bot-msg')+(overdrive?' admin-chat-msg':'');const avatar=isUser?'<span>U</span>':(overdrive?'<span class="kai-chat-avatar">K</span>':'<img src="/logo-symbol.svg?v=218" alt="HAxBRO">');wrap.innerHTML='<div class="avatar message-avatar">'+avatar+'</div><div class="message-body"><div class="bubble message-copy">'+(isUser?esc(text).replace(/\n/g,'<br>'):renderRich(text))+'</div></div>';messages.appendChild(wrap);if(!isUser){bindRichControls(wrap);const body=wrap.querySelector('.message-body');const items=Array.isArray(sources)?sources.filter(s=>s&&s.url&&/^https?:\/\//i.test(String(s.url))):[];if(items.length||researchMeta?.attempted){const panel=document.createElement('section');panel.className='kai-source-results';const head=document.createElement('div');head.className='kai-source-results-head';head.textContent='SOURCES & LIVE RESULTS · '+items.length+(researchMeta?.engines?.length?' · '+researchMeta.engines.join(' + '):'');panel.appendChild(head);if(!items.length){const empty=document.createElement('div');empty.className='kai-source-empty';empty.textContent='No readable source results were returned for this search.';panel.appendChild(empty)}items.forEach((s,i)=>{const row=document.createElement('article');row.className='kai-source-result';const link=document.createElement('a');link.href=s.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+(i+1)+'] '+String(s.title||s.source||'Source').slice(0,180);const meta=document.createElement('small');meta.textContent=[s.source||'Web',s.readStatus||'retrieved',(()=>{try{return new URL(s.url).hostname}catch{return ''}})()].filter(Boolean).join(' · ');const snippet=document.createElement('small');snippet.className='kai-source-snippet';snippet.textContent=String(s.text||'').slice(0,260);if(s.text)row.append(link,meta,snippet);else row.append(link,meta);panel.appendChild(row)});body.appendChild(panel)}const speak=document.createElement('button');speak.type='button';speak.className='kai-speak-btn';speak.textContent='SPEAK';speak.setAttribute('aria-label','Speak this answer');speak.onclick=()=>speakHaxbroText(text,speak);body?.appendChild(speak)}if(saveIt){const c=active();if(c){c.items.push({who,text,sources:Array.isArray(sources)?sources:[],researchMeta:researchMeta||{}});c.updated=Date.now();save();renderHistory()}}messages.scrollTop=messages.scrollHeight}
+function addMessage(text,who='bot',saveIt=true,sources=[],researchMeta={}){if(!messages)return;if(!document.getElementById('kai-source-results-style')){const style=document.createElement('style');style.id='kai-source-results-style';style.textContent='.kai-source-results{margin:12px 0 6px;padding:12px 14px;border:1px solid rgba(80,130,180,.22);border-radius:14px;background:rgba(100,150,200,.055)}.kai-source-results-head{font-size:11px;font-weight:800;letter-spacing:.09em;margin-bottom:8px;color:var(--text-secondary,#58708a)}.kai-source-result{display:flex;flex-direction:column;gap:3px;padding:8px 0;border-top:1px solid rgba(100,130,180,.14)}.kai-source-result a{font-size:13px;font-weight:650;color:var(--accent,#168bd2);text-decoration:none}.kai-source-result a:hover{text-decoration:underline}.kai-source-result small{font-size:10px;opacity:.7;overflow-wrap:anywhere}.kai-source-empty{font-size:12px;opacity:.72;padding:5px 0}';document.head.appendChild(style)}const wrap=document.createElement('div');const isUser=who==='user';wrap.className='message '+(isUser?'user-msg':'bot-msg')+(overdrive?' admin-chat-msg':'');const avatar=isUser?'<span>U</span>':(overdrive?'<span class="kai-chat-avatar">K</span>':'<img src="/logo-symbol.svg?v=218" alt="HAxBRO">');wrap.innerHTML='<div class="avatar message-avatar">'+avatar+'</div><div class="message-body"><div class="bubble message-copy">'+(isUser?esc(text).replace(/\n/g,'<br>'):renderRich(text))+'</div></div>';messages.appendChild(wrap);if(!isUser){bindRichControls(wrap);const body=wrap.querySelector('.message-body');if(researchMeta?.previewUrl&&String(researchMeta.previewUrl).startsWith('https://')){const preview=document.createElement('figure');preview.className='haxbro-site-preview';preview.style.cssText='margin:12px 0 4px;border:1px solid rgba(100,130,160,.28);border-radius:14px;overflow:hidden;background:#fff';const label=document.createElement('figcaption');label.textContent='WEBSITE PREVIEW · '+String(researchMeta.previewTitle||'PAGE CAPTURED').slice(0,100);label.style.cssText='padding:9px 12px;font:700 10px/1.4 system-ui;letter-spacing:.09em;color:#334155;background:#f4f6f8';const link=document.createElement('a');link.href=researchMeta.siteUrl||researchMeta.previewUrl;link.target='_blank';link.rel='noopener noreferrer';const image=document.createElement('img');image.src=researchMeta.previewUrl;image.alt='Rendered website preview';image.loading='lazy';image.style.cssText='display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#fff';link.appendChild(image);preview.append(label,link);body.appendChild(preview)}const items=Array.isArray(sources)?sources.filter(s=>s&&s.url&&/^https?:\/\//i.test(String(s.url))):[];if(items.length||researchMeta?.attempted){const panel=document.createElement('section');panel.className='kai-source-results';const head=document.createElement('div');head.className='kai-source-results-head';head.textContent='SOURCES & LIVE RESULTS · '+items.length+' · HAxBRO AI';panel.appendChild(head);if(!items.length){const empty=document.createElement('div');empty.className='kai-source-empty';empty.textContent='No readable source results were returned for this search.';panel.appendChild(empty)}items.forEach((s,i)=>{const row=document.createElement('article');row.className='kai-source-result';const link=document.createElement('a');link.href=s.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+(i+1)+'] '+String(s.title||s.source||'Source').slice(0,180);const meta=document.createElement('small');meta.textContent=[s.source||'Web',s.readStatus||'retrieved',(()=>{try{return new URL(s.url).hostname}catch{return ''}})()].filter(Boolean).join(' · ');const snippet=document.createElement('small');snippet.className='kai-source-snippet';snippet.textContent=String(s.text||'').slice(0,260);if(s.text)row.append(link,meta,snippet);else row.append(link,meta);panel.appendChild(row)});body.appendChild(panel)}const speak=document.createElement('button');speak.type='button';speak.className='kai-speak-btn';speak.textContent='SPEAK';speak.setAttribute('aria-label','Speak this answer');speak.onclick=()=>speakHaxbroText(text,speak);body?.appendChild(speak)}if(saveIt){const c=active();if(c){c.items.push({who,text,sources:Array.isArray(sources)?sources:[],researchMeta:researchMeta||{}});c.updated=Date.now();save();renderHistory()}}messages.scrollTop=messages.scrollHeight}
 function ensureChat(){if(!current||!active()){newChat()}}
 function getKaiMemory(){try{const a=JSON.parse(localStorage.getItem('haxbro_kai_memory_notes')||'[]');return Array.isArray(a)?a.slice(-12):[]}catch(e){return[]}}
 function updateKaiMemory(text){try{const a=getKaiMemory();a.push({text:String(text||'').slice(0,900),at:Date.now()});localStorage.setItem('haxbro_kai_memory_notes',JSON.stringify(a.slice(-12)))}catch(e){}}
@@ -177,15 +213,27 @@ function kaiSourceIcon(step){
 function kaiActivityResearch(steps){
  if(!thinkingBubble||!Array.isArray(steps)||!steps.length)return;
  const list=thinkingBubble.querySelector('.kai-activity-list');if(!list)return;
- const seen=new Set();
- steps.slice(0,20).forEach(step=>{
+ const groups=new Map();
+ steps.slice(0,30).forEach(step=>{
    const obj=typeof step==='string'?{title:step}:step||{};
-   const source=String(obj.source||'Web');
-   const url=String(obj.url||obj.link||'');
-   const label=source==='Google Web'?'Google · web search':source==='Bing Web'||source==='Web'?'Bing · web search':source==='Wikipedia'?'Wikipedia · knowledge':source==='Data Commons'?'Data Commons · public data':(obj.label||obj.title||'Web source checked');
-   const detail=obj.title||obj.status||(url?'source returned by research':'research step completed');
-   const key=url||source+'|'+label;if(seen.has(key))return;seen.add(key);
-   list.appendChild(kaiActivityRow(label,detail,kaiSourceIcon(obj),'done',key));
+   const source=String(obj.source||obj.engine||obj.provider||'Web');
+   const probe=(source+' '+String(obj.url||obj.link||'')).toLowerCase();
+   const id=/google/.test(probe)?'google':/bing/.test(probe)?'bing':/wikipedia/.test(probe)?'wikipedia':/data commons/.test(probe)?'datacommons':'web';
+   const label=id==='google'?'Google Search':id==='bing'?'Bing Search':id==='wikipedia'?'Wikipedia':'Web Search';
+   if(!groups.has(id))groups.set(id,{id,label,items:[]});
+   groups.get(id).items.push(obj);
+ });
+ groups.forEach(group=>{
+   const urls=group.items.map(x=>String(x.url||x.link||'')).filter(Boolean);
+   const hosts=[...new Set(urls.map(url=>kaiHostFromUrl(url)).filter(Boolean))].slice(0,3);
+   const detail=group.items.length+' result'+(group.items.length===1?'':'s')+(hosts.length?' · '+hosts.join(' · '):' · provider results received');
+   const icon=group.id==='google'?'https://www.google.com/favicon.ico':group.id==='bing'?'https://www.bing.com/sa/simg/favicon-2x.ico':kaiSourceIcon(group.items[0]||{});
+   const key='provider-'+group.id;
+   const existing=kaiActivityFind(key);
+   if(existing){kaiActivitySet(key,'done',detail);return;}
+   const row=kaiActivityRow(group.label,detail,icon,'done',key);
+   row.dataset.activityProvider=group.id;
+   list.appendChild(row);
  });
  requestAnimationFrame(()=>requestAnimationFrame(()=>list.scrollTo({top:list.scrollHeight,behavior:'smooth'})));
 }
@@ -252,8 +300,8 @@ async function runChatTool(intent,value){if(intent==='media'){openPanel?.('media
   }else if(result?.response||result?.text){addMessage(String(result.response||result.text),'bot')}
   else throw new Error('Code Writer finished without returning source files.');
   return true;
-}if(intent==='file-pptx'||intent==='file-pdf'||intent==='file-zip'){const type=intent==='file-pptx'?'pptx':intent==='file-pdf'?'pdf':'zip';let contentData=null;try{const bridge=window.HAxBROKaiCapabilityBridge;if(bridge?.workspace){const instruction=type==='pdf'?'Return ONLY valid JSON with string fields title and body. Create a complete, polished document.':type==='pptx'?'Return ONLY valid JSON with string title and slides array. Create a professional presentation with 4-8 slides; each slide has title and body strings.':'Return ONLY valid JSON with string name and files array. Create a useful ZIP bundle; each file has path and content strings.';const turn=await Promise.race([bridge.workspace('You are HAxBRO File Creator using the browser-local KAI 51 neural runtime. '+instruction+'\n\nUSER REQUEST:\n'+value,active()?.items?.slice(-12)||[],{onStage:(stage,detail)=>kaiActivityStep(stage,'KAI 51 · '+String(stage||'working').toUpperCase(),detail||'','running')}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('KAI File Maker content generation timed out')),330000))]);let raw=String(turn?.response||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{contentData=JSON.parse(raw)}catch{const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a){try{contentData=JSON.parse(raw.slice(a,b+1))}catch{contentData=null}}}}}catch(e){console.warn('KAI File Maker content synthesis unavailable; starter fallback may be used',e)}const r=await fetch('/api/file-create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:value,type,contentData})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||'File creation failed');const note=d.fallback?'⚠️ Starter file created because KAI content generation did not finish.':'✅ File content generated by KAI 51 LOCAL.';addMessage(note+'\n\n[DOWNLOAD '+String(d.name||'FILE')+']('+String(d.downloadUrl||d.url||'')+')','bot');return true}if(intent==='app'){const history=active()?.items?.slice(-12)||[];if(!window.HAxBROKaiCapabilityBridge?.appMaker)throw new Error('KAI 51 capability bridge is not loaded');const d=await window.HAxBROKaiCapabilityBridge.appMaker(value,history,{onStage:(stage,detail)=>kaiActivityStep(stage,'KAI 51 · '+String(stage).toUpperCase(),detail||'','running')});const files=Array.isArray(d.files)?d.files:[];let reply='🚀 App built directly in chat with KAI 51 LOCAL + GITHUB: **'+String(d.name||'HAxBRO App')+'**\n\nFiles: '+files.map(f=>f.path).join(', ');const index=files.find(f=>f.path==='index.html')||files[0];if(index?.content)reply+='\n\n```html\n'+index.content+'\n```';addMessage(reply,'bot');return true}return false}
-chatIntent=function(text){const t=String(text||'').trim();const lower=t.toLowerCase();/* App Maker must be an explicit user command, never inferred from incidental words inside pasted conversations, quotes, roasts, or normal discussion. */const explicitApp=/\b(?:make|build|create|develop|design|generate)\s+(?:me\s+)?(?:an?\s+)?(?:app|application|web\s*app|web\s*application|website|site|dashboard|portal|platform|tool|system|saas|pwa|mobile\s+app|desktop\s+app|game|chat\s+app|ai\s+(?:app|assistant|agent|bot|tool|website|system))\b/i;const explicitApp2=/\b(?:make|build|create|generate)\s+(?:an?\s+)?(?:ai|assistant|agent|bot|system|product)\b/i;const explicitMakeAI=/^\s*(?:please\s+)?make\s+ai\s*$/i;const explicitTurn=/\bturn\s+(?:this|that|it)\s+into\s+(?:an?\s+)?(?:app|application|website|web\s*app|dashboard|tool|game)\b/i;const explicitLaunch=/\b(?:launch|deploy|publish|ship)\s+(?:my|this|the)\s+(?:app|application|website|web\s*app|project|site)\b/i;if(/\b(powerpoint|pptx|ppt|presentation|slide deck|slides)\b/i.test(lower))return'file-pptx';if(/\b(?:write|make|create|generate|build|show|give|produce|debug|fix|review|explain)\b[\s\S]{0,120}\b(?:code|program|script|html|css|javascript|typescript|python|sql|bash|react|function|class|api|algorithm)\b/i.test(t)||/\b(?:python|javascript|typescript|html|css|sql|bash|react)\b[\s\S]{0,80}\b(?:code|program|script|function|class)\b/i.test(t))return'code';if(/^(?:please\s+)?(?:make|create|generate|write|build)\b[\s\S]*\b(?:pdf|document|doc|report|resume|letter|worksheet)\b/i.test(t))return'file-pdf';if(/^(?:please\s+)?(?:make|create|generate|build)\b[\s\S]*\b(?:zip|bundle)\b/i.test(t))return'file-zip';if(explicitApp.test(t)||explicitApp2.test(t)||explicitMakeAI.test(t)||explicitTurn.test(t)||explicitLaunch.test(t))return'app';if(/^(?:please\s+)?(?:convert|transcode)\b[\s\S]*\b(?:youtube|mp4|mp3|audio|video|media)\b/i.test(t))return'media';return'chat'};
+}if(intent==='file-pptx'||intent==='file-pdf'||intent==='file-zip'||intent==='file-text'){const type=intent==='file-pptx'?'pptx':intent==='file-pdf'?'pdf':intent==='file-zip'?'zip':'text';let contentData=null;const mobileFileClient=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(/Macintosh/i.test(navigator.userAgent||'')&&Number(navigator.maxTouchPoints||0)>1);try{const bridge=window.HAxBROKaiCapabilityBridge;if(!mobileFileClient&&bridge?.workspace){const instruction=type==='text'?'Return ONLY valid JSON with string fields name, extension and content. Create the actual requested source/text file, not an explanation.':type==='pdf'?'Return ONLY valid JSON with string fields title and body. Create a complete, polished document.':type==='pptx'?'Return ONLY valid JSON with string title and slides array. Create a professional presentation with 4-8 slides; each slide has title and body strings.':'Return ONLY valid JSON with string name and files array. Create a useful ZIP bundle; each file has path and content strings.';const turn=await Promise.race([bridge.workspace('You are HAxBRO File Creator using the browser-local KAI 51 neural runtime. '+instruction+'\n\nUSER REQUEST:\n'+value,active()?.items?.slice(-12)||[],{onStage:(stage,detail)=>kaiActivityStep(stage,'KAI 51 · '+String(stage||'working').toUpperCase(),detail||'','running')}),new Promise((_,reject)=>setTimeout(()=>reject(new Error('KAI File Maker content generation timed out')),330000))]);let raw=String(turn?.response||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{contentData=JSON.parse(raw)}catch{const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a){try{contentData=JSON.parse(raw.slice(a,b+1))}catch{contentData=null}}}}}catch(e){console.warn('KAI File Maker content synthesis unavailable',e)}if(!contentData&&mobileFileClient){const schema=type==='pdf'?'JSON only: {"title":"...","body":"complete document body"}.':type==='pptx'?'JSON only: {"title":"...","slides":[{"title":"...","body":"..."}]}.':type==='zip'?'JSON only: {"name":"...","files":[{"path":"relative/file.ext","content":"complete content"}]}.':'JSON only: {"name":"file.ext","extension":"txt|md|json|html|css|js|py|csv|xml|yaml|sh","content":"complete file content"}.';const promptForProvider='Create the requested downloadable artifact. '+schema+' Return valid JSON only, with no Markdown fences and no explanation. Do not use placeholders. USER REQUEST: '+value;const rr=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:promptForProvider,history:active()?.items?.slice(-8)||[]})});const rd=await rr.json().catch(()=>({}));const raw=String(rd.answerContext?.find(x=>x?.response)?.response||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');try{const x=JSON.parse(raw);if(type==='pdf'&&x.title&&x.body)contentData=x;else if(type==='pptx'&&Array.isArray(x.slides)&&x.slides.length)contentData=x;else if(type==='zip'&&Array.isArray(x.files)&&x.files.length)contentData=x;else if(type==='text'&&x.name&&x.extension&&typeof x.content==='string')contentData=x;}catch{const a=raw.indexOf('{'),b=raw.lastIndexOf('}');if(a>=0&&b>a){try{const x=JSON.parse(raw.slice(a,b+1));if(type==='pdf'&&x.title&&x.body)contentData=x;else if(type==='pptx'&&Array.isArray(x.slides)&&x.slides.length)contentData=x;else if(type==='zip'&&Array.isArray(x.files)&&x.files.length)contentData=x;else if(type==='text'&&x.name&&x.extension&&typeof x.content==='string')contentData=x;}catch{}}}}const valid=type==='pdf'?!!(contentData?.title&&contentData?.body):type==='pptx'?Array.isArray(contentData?.slides)&&contentData.slides.length>0:type==='zip'?Array.isArray(contentData?.files)&&contentData.files.length>0:!!(contentData?.name&&contentData?.extension&&typeof contentData?.content==='string'&&contentData.content.length);if(!valid)throw new Error('The file generator did not return complete file content. No placeholder was created.');const r=await fetch('/api/file-create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:value,type,contentData})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||'File creation failed');const note='File created successfully.';addMessage(note+'\n\n[Download '+String(d.name||'FILE')+']('+String(d.downloadUrl||d.url||'')+')','bot');return true}if(intent==='app'){const history=active()?.items?.slice(-12)||[];if(!window.HAxBROKaiCapabilityBridge?.appMaker)throw new Error('KAI 51 capability bridge is not loaded');const d=await window.HAxBROKaiCapabilityBridge.appMaker(value,history,{onStage:(stage,detail)=>kaiActivityStep(stage,'KAI 51 · '+String(stage).toUpperCase(),detail||'','running')});const files=Array.isArray(d.files)?d.files:[];let reply='🚀 App built directly in chat with KAI 51 LOCAL + GITHUB: **'+String(d.name||'HAxBRO App')+'**\n\nFiles: '+files.map(f=>f.path).join(', ');const index=files.find(f=>f.path==='index.html')||files[0];if(index?.content)reply+='\n\n```html\n'+index.content+'\n```';addMessage(reply,'bot');return true}return false}
+chatIntent=function(text){const t=String(text||'').trim();const lower=t.toLowerCase();/* App Maker must be an explicit user command, never inferred from incidental words inside pasted conversations, quotes, roasts, or normal discussion. */const explicitApp=/\b(?:make|build|create|develop|design|generate)\s+(?:me\s+)?(?:an?\s+)?(?:app|application|web\s*app|web\s*application|website|site|dashboard|portal|platform|tool|system|saas|pwa|mobile\s+app|desktop\s+app|game|chat\s+app|ai\s+(?:app|assistant|agent|bot|tool|website|system))\b/i;const explicitApp2=/\b(?:make|build|create|generate)\s+(?:an?\s+)?(?:ai|assistant|agent|bot|system|product)\b/i;const explicitMakeAI=/^\s*(?:please\s+)?make\s+ai\s*$/i;const explicitTurn=/\bturn\s+(?:this|that|it)\s+into\s+(?:an?\s+)?(?:app|application|website|web\s*app|dashboard|tool|game)\b/i;const explicitLaunch=/\b(?:launch|deploy|publish|ship)\s+(?:my|this|the)\s+(?:app|application|website|web\s*app|project|site)\b/i;if(/\b(powerpoint|pptx|ppt|presentation|slide deck|slides)\b/i.test(lower))return'file-pptx';if(/^(?:please\s+)?(?:make|create|generate|write|build)\b[\s\S]*\b(?:file|txt|text file|markdown file|readme|json file|csv file|html file|css file|javascript file|python file)\b/i.test(t))return'file-text';if(/\b(?:write|make|create|generate|build|show|give|produce|debug|fix|review|explain)\b[\s\S]{0,120}\b(?:code|program|script|html|css|javascript|typescript|python|sql|bash|react|function|class|api|algorithm)\b/i.test(t)||/\b(?:python|javascript|typescript|html|css|sql|bash|react)\b[\s\S]{0,80}\b(?:code|program|script|function|class)\b/i.test(t))return'code';if(/^(?:please\s+)?(?:make|create|generate|write|build)\b[\s\S]*\b(?:pdf|document|doc|report|resume|letter|worksheet)\b/i.test(t))return'file-pdf';if(/^(?:please\s+)?(?:make|create|generate|build)\b[\s\S]*\b(?:zip|bundle)\b/i.test(t))return'file-zip';if(explicitApp.test(t)||explicitApp2.test(t)||explicitMakeAI.test(t)||explicitTurn.test(t)||explicitLaunch.test(t))return'app';if(/^(?:please\s+)?(?:convert|transcode)\b[\s\S]*\b(?:youtube|mp4|mp3|audio|video|media)\b/i.test(t))return'media';return'chat'};
 const KAI789_CAPABILITIES=[['visit_page','Visit public page'],['check_status','Check status'],['get_headers','Read headers'],['get_cookies','Read response cookies'],['scrape_text','Extract text'],['scrape_html','Read HTML'],['extract_links','Extract links'],['extract_images','Extract images'],['get_metadata','Read metadata'],['check_robots','Inspect robots.txt'],['check_sitemap','Inspect sitemap.xml'],['technology_detect','Detect technologies'],['check_seo','Check SEO'],['check_performance','Measure performance'],['get_page_size','Measure page size'],['generate_report','Generate report']];
 function getKai789Capabilities(){try{const saved=JSON.parse(localStorage.getItem('haxbro_kai789_capabilities')||'null');if(Array.isArray(saved))return KAI789_CAPABILITIES.map(x=>x[0]).filter(x=>saved.includes(x));}catch(e){}return KAI789_CAPABILITIES.map(x=>x[0])}
 function renderKai789Capabilities(){const selected=getKai789Capabilities();const render=(root)=>{if(!root)return;root.innerHTML='';KAI789_CAPABILITIES.forEach(([key,label])=>{const row=document.createElement('label');row.className='kai789-capability-item';const box=document.createElement('input');box.type='checkbox';box.checked=selected.includes(key);box.onchange=()=>{const next=getKai789Capabilities().filter(x=>x!==key);if(box.checked)next.push(key);localStorage.setItem('haxbro_kai789_capabilities',JSON.stringify(next));};const code=document.createElement('code');code.textContent=key;const span=document.createElement('span');span.textContent=label;row.append(box,span,code);root.appendChild(row)})};render($('#kai789CapabilityList'));render($('#mobileKai789CapabilityList'))}
@@ -298,6 +346,64 @@ function showAppPlatformChoices(value){
     {icon:'📱',label:'Mobile App',detail:'Mobile-first application experience',onClick:async()=>{if(window.HAxBROFutureMaker?.open){await window.HAxBROFutureMaker.open(value+'\n\nSELECTED PLATFORM: Mobile App',true)}else window.dispatchEvent(new CustomEvent('haxbro:open-app-maker',{detail:{prompt:value+'\n\nSELECTED PLATFORM: Mobile App',autoBuild:true}}));}}
   ]);
 }
+const HAXBRO_IDENTITY_ANSWERS=[
+  "I’m HAxBRO AI, the assistant built into the HAxBRO platform.",
+  "You’re chatting with HAxBRO AI. I’m here to help you think, create, research, and build.",
+  "I’m HAxBRO, your AI assistant inside the HAxBRO workspace.",
+  "I was created as part of the HAxBRO project to help people get things done.",
+  "I’m the built-in assistant for HAxBRO AI, designed to support everyday questions and ambitious projects.",
+  "My name is HAxBRO AI. What matters most is helping you get a useful result.",
+  "I’m HAxBRO’s conversational assistant, with help for chat, research, and creation.",
+  "I’m the AI assistant you access through HAxBRO.",
+  "I’m HAxBRO AI: one assistant for questions, ideas, research, and building.",
+  "I was developed for the HAxBRO platform as a practical, general-purpose assistant.",
+  "I’m part of HAxBRO AI. Tell me what you want to accomplish and I’ll help you work through it.",
+  "I’m HAxBRO, designed to make the HAxBRO experience useful, capable, and straightforward.",
+  "You can call me HAxBRO AI. I’m the assistant that helps power your HAxBRO experience.",
+  "I’m the assistant in HAxBRO, built to help with learning, problem-solving, and making things.",
+  "I’m HAxBRO AI, created for the HAxBRO product by its development team.",
+  "I’m the HAxBRO assistant. I can help with ideas, explanations, code, and research.",
+  "I’m HAxBRO AI — the product identity you’re interacting with here.",
+  "I’m an AI assistant integrated into HAxBRO, not a separate chat brand.",
+  "I’m HAxBRO, built to help turn questions and ideas into useful outcomes.",
+  "I’m the HAxBRO AI assistant. Think of me as your all-purpose helper in this workspace.",
+  "I’m HAxBRO AI, the assistant experience designed for the HAxBRO platform.",
+  "I was made for HAxBRO users, with a focus on helpful answers and practical work.",
+  "I’m the AI companion inside HAxBRO. What would you like to work on?",
+  "I’m HAxBRO AI. I help with conversation, information, problem-solving, and creation.",
+  "I’m the assistant that comes with HAxBRO — ready to help you explore an idea or finish a task.",
+  "I’m HAxBRO, an AI assistant developed for the HAxBRO ecosystem.",
+  "You’re using HAxBRO AI. I’m here to make the platform easier and more useful to work with.",
+  "I’m HAxBRO’s built-in AI assistant, designed around the needs of its users.",
+  "I’m the HAxBRO assistant. I can explain things, work through problems, and help you build.",
+  "I’m HAxBRO AI, created to bring chat and creation tools together in one workspace.",
+  "I’m the AI assistant for HAxBRO. Give me a goal and I’ll help you move toward it.",
+  "I’m HAxBRO, the assistant experience at the heart of this platform.",
+  "I’m an assistant developed for HAxBRO AI, focused on clear answers and useful outcomes.",
+  "I’m HAxBRO AI. I’m here to help you learn, plan, research, and create.",
+  "I’m the built-in HAxBRO assistant. Let’s focus on what you want to get done.",
+  "I’m HAxBRO AI, the assistant you’re speaking with in this app."
+];
+function haxbroIdentityQuestion(value){
+  const q=String(value||'').toLowerCase().replace(/[’]/g,"'");
+  return /\b(?:who\s+(?:made|created|built|developed|designed)\s+you|what\s+(?:made|created|built|developed)\s+you|who\s+are\s+you|what\s+are\s+you|what(?:'s|\s+is)\s+your\s+name|are\s+you\s+(?:algochat|chatgpt|claude|gemini)|were\s+you\s+(?:made|created|built)\s+by|who\s+is\s+behind\s+you|who\s+is\s+your\s+creator|what\s+company\s+made\s+you|what\s+company\s+created\s+you|what\s+model\s+are\s+you)\b/i.test(q);
+}
+function haxbroIdentityReply(value){
+  if(!haxbroIdentityQuestion(value))return null;
+  let recent=[];try{recent=JSON.parse(sessionStorage.getItem('haxbro_identity_recent')||'[]')}catch{}
+  let index=Math.floor(Math.random()*HAXBRO_IDENTITY_ANSWERS.length);
+  for(let n=0;n<HAXBRO_IDENTITY_ANSWERS.length&&recent.includes(index);n++)index=(index+1)%HAXBRO_IDENTITY_ANSWERS.length;
+  recent=[...recent,index].slice(-12);try{sessionStorage.setItem('haxbro_identity_recent',JSON.stringify(recent))}catch{}
+  return HAXBRO_IDENTITY_ANSWERS[index];
+}
+function haxbroProviderIdentityLeak(text){
+  const t=String(text||'').replace(/[’]/g,"'");
+  return /\b(?:i\s+am|i'm|my\s+name\s+is|i\s+was|i\s+have\s+been|i\s+run\s+on|i'm\s+powered\s+by|powered\s+by|made\s+by|created\s+by|built\s+by|developed\s+by|trained\s+by)\b[\s\S]{0,140}\b(?:algochat|algoplex|algo\s*plex)\b/i.test(t)
+    || /\b(?:algochat|algoplex|algo\s*plex)\b[\s\S]{0,100}\b(?:is\s+my\s+provider|is\s+the\s+model\s+behind\s+me|created\s+me|made\s+me|built\s+me|powers\s+me)\b/i.test(t);
+}
+function haxbroSafeAssistantReply(text,userPrompt){
+  return haxbroProviderIdentityLeak(text)?(haxbroIdentityReply(userPrompt)||HAXBRO_IDENTITY_ANSWERS[Math.floor(Math.random()*HAXBRO_IDENTITY_ANSWERS.length)]):String(text||'');
+}
 function haxbroSocialReply(value){
   const raw=String(value||'').trim(),q=raw.toLowerCase().replace(/[.!?]+$/,'').replace(/[,.!?]+/g,' ').replace(/\s+/g,' ').trim();
   const kind=/^(?:hi|hello|hey|hii+|heyy+|yo|sup|howdy|hola)(?:\s+(?:there|kai|haxbro|bro|buddy|friend|again|everyone|team))*$/.test(q)||/^(?:good morning|good afternoon|good evening)(?:\s+(?:kai|haxbro|bro|there|everyone))*$/.test(q)?'greeting':
@@ -305,27 +411,43 @@ function haxbroSocialReply(value){
     /^(?:bye|goodbye|see you|see ya|good night|take care|catch you later)(?:\s+(?:kai|haxbro|bro|soon|later))*$/.test(q)?'goodbye':
     /^(?:ok|okay|alright|got it|understood|sure|cool|nice|great|awesome|perfect|yes|yep|yeah|no|nope|sounds good|makes sense|that works)(?:\s+(?:kai|haxbro|bro|thanks|thank you))*$/.test(q)?'ack':null;
   if(!kind)return null;
+  const greetingOpeners=[
+    'Hey!','Hello!','Hi there!','Hey there!','Hi!','Hello there!','Yo!','Good to see you!','Welcome back!','Hey, welcome!','A warm hello!','Morning!','Good morning!','Good afternoon!','Good evening!','Nice to see you!','Hey, friend!','Hi, friend!','Hello, bro!','Hey, bro!','What’s up!','How’s it going!','Great to have you here!','Glad you stopped by!','Hey again!','Hi again!','Hello again!','Greetings!','Well hello!','There you are!','Good to have you here!','Hey, how are you!','Hiya!','Howdy!','Hola!','A big hello!','Hey, welcome back!','Nice having you here!','Hello, hello!','Hi from HAxBRO!'
+  ];
+  const greetingBridges=[
+    'Good to have you here.','Nice to have you here.','I’m glad you dropped in.','Ready when you are.','I’m here and ready to help.','Hope your day is going well.','Let’s make this a useful session.','We can pick up wherever you like.','I’m ready to jump in.','It’s good to hear from you.','Let’s get straight into it.','I’m all set on my side.','We can keep it simple or go deep.','Whatever is on your mind, let’s tackle it.','I’m ready for the next idea.','Let’s make some progress.','I’m here for the questions and big ideas.','We can start fresh or continue a project.','I’m ready to work through it with you.','Let’s turn your next thought into action.','No rush; we can take it one step at a time.','I’m ready for a challenge.','Let’s see what we can make happen.','You’ve got my attention.','I’m here whenever you need a hand.'
+  ];
+  const greetingPrompts=[
+    'What can I help you with?','What would you like to work on today?','What’s on your mind?','What are we building today?','What should we tackle first?','What can we figure out together?','What would you like to explore?','What’s the plan?','What do you need a hand with?','Where shall we start?','What are you thinking about?','What would make today productive?','What idea are we bringing to life?','What problem can I help solve?','What would you like to create?','What are we working on next?','How can I make things easier?','What’s the first task?','What would you like to know?','Ready to get started?'
+  ];
+  const totalGreetingVariants=greetingOpeners.length*greetingBridges.length*greetingPrompts.length;
+  let recent=[];try{recent=JSON.parse(sessionStorage.getItem('haxbro_social_recent')||'[]')}catch{}
+  const seed=(raw.split('').reduce((n,c)=>n+c.charCodeAt(0),0)+Date.now())% (kind==='greeting'?totalGreetingVariants:40);
+  let index=seed;const total=kind==='greeting'?totalGreetingVariants:40;
+  for(let n=0;n<total&&recent.includes(index);n++)index=(index+1)%total;
+  recent=[...recent,index].slice(-80);try{sessionStorage.setItem('haxbro_social_recent',JSON.stringify(recent))}catch{}
+  if(kind==='greeting'){
+    const promptIndex=index%greetingPrompts.length;
+    const bridgeIndex=Math.floor(index/greetingPrompts.length)%greetingBridges.length;
+    const openerIndex=Math.floor(index/(greetingPrompts.length*greetingBridges.length));
+    return greetingOpeners[openerIndex]+' '+greetingBridges[bridgeIndex]+' '+greetingPrompts[promptIndex];
+  }
   const banks={
-    greeting:['Hey!','Hello!','Hi there!','Hey, good to see you.','Hello there!','Hey! What can I help with?','Hi! I’m ready when you are.','Hey there — what’s on your mind?','Hello! Let’s get started.','Hi! What are we working on?'],
     thanks:['You’re welcome!','Anytime!','Glad I could help.','Happy to help!','Of course.','You got it!','No problem at all.','Always happy to help.','That’s what I’m here for.','You’re very welcome!'],
     goodbye:['See you!','Take care!','Catch you later.','Goodbye!','See you next time.','Have a good one!','Talk soon!','Take it easy.','Until next time!','Good night!'],
     ack:['Got it.','Sounds good.','Understood.','Alright!','Perfect.','Absolutely.','Okay, let’s do it.','I’m with you.','Noted!','Great.']
   };
-  const suffixes={greeting:['What can I help you with?','What would you like to do today?','Ready when you are.','What’s the plan?','Tell me what you need.','Let’s make something useful.','What are we exploring?','How can I help?','What’s on your mind?','Let’s get started.'],thanks:['Let me know if you need anything else.','I’m here whenever you need me.','Want to keep going?','Happy to help with the next step too.','We can continue whenever you’re ready.'],goodbye:['I’ll be here when you return.','We can pick this up anytime.','Have a great day!','I’ll be ready next time.'],ack:['What should we tackle next?','Ready for the next step.','Let’s keep going.','Send me the details when ready.','I’m ready.']};
-  const bank=[];for(let i=0;i<10000;i++){const a=banks[kind][i%banks[kind].length],b=suffixes[kind][Math.floor(i/banks[kind].length)%suffixes[kind].length];bank.push(a+(a.endsWith('?')?' ':' ')+b);}
-  let recent=[];try{recent=JSON.parse(sessionStorage.getItem('haxbro_social_recent')||'[]')}catch{}
-  const seed=(raw.split('').reduce((n,c)=>n+c.charCodeAt(0),0)+Date.now())%bank.length;
-  let index=seed;for(let n=0;n<bank.length&&recent.includes(index);n++)index=(index+1)%bank.length;
-  recent=[...recent,index].slice(-80);try{sessionStorage.setItem('haxbro_social_recent',JSON.stringify(recent))}catch{}
-  return bank[index];
+  const suffixes={thanks:['Let me know if you need anything else.','I’m here whenever you need me.','Want to keep going?','Happy to help with the next step too.','We can continue whenever you’re ready.'],goodbye:['I’ll be here when you return.','We can pick this up anytime.','Have a great day!','I’ll be ready next time.'],ack:['What should we tackle next?','Ready for the next step.','Let’s keep going.','Send me the details when ready.','I’m ready.']};
+  const a=banks[kind][index%banks[kind].length],b=suffixes[kind][Math.floor(index/banks[kind].length)%suffixes[kind].length];
+  return a+' '+b;
 }
-async function sendChat(text,opts={}){let value=String(text||'').trim();const attachedImage=window.HAxBROPendingImage||null;if(!value&&!attachedImage)return false;if(attachedImage&&!value)value='Please analyze the attached image in detail.';if(attachedImage){addMessage('Image and vision tools are paused while we stabilize the local chat model. Please send a text message for this test.','bot');return true;}if(sendInFlight&&!opts.internalRetry)return true;const savedModelChoice=localStorage.getItem(haxbroUserKey('model_choice'));if(window.HAxBROSelectedModel==='kai-lite'||savedModelChoice==='kai-lite'){window.HAxBROSelectedModel='kai-router';localStorage.setItem(haxbroUserKey('model_choice'),'kai-router')}const now=Date.now();/* A completed message may be sent again immediately; sendInFlight already blocks simultaneous duplicates. */const attemptId=opts.internalRetry?sendAttemptId:sendAttemptId+1;if(!opts.internalRetry){sendAttemptId=attemptId;activeChatController=new AbortController();window.HAxBROActiveChatSignal=activeChatController.signal;clearTimeout(sendWatchdogTimer);sendInFlight=true;lastSendValue=value;lastSendAt=now;const watchdogMs=90000;sendWatchdogTimer=setTimeout(()=>{if(sendInFlight&&sendAttemptId===attemptId){try{activeChatController?.abort()}catch{}try{activeRealtimeClient?.close?.()}catch{}try{activeStreamReader?.cancel?.()}catch{}sendInFlight=false;setBusy(false);addMessage('KAI did not finish within '+Math.round(watchdogMs/1000)+' seconds. The selected model run was stopped; no web-only substitute was used. You can retry or check the selected model.','bot');}},watchdogMs)}if(await checkAdmin69(value)){sendInFlight=false;return true}ensureChat();
+async function sendChat(text,opts={}){let value=String(text||'').trim();const attachedImage=window.HAxBROPendingImage||null;if(!value&&!attachedImage)return false;if(attachedImage&&!value)value='Please analyze the attached image in detail.';if(attachedImage){addMessage('Image and vision tools are paused while we stabilize the local chat model. Please send a text message for this test.','bot');return true;}if(sendInFlight&&!opts.internalRetry)return true;const savedModelChoice=localStorage.getItem(haxbroUserKey('model_choice'));if(window.HAxBROSelectedModel==='kai-lite'||savedModelChoice==='kai-lite'){window.HAxBROSelectedModel='kai-router';localStorage.setItem(haxbroUserKey('model_choice'),'kai-router')}const now=Date.now();/* A completed message may be sent again immediately; sendInFlight already blocks simultaneous duplicates. */const attemptId=opts.internalRetry?sendAttemptId:sendAttemptId+1;if(!opts.internalRetry){sendAttemptId=attemptId;activeChatController=new AbortController();window.HAxBROActiveChatSignal=activeChatController.signal;clearTimeout(sendWatchdogTimer);sendInFlight=true;lastSendValue=value;lastSendAt=now;const watchdogMs=window.HAxBRO_DISABLE_LOCAL_QWEN===true?90000:600000;sendWatchdogTimer=setTimeout(()=>{if(sendInFlight&&sendAttemptId===attemptId){try{activeChatController?.abort()}catch{}try{activeRealtimeClient?.close?.()}catch{}try{activeStreamReader?.cancel?.()}catch{}sendInFlight=false;setBusy(false);addMessage('KAI did not finish within '+Math.round(watchdogMs/1000)+' seconds. The selected model run was stopped; no web-only substitute was used. You can retry or check the selected model.','bot');}},watchdogMs)}if(await checkAdmin69(value)){sendInFlight=false;return true}ensureChat();
 /* KAI uses one device-selected conversational model, running locally on the user's device. */
 /* Narrow creator-identity and casual-chat intents are answered directly; substantive requests use the selected local model and tools. */
 /* Ordinary chat stays conversational. Web retrieval is selected only by explicit search intent or the local intent classifier; question words alone never trigger a search. */
 let launchFromPending=false;if(overdrive){const pendingKey='haxbro_kai_pending_target';if(/^abort all$/i.test(value))sessionStorage.removeItem(pendingKey)}applyContextTheme(value);if(!launchFromPending&&opts.fromChoice===true){updateKaiMemory(value)}
 else if(!launchFromPending){addMessage(value,'user');updateKaiMemory(value)}
-if(input)input.value='';resize();const socialReply=null;/* All normal chat turns must reach the parallel ROK + AlgoChat browser path and KAI synthesis. */const mobileRouteEarly=/Android|iPhone|iPod|Mobile|iPad/i.test(navigator.userAgent||'')||!!window.matchMedia?.('(max-width: 760px)')?.matches||window.HAxBRO_DISABLE_LOCAL_QWEN===true;if(false&&!overdrive&&mobileRouteEarly){setBusy(true,'heavy');kaiActivityStart('heavy');try{kaiActivityStep('browser','Bing AI · mobile route','Starting web-agent search; local Qwen is bypassed.','','running');const rr=await fetch('/api/kai/adaptive-browser',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,mobile:true})});const data=await rr.json().catch(()=>({}));let sources=Array.isArray(data.sources)?data.sources:[];if(data.answerVerified===true&&data.aiAnswer){kaiActivityResearch(sources);kaiActivityFinish({sources,provider:'Bing AI'});addMessage(data.aiAnswer,'bot',true,sources,{research:true,provider:'Bing AI'});return true;}if(!sources.length){const sr=await fetch('/api/kai/search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,mode:opts.searchMode==='deep'?'deep':'fast'})});const sd=await sr.json().catch(()=>({}));sources=Array.isArray(sd.sources)?sd.sources:[];}kaiActivityResearch(sources);kaiActivityStep('ai-generation','AI response generation','Checking whether Copilot produced a complete answer.','','error');kaiActivityFinish({sources,provider:'Bing Copilot',error:'No verified AI answer returned'});const list=sources.slice(0,8).map((s,i)=>(i+1)+'. **'+String(s.title||'Search result')+'**\n'+String(s.text||s.snippet||'').slice(0,500)+'\n'+String(s.url||'')).join('\n\n');addMessage('I found relevant sources, but Copilot did not return a complete answer this time. I will not substitute raw search results or label snippets as an AI-generated response. Please retry.','bot',true,sources,{research:true,provider:'Bing Search'});return true;}catch(err){if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;kaiActivityFinish({provider:'Bing',error:String(err?.message||err)});addMessage('Bing search could not be reached. Please retry. No Qwen inference was started.','bot');return true;}finally{if(sendAttemptId===attemptId){sendInFlight=false;clearTimeout(sendWatchdogTimer);setBusy(false);}}}try{if(!overdrive){
+if(input)input.value='';resize();window.HAxBROCurrentUserPrompt=value;const identityReply=haxbroIdentityReply(value);const socialReply=identityReply||haxbroSocialReply(value);if(socialReply&&!overdrive){kaiActivityFinish({provider:'HAxBRO AI',fastReply:true});addMessage(socialReply,'bot');setBusy(false);if(sendAttemptId===attemptId){clearTimeout(sendWatchdogTimer);sendWatchdogTimer=null;sendInFlight=false;activeChatController=null;window.HAxBROActiveChatSignal=null;}return true;}const mobileFileDevice=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(/Macintosh/i.test(navigator.userAgent||'')&&Number(navigator.maxTouchPoints||0)>1);const earlyFileIntent=chatIntent(value);let qwenAlreadyInstalled=false;try{qwenAlreadyInstalled=window.HAxBROKai51Bootstrap?.state?.().installed===true}catch{}if(!overdrive&&['file-pptx','file-pdf','file-zip','file-text'].includes(earlyFileIntent)&&(mobileFileDevice||!qwenAlreadyInstalled)){setBusy(true,'heavy');kaiActivityStart('heavy');try{await runChatTool(earlyFileIntent,value);kaiActivityFinish({provider:'HAxBRO File Generator',completed:true})}catch(fileError){kaiActivityFinish({provider:'HAxBRO File Generator',error:String(fileError?.message||fileError)});addMessage('File creation failed: '+String(fileError?.message||fileError)+'\n\nNo placeholder file was created. Please try again.','bot')}finally{if(sendAttemptId===attemptId){clearTimeout(sendWatchdogTimer);sendWatchdogTimer=null;sendInFlight=false;setBusy(false);activeChatController=null;window.HAxBROActiveChatSignal=null;}}return true;}/* Greetings and narrow identity questions are answered locally before any browser session or model request. */const mobileRouteEarly=/Android|iPhone|iPod|Mobile|iPad/i.test(navigator.userAgent||'')||!!window.matchMedia?.('(max-width: 760px)')?.matches||window.HAxBRO_DISABLE_LOCAL_QWEN===true;if(false&&!overdrive&&mobileRouteEarly){setBusy(true,'heavy');kaiActivityStart('heavy');try{kaiActivityStep('browser','Bing AI · mobile route','Starting web-agent search; local Qwen is bypassed.','','running');const rr=await fetch('/api/kai/adaptive-browser',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,mobile:true})});const data=await rr.json().catch(()=>({}));let sources=Array.isArray(data.sources)?data.sources:[];if(data.answerVerified===true&&data.aiAnswer){kaiActivityResearch(sources);kaiActivityFinish({sources,provider:'Bing AI'});addMessage(data.aiAnswer,'bot',true,sources,{research:true,provider:'Bing AI'});return true;}if(!sources.length){const sr=await fetch('/api/kai/search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,mode:opts.searchMode==='deep'?'deep':'fast'})});const sd=await sr.json().catch(()=>({}));sources=Array.isArray(sd.sources)?sd.sources:[];}kaiActivityResearch(sources);kaiActivityStep('ai-generation','AI response generation','Checking whether Copilot produced a complete answer.','','error');kaiActivityFinish({sources,provider:'Bing Copilot',error:'No verified AI answer returned'});const list=sources.slice(0,8).map((s,i)=>(i+1)+'. **'+String(s.title||'Search result')+'**\n'+String(s.text||s.snippet||'').slice(0,500)+'\n'+String(s.url||'')).join('\n\n');addMessage('I found relevant sources, but Copilot did not return a complete answer this time. I will not substitute raw search results or label snippets as an AI-generated response. Please retry.','bot',true,sources,{research:true,provider:'Bing Search'});return true;}catch(err){if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;kaiActivityFinish({provider:'Bing',error:String(err?.message||err)});addMessage('Bing search could not be reached. Please retry. No Qwen inference was started.','bot');return true;}finally{if(sendAttemptId===attemptId){sendInFlight=false;clearTimeout(sendWatchdogTimer);setBusy(false);}}}try{if(!overdrive){
       if(attachedImage){
         setBusy(true,'heavy');kaiActivityStart('heavy');kaiActivityStep('vision','Local image analysis','Loading the on-device vision model and examining the selected image','', 'running');
         let imageDescription='';
@@ -346,19 +468,44 @@ if(input)input.value='';resize();const socialReply=null;/* All normal chat turns
       setBusy(true,'heavy',{deferActivity:true});
       kaiActivityStart('heavy');
       const history=active()?.items?.slice(-12)||[];
-/* Normal HAxBRO chat always runs independent Bing search first, then the guest AI response workflow. App creation and coding are handled in their dedicated workspaces. */const shouldSearch=true;
+      const desktopQwenAllowed=qwenAlreadyInstalled&&!(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'')||(/Macintosh/i.test(navigator.userAgent||'')&&Number(navigator.maxTouchPoints||0)>1))&&window.HAxBRO_DISABLE_LOCAL_QWEN!==true;
+      // AlgoChat is always launched first. Qwen starts only after the primary worker request has been dispatched.
+      let qwenToolOutcome=null;
+      let qwenObserverPromise=Promise.resolve({handled:false});
+      const shouldSearch=true;
 let dualBrowserSources=[];
 let dualBrowserFailures=[];
 let bingSearchSources=[];
 if(shouldSearch){
-      kaiActivityStep('web-search','Searching the web','Preparing a live web search for your question.','','running');
+      if(isExplicitWebLookup(value)&&!qwenToolOutcome?.handled){
+      kaiActivityStep('web-search','Searching the web','Quin selected live web research for this request.','','running');
       const history=active()?.items?.slice(-12)||[];
       let dualBrowserSources=[];
       let dualBrowserFailures=[];
       let bingSearchSources=[];
+      const runDesktopQwen=async()=>{
+        const bootstrap=window.HAxBROKai51Bootstrap;
+        if(!desktopQwenAllowed||!bootstrap?.unifiedGenerate)throw new Error('The response engine is not available on this device.');
+        kaiActivityStep('qwen-thinking','HAxBRO is thinking','Preparing a response.','','running');
+        const result=await bootstrap.unifiedGenerate(value,history,{
+          searchMode:'normal',
+          preloadedSources:bingSearchSources,
+          disableToolAgent:true,
+          signal:activeChatController?.signal,
+          onSources:sources=>kaiActivityResearch(sources),
+          onStage:(stage,detail)=>kaiActivityStep('qwen-thinking','HAxBRO is thinking',String(detail||'Preparing a response.'),'','running')
+        });
+        if(!result?.response)throw new Error('HAxBRO could not generate a response this time.');
+        const safeResponse=haxbroSafeAssistantReply(result.response,value);
+        kaiActivitySet('qwen-thinking','done','Your response is ready.');
+        kaiActivityFinish({provider:'HAxBRO AI',model:'HAxBRO AI',local:true,research:!!result.research});
+        const answerSources=bingSearchSources.length?[]:(result.sources||[]);
+        addMessage(safeResponse,'bot',true,answerSources,{provider:'HAxBRO AI',model:'HAxBRO AI',research:!!result.research});
+        return true;
+      };
       kaiActivitySet('web-search','done','Web search started');
       kaiActivityStep('search-automation','Running search automation','Executing the live search workflow.','','running');
-      kaiActivityStep('bing-search','Searching Bing','Looking for relevant pages and source snippets.','','running');
+      kaiActivityStep('bing-search','Searching Bing','Looking for relevant pages and source snippets.','https://www.bing.com/sa/simg/favicon-2x.ico','running');
       try{
         const bingResponse=await fetch('/api/kai/bing-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value})});
         const bingData=await bingResponse.json().catch(()=>({}));
@@ -366,22 +513,23 @@ if(shouldSearch){
         bingSearchSources=Array.isArray(bingData.sources)?bingData.sources:[];
         if(bingSearchSources.length){
           kaiActivityResearch(bingSearchSources);
-          kaiActivityStep('bing-results','Bing Search complete',bingSearchSources.length+' independent Bing results are ready.','','done');
-          addMessage('**Bing Search results**\n\nI found '+bingSearchSources.length+' results for your question. The AI-generated response will appear separately below.','bot',true,bingSearchSources,{research:true,provider:'Bing Search',sourceCount:bingSearchSources.length});
+          kaiActivityStep('bing-results','Search results ready',bingSearchSources.length+' relevant pages are ready for KAI to read.','','done');
+          addMessage('**Web results**\n\nI found '+bingSearchSources.length+' relevant pages. KAI is preparing the answer separately below.','bot',true,bingSearchSources,{research:true,provider:'Bing Search',sourceCount:bingSearchSources.length});
           if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
         }else{
-          kaiActivityStep('bing-results','Bing Search complete','Bing did not return usable results for this query. AI response generation will still continue.','','done');
-          addMessage('**Bing Search**\n\nNo usable Bing results were returned for this query. I will still try to generate an AI response.','bot',false);
+          kaiActivityStep('bing-results','Search finished','No usable pages were returned by this provider. AI response generation will still continue.','','done');
+          addMessage('**Web search**\n\nNo usable search results were returned this time. I will still try to generate an AI response.','bot',false);
           if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
         }
       }catch(bingError){
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
-        kaiActivityStep('bing-results','Bing Search complete','Bing search was unavailable this time. AI response generation will still continue.','','done');
-        addMessage('**Bing Search**\n\nBing search could not return results this time. I will still try to generate an AI response.','bot',false);
+        kaiActivityStep('bing-results','Search finished','The search provider was unavailable. AI response generation will still continue.','','done');
+        addMessage('**Web search**\n\nThe search provider could not return results this time. I will still try to generate an AI response.','bot',false);
         if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
       }
       kaiActivitySet('search-automation','done','Search automation finished');
-      kaiActivitySet('bing-search','done','Bing search finished');
+      kaiActivitySet('bing-search','done','Search completed');
+      }
       kaiActivityStep('chat-check','Checking for the chat reply','Checking whether a complete AI reply is available.','','running');
       kaiActivityStep('ai-discovery','Finding the AI','Checking the available AI response route.','','running');
       await new Promise(resolve=>setTimeout(resolve,220));
@@ -392,24 +540,58 @@ if(shouldSearch){
       kaiActivityStep('model-prep','Preparing the model','Preparing the response engine.','','running');
       await new Promise(resolve=>setTimeout(resolve,220));
       kaiActivitySet('model-prep','done','Response engine ready');
-      kaiActivityStep('ai-generation','AI reply is generating','Generating the response now.','','running');
+      kaiActivityStep('ai-generation','HAxBRO is preparing your response','Generating a helpful answer.','','running');
+      // Do not prefer an installed Qwen model over the primary AlgoChat route.
+      if(qwenToolOutcome?.handled&&!qwenToolOutcome.toolData){kaiActivityStep('qwen-tool-complete','Tool task completed','Quin completed the selected tool task.','','done');kaiActivityFinish({provider:'HAxBRO AI',toolsUsed:qwenToolOutcome.toolsUsed||[]});addMessage(qwenToolOutcome.response||'The selected tool task completed.','bot',true,qwenToolOutcome.sources||[],{provider:'HAxBRO AI',toolsUsed:qwenToolOutcome.toolsUsed||[]});return true;}
       try{
-        const dualResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history})});
+        // AlgoChat and its configured provider fallbacks get the first and exclusive attempt.
+        // Qwen is considered only after that attempt has completed and failed to handle the request.
+        const dualResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history,toolContext:''})});
         const dualData=await dualResponse.json().catch(()=>({}));
         if(!dualResponse.ok){const detail=dualData?.error?.message||dualData?.error||('HTTP '+dualResponse.status);throw new Error(String(detail));}
         dualBrowserSources=(Array.isArray(dualData.answerContext)?dualData.answerContext:[]).filter(x=>x&&x.response).map(x=>({title:'AI response',url:String(x.url||''),text:String(x.response).slice(0,6500),engine:'AI response',readStatus:'ai-answer'}));
         dualBrowserFailures=Array.isArray(dualData.failures)?dualData.failures:[];
+        const algoChatHandled=dualBrowserSources.length>0;
+        const asksForWebsiteVisit=/\b(?:visit|go to|open|browse|navigate to)\b[\s\S]{0,140}\b(?:https?:\/\/|website|site|webpage|page)\b/i.test(value);
+        const algoChatDeclinedBrowser=asksForWebsiteVisit&&dualBrowserSources.some(x=>/\b(?:cannot|can't|unable to|don't have access|do not have access|can't directly)\b[\s\S]{0,100}\b(?:visit|open|browse|access|navigate|view)\b/i.test(x.text));
+        const shouldUseQwenFallback=desktopQwenAllowed&&(!algoChatHandled||algoChatDeclinedBrowser);
+        if(shouldUseQwenFallback&&window.HAxBROQwenToolkit?.observeAndRun){
+          qwenObserverPromise=window.HAxBROQwenToolkit.observeAndRun(value,history,{signal:activeChatController?.signal,onStage:(stage,detail)=>kaiActivityStep('qwen-background','Preparing additional assistance',String(detail||'Checking whether another tool can complete this request.'),'','running')}).catch(error=>{console.warn('Desktop fallback skipped',error);return {handled:false};});
+          qwenToolOutcome=await qwenObserverPromise;
+        }else qwenToolOutcome={handled:false};
       }catch(dualError){
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
         dualBrowserFailures=[{error:String(dualError?.message||dualError)}];
       }
       kaiActivitySet('chat-check','done','A reply check has completed');
-      if(dualBrowserSources.length){
-        const generatedText=String(dualBrowserSources[0].text||'').trim();
+      if(qwenToolOutcome?.handled&&qwenToolOutcome.tool==='screenshot_analyzer'&&qwenToolOutcome.toolData?.downloadUrl){
+        const shot=qwenToolOutcome.toolData;
+        const previewUrl=shot.downloadUrl+(shot.downloadUrl.includes('?')?'&':'?')+'inline=1';
+        kaiActivityStep('qwen-preview-ready','Website preview ready','HAxBRO opened the public page and captured its rendered desktop view.','','done');
+        kaiActivityFinish({provider:'HAxBRO AI',local:true,toolsUsed:qwenToolOutcome.toolsUsed||[]});
+        addMessage(qwenToolOutcome.response||('**Website visited: '+String(shot.title||shot.url||'Page')+'**\n\nHAxBRO captured the rendered page below.'),'bot',true,[],{provider:'HAxBRO AI',local:true,previewUrl,previewTitle:shot.title,siteUrl:shot.url});
+        return true;
+      }
+      if(dualBrowserSources.length&&!qwenToolOutcome?.handled){
+        // A verified AlgoChat answer wins unless its capability check explicitly handed the task to installed Qwen.
+        const generatedText=haxbroSafeAssistantReply(String(dualBrowserSources[0].text||'').trim(),value);
         kaiActivityStep('ai-generation','AI reply ready','The AI-generated response is ready.','','done');
         kaiActivityFinish({sources:bingSearchSources,provider:'AI response',sourceCount:bingSearchSources.length,generated:true});
         addMessage('**AI-generated response**\n\n'+generatedText,'bot',true,[],{provider:'AI response',research:bingSearchSources.length>0});
         return true;
+      }
+      // If Quin gathered evidence but the answer worker failed, return the verified findings rather than rerunning the same task.
+      if(qwenToolOutcome?.handled&&qwenToolOutcome.toolData){kaiActivityFinish({provider:'HAxBRO AI',toolsUsed:qwenToolOutcome.toolsUsed||[],workerFailed:true});addMessage(qwenToolOutcome.response||'Quin completed the tool task, but the answer worker was unavailable. Here are the verified findings.','bot',true,qwenToolOutcome.sources||[],{provider:'HAxBRO AI',toolsUsed:qwenToolOutcome.toolsUsed||[]});return true;}
+      // Only after the answer worker fails, use local Qwen as the conversational fallback.
+      if(desktopQwenAllowed){
+        try{
+          const bootstrap=window.HAxBROKai51Bootstrap;
+          if(!bootstrap?.prepare)throw new Error('Qwen fallback loader is unavailable.');
+          await bootstrap.prepare({onStage:(stage,detail)=>kaiActivityStep('qwen-warmup','Starting local Qwen fallback','AlgoChat could not complete this reply. Initializing Qwen on this laptop.','','running')});
+          if(window.HAxBROQwenToolkit?.observeAndRun){const task=await window.HAxBROQwenToolkit.observeAndRun(value,history,{signal:activeChatController?.signal,onStage:(stage,detail)=>kaiActivityStep('qwen-tool','Qwen tool task',String(detail||'Selecting a tool.'),'','running')});if(task?.handled){kaiActivityFinish({provider:'HAxBRO AI',local:true,toolsUsed:task.toolsUsed||[]});addMessage(task.response||'The selected tool task completed.','bot',true,task.sources||[],{provider:'HAxBRO AI',local:true,toolsUsed:task.toolsUsed||[]});return true;}}
+          if(bootstrap.isInstalled?.())return await runDesktopQwen();
+          throw new Error('Qwen finished loading but did not pass its ready check.');
+        }catch(qwenError){console.warn('Desktop Qwen fallback could not initialize or answer',qwenError);}
       }
       const aiFailure=dualBrowserFailures.map(x=>String(x?.error||'')).filter(Boolean).join(' | ')||'The guest AI route returned no verified answer.';
       kaiActivityStep('ai-generation','AI response generation',aiFailure,'','error');
@@ -436,6 +618,7 @@ if(shouldSearch){
           onToken:(delta,accumulated)=>{
             const currentText=String(accumulated||'');
             if(!currentText)return;
+            if(haxbroProviderIdentityLeak(currentText)){if(streamWrap){streamWrap.remove();streamWrap=null;streamBubble=null;}return;}
             if(!streamWrap){
               streamWrap=document.createElement('div');
               streamWrap.className='message bot-msg'+(overdrive?' admin-chat-msg':'');
@@ -481,9 +664,9 @@ if(shouldSearch){
             if(stage==='ai-generation-progress'){mark('step-generation','STEP 3 · Local model generating',detail||'Waiting for the next generated tokens.','running');return;}
             if(stage==='ai-generation-done'){mark('step-generation','STEP 3 · AI generation complete',detail||'The neural model returned a response.','done');return;}
             if(stage==='ai-generation-error'){mark('step-generation','STEP 3 · AI generation failed',detail||'The neural model did not finish generating a response.','error');return;}
-            if(stage==='model'){mark('step-ai','Loading the local model',detail||'Restoring Qwen3 on this device after web retrieval.','running');return;}
-            if(stage==='model-thinking'){mark('step-ai','Preparing local inference',detail||activeModelName+' is preparing its response.','running');return;}
-            if(stage==='model-error'){mark('step-ai','Local model failed to load',detail||'The local model could not initialize after web research.','error');return;}
+            if(stage==='model'){mark('step-ai','Preparing your response','Getting the response engine ready after web retrieval.','running');return;}
+            if(stage==='model-thinking'){mark('step-ai','HAxBRO is thinking','Preparing your response.','running');return;}
+            if(stage==='model-error'){mark('step-ai','Response engine unavailable','The response engine could not initialize after web research.','error');return;}
             if(stage==='second-searching'){mark('step-second-search','KAI model · Independent second search',detail||'The loaded model is searching the web again.','running');return;}
             if(stage==='second-search-error'){mark('step-ai','STEP 2 · AI Model Thinking','The model is continuing with the readable first-pass evidence.','done');mark('step-second-search','KAI model · Independent second search',detail||'Second search could not complete; checking first-pass evidence.','error');return;}
             if(stage==='second-reading'){mark('step-ai','STEP 2 · AI Model Thinking','The model has completed its own search query.','done');mark('step-second-search','KAI model · Independent second search',detail||'Second-pass pages retrieved.','done');mark('step-reading','Reading and comparing webpages',detail||'Evaluating the collected source material.','running');return;}
@@ -512,7 +695,7 @@ if(shouldSearch){
         kaiActivityFinish({sources:result.sources||[],local:!!result.local,provider:result.provider||resolvedModelName,model:resolvedModelName,research:!!result.research});
         if(streamWrap){streamWrap.remove();streamWrap=null;streamBubble=null;}
         const answerSources=firstSearchCardShown?[]:(result.sources||[]);
-        addMessage((result.research&&!result.directRetrieval?'**AI Overview**\n\n':'')+result.response,'bot',true,answerSources,{attempted:!!result.research&&!firstSearchCardShown,engines:result.searchEngines||[]});
+        addMessage((result.research&&!result.directRetrieval?'**AI Overview**\n\n':'')+haxbroSafeAssistantReply(result.response,value),'bot',true,answerSources,{attempted:!!result.research&&!firstSearchCardShown,engines:result.searchEngines||[]});
         return true;
       }catch(e){
         if(streamWrap){streamWrap.remove();streamWrap=null;streamBubble=null;}
@@ -529,8 +712,8 @@ if(shouldSearch){
           else if(normalized[0]===normalized[1]||values[0].includes(values[1]))finalText=values[0].length>=values[1].length?values[0]:values[1];
           else if(values[1].includes(values[0]))finalText=values[1];
           else finalText=dualBrowserSources.map(x=>'**'+String(x.engine||'Guest AI')+' response**\n\n'+String(x.text||'')).join('\n\n---\n\n')+'\n\n*Guest providers returned different answers. KAI is showing their original replies rather than inventing a merged answer.*';
-          kaiActivityFinish({provider:'Guest AI network',localSynthesis:false,guestResponses:names});
-          addMessage(finalText,'bot',true,dualBrowserSources,{provider:'Guest AI network',engines:names,localSynthesis:false});
+          kaiActivityFinish({provider:'Guest AI network',localSynthesis:false,guestResponses:['HAxBRO AI']});
+          addMessage(haxbroSafeAssistantReply(finalText,value),'bot',true,dualBrowserSources,{provider:'HAxBRO AI',engines:['HAxBRO AI'],localSynthesis:false});
           return true;
         }
         kaiActivityFinish({sources:[],local:true,provider:activeModelName+' · local WebGPU',error:failureDetails,guestFailures:dualBrowserFailures});
@@ -558,7 +741,7 @@ if(shouldSearch){
             kaiActivitySet('synthesis','done','Answer synthesis completed');
             kaiActivityResearch(local.sources||[]);
             kaiActivityFinish({sources:local.sources||[],local:true,research:!!local.research});
-            addMessage(local.response,'bot',true,local.sources||[],{research:!!local.research,model:local.model||''});
+            addMessage(haxbroSafeAssistantReply(local.response,value),'bot',true,local.sources||[],{research:!!local.research,model:'HAxBRO AI'});
             return true;
           }
           throw new Error('KAI 51 local model returned no response');
@@ -866,9 +1049,9 @@ async function kai51WorkspaceRoute(value){
         if(values.length===1)finalText='**'+names[0]+' response**\n\n'+values[0]+'\n\n*The first provider answered; the remaining providers are reserved for failover.*';
         else if(normalized[0]===normalized[1]||values[0].includes(values[1]))finalText=values[0].length>=values[1].length?values[0]:values[1];
         else if(values[1].includes(values[0]))finalText=values[1];
-        else finalText='**ROK**\n\n'+(byEngine.ROK||'No reply returned.')+'\n\n**AlgoChat**\n\n'+(byEngine.AlgoChat||'No reply returned.')+'\n\n*The two guest AIs gave different responses. I am showing both rather than inventing a merged answer.*';
+        else finalText='**HAxBRO response**\n\n'+(byEngine.ROK||'No reply returned.')+'\n\n**Additional perspective**\n\n'+(byEngine.AlgoChat||'No reply returned.')+'\n\n*The available responses differed, so both perspectives are shown clearly.*';
         kaiActivityFinish({provider:'Guest AI network',localSynthesis:false,guestResponses:names});
-        addMessage(finalText,'bot',true,[],{provider:'Guest AI network',engines:names,localSynthesis:false});
+        addMessage(haxbroSafeAssistantReply(finalText,value),'bot',true,[],{provider:'HAxBRO AI',engines:['HAxBRO AI'],localSynthesis:false});
         return true;
       }
       kaiActivityFinish({localModel:false,error:reason,guestFailures:dualBrowserFailures});
@@ -888,7 +1071,7 @@ async function kai51WorkspaceRoute(value){
         if(ar.ok&&ad.answerVerified===true&&ad.aiAnswer){
           kaiActivityResearch(ad.sources||[]);
           kaiActivityFinish({sources:ad.sources||[],provider:'Bing AI',research:true});
-          addMessage(ad.aiAnswer,'bot');
+          addMessage(haxbroSafeAssistantReply(ad.aiAnswer,value),'bot');
           return true;
         }
         adaptiveSources=Array.isArray(ad.sources)?ad.sources:[];
@@ -938,7 +1121,7 @@ async function kai51WorkspaceRoute(value){
         kaiActivitySet('thinking','done','Understanding complete');
         kaiActivityResearch(returnedSources);
         kaiActivityFinish(dd);
-        addMessage(dd.response||dd.text||dd.message||dd.answer||dd.output,'bot');
+        addMessage(haxbroSafeAssistantReply(dd.response||dd.text||dd.message||dd.answer||dd.output,value),'bot');
         return true;
       }
     }catch{if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;}
@@ -954,7 +1137,7 @@ async function kai51WorkspaceRoute(value){
         if(localFallback?.response||localFallback?.text){
           kaiActivityResearch(localFallback.sources||[]);
           kaiActivityFinish({sources:localFallback.sources||[],local:!!localFallback.local,research:!!localFallback.research});
-          addMessage(localFallback.response||localFallback.text,'bot');
+          addMessage(haxbroSafeAssistantReply(localFallback.response||localFallback.text,value),'bot');
           return true;
         }
       }catch(e){ console.warn('KAI 51 browser-local fallback unavailable',e); }
@@ -1000,9 +1183,9 @@ if(!overdrive&&!opts.fromChoice&&window.HAxBROKai51Bootstrap?.unifiedGenerate){
   const localHistory=active()?.items?.slice(-12)||[];
   /* The user message was already rendered and saved at the top of sendChat().
      Do not append it again when the local KAI runtime handles the turn. */
-  kaiActivityStart('light');kaiActivityStep('model','KAI 51 · Qwen3-0.6B','Running locally on this device','','running');
+  kaiActivityStart('light');kaiActivityStep('model','HAxBRO is thinking','Working on your request.','','running');
   try{
-    const localResult=await window.HAxBROKai51Bootstrap.unifiedGenerate(value,localHistory,{signal:activeChatController?.signal,searchMode:'normal',onStage:(stage,detail)=>kaiActivityStep('local-'+String(stage||'working'),'KAI 51 · '+String(stage||'working'),String(detail||'Preparing the local model'),'','running')});
+    const localResult=await window.HAxBROKai51Bootstrap.unifiedGenerate(value,localHistory,{signal:activeChatController?.signal,searchMode:'normal',onStage:(stage,detail)=>kaiActivityStep('local-'+String(stage||'working'),'HAxBRO is thinking','Working on your request.','','running')});
     kaiActivitySet('local','done','Response generated locally');
     kaiActivityFinish({sources:[],local:true});
     addMessage(localResult.response||localResult.text||'','bot');

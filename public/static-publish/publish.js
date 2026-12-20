@@ -34,10 +34,19 @@
     if(!items.length)return items;
     const first=items[0].path.split("/")[0];
     if(first&&items.every(x=>x.path.startsWith(first+"/")))items.forEach(x=>x.path=x.path.slice(first.length+1));
-    if(!items.some(x=>x.path.toLowerCase()==="index.html")){
-      const html=items.find(x=>/^index\.htm$/i.test(x.path))||items.find(x=>/\.html?$/i.test(x.path));
-      if(html){html.path="index.html";items=items.filter(x=>x!==html);items.unshift(html);}
-    }return items;
+    let home=items.find(x=>/^index\.html?$/i.test(x.path));
+    if(!home)home=items.find(x=>/\.html?$/i.test(x.path));
+    if(home){
+      const oldPath=home.path;
+      const base=oldPath.includes("/")?oldPath.slice(0,oldPath.lastIndexOf("/")):"";
+      if(base){
+        let source=new TextDecoder().decode(home.bytes);
+        source=source.replace(/\b(src|href|poster)=(['"])(?!https?:|\/\/|data:|#|\/)([^'"]+)\2/gi,(whole,attr,quote,ref)=>attr+"="+quote+base+"/"+ref+quote);
+        home.bytes=new TextEncoder().encode(source);
+      }
+      home.path="index.html";items=items.filter(x=>x!==home);items.unshift(home);
+    }
+    return items;
   }
   async function read(list){
     const arr=Array.from(list||[]);if(!arr.length)return [];
@@ -68,7 +77,7 @@
     if(!entries.length||publish.disabled)return;publish.disabled=true;publish.textContent="Publishing…";say("Preparing and publishing your website…");
     try{
       const payload=entries.map(x=>isText(x.path)?{path:x.path,content:new TextDecoder().decode(x.bytes)}:{path:x.path,contentBase64:toBase64(x.bytes)});
-      const res=await fetch("/api/public-deploy",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:"HAxBRO Website",files:payload})});
+      const res=await fetch("/api/app-publish",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({name:"HAxBRO Website",files:payload})});
       const data=await res.json().catch(()=>({}));if(!res.ok||!data.ok||!data.url)throw Error(data.error||"Publishing failed.");
       say("Your website is live.");const result=$("result");result.hidden=false;result.replaceChildren();
       const strong=document.createElement("strong");strong.textContent="Published successfully";const a=document.createElement("a");a.href=data.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=data.url;
