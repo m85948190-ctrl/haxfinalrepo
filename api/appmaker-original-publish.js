@@ -9,8 +9,8 @@ export default async function(req,res){
     // Published apps live on ship.page, so relative HAxBRO API calls such as
     // /api/chat would otherwise hit the static host and return 405.
     // Rewrite the HAxBRO chat endpoint to the real public API before publishing.
-    html=html.replace(/(["'\`])\/api\/chat(?=["'\`])/g,"$1https://haxbro-ai-oybr.hatchable.site/api/chat");
-    html=html.replace(/fetch\(\s*(["'\`])\/api\/chat/g,"fetch($1https://haxbro-ai-oybr.hatchable.site/api/chat");
+    html=html.replace(/(["'\`])\/api\/chat(?=["'\`])/g,"$1https://haxbro.pages.dev/api/chat");
+    html=html.replace(/fetch\(\s*(["'\`])\/api\/chat/g,"fetch($1https://haxbro.pages.dev/api/chat");
 
     // Anonymous public static deployment. Keep this server-side so the
     // browser never has to call the hosting provider directly.
