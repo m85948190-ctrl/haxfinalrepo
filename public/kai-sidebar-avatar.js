@@ -9,10 +9,9 @@
     idle: "/kai-videos/idle.mp4"
   };
   const markup = '<section class="kai-companion kai-workstation" data-state="idle" aria-label="KAI robot video workstation">' +
-    '<div class="kai-workstation-top"><div><span class="kai-workstation-mark">KAI <b>51</b></span><span class="kai-workstation-sub">INTELLIGENCE WORKSTATION</span></div><span class="kai-workstation-live"><i></i> SYSTEM ONLINE</span></div>' +
-    '<div class="kai-workstation-stage"><video class="kai-workstation-video" muted loop playsinline preload="none" aria-label="KAI robot activity video"></video><div class="kai-workstation-hud"><span class="kai-hud-dot"></span><span>KAI // LIVE SESSION</span><span class="kai-hud-right">LOCAL · QWEN3</span></div></div>' +
-    '<div class="kai-workstation-status"><span class="kai-workstation-action" aria-live="polite">READY TO WORK</span><span class="kai-workstation-detail">WORKSTATION · STANDBY</span></div>' +
-    '<div class="kai-workstation-credit">Robot footage: <a href="https://pikwizard.com/" target="_blank" rel="noopener">PikWizard</a> · <a href="https://stockcake.com/" target="_blank" rel="noopener">StockCake</a></div>' +
+    '<div class="kai-workstation-top"><div><span class="kai-workstation-mark">KAI</span><span class="kai-workstation-sub">PERSONAL AI</span></div><span class="kai-workstation-live"><i></i> ONLINE</span></div>' +
+    '<div class="kai-workstation-stage"><video class="kai-workstation-video" muted autoplay loop playsinline preload="none" poster="/media/haxbro-robot-face.webp" aria-label="KAI robot activity video"></video><div class="kai-workstation-hud"><span class="kai-hud-dot"></span><span>KAI · READY</span><span class="kai-hud-right">ONLINE</span></div></div>' +
+    '<div class="kai-workstation-status"><span class="kai-workstation-action" aria-live="polite">READY TO HELP</span><span class="kai-workstation-detail">KAI · ONLINE</span></div>' +
     '</section>';
 
   const mounts = ["kaiSidebarAvatarMount","kaiSidebarAvatarMobileMount"].map(id=>document.getElementById(id)).filter(Boolean);
@@ -25,17 +24,17 @@
   const desktop=document.getElementById("kaiSidebarAvatarMount");
   if(desktop){
     const plus=document.getElementById("clearBtn");
-    if(plus){plus.title="New conversation";plus.setAttribute("aria-label","New conversation");plus.textContent="+ New";}
+    if(plus){plus.title="New conversation";plus.setAttribute("aria-label","New conversation");plus.textContent="＋ New conversation";}
   }
   const mobileHistory=document.getElementById("mobileChatHistory")?.closest(".history");
   const mobileNew=document.getElementById("mobileNewChatBtn");
   if(mobileHistory&&mobileNew){
     const head=mobileHistory.querySelector(".history-head");
-    if(head){mobileNew.classList.add("kai-mobile-new-chat");head.appendChild(mobileNew);mobileNew.textContent="+ New conversation";}
+    if(head){mobileNew.classList.add("kai-mobile-new-chat");head.appendChild(mobileNew);mobileNew.textContent="＋ New conversation";}
   }
 
   const labels={
-    idle:["READY TO WORK","WORKSTATION · STANDBY"],
+    idle:["READY TO HELP","KAI · ONLINE"],
     thinking:["THINKING","KAI · REASONING"],
     searching:["SEARCHING THE WEB","KAI · LIVE SEARCH"],
     reading:["READING SOURCES","KAI · SOURCE REVIEW"],
@@ -51,14 +50,10 @@
   function setClip(section,key){
     const video=section.querySelector(".kai-workstation-video");
     if(!video)return;
-    const clip=clipForState[key]||"thinking";
-    // Idle/answering states use the lightweight static workstation UI. Only fetch
-    // motion footage when the robot is actively searching, thinking or building.
-    if(key==='idle'||key==='answering'||key==='completed'){
-      if(video.dataset.clip){video.pause();video.removeAttribute('src');video.dataset.clip='';video.load();}
-      return;
-    }
-    const next=clips[clip];
+    // Keep a real robot video visible in every state. Idle, completed and
+    // answering use the dedicated idle loop; active work switches to its own clip.
+    const clip=clipForState[key]||"idle";
+    const next=clips[clip]||clips.idle;
     if(video.dataset.clip!==clip){
       video.pause();
       video.dataset.clip=clip;
@@ -114,7 +109,7 @@
       observer.observe(section);
     }else{
       section.dataset.visible="true";
-      if(!reduced){const p=video.play();if(p&&p.catch)p.catch(()=>{});}
+      if(!reduced){setClip(section,section.dataset.state||"idle");const p=video.play();if(p&&p.catch)p.catch(()=>{});}
     }
   });
 
