@@ -2,13 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090909"><title>HAxBRO Browser Agent</title><link rel="stylesheet" href="/browser/browser.css"></head>
 <body><main class="shell">
-<header><a class="brand" href="/app/">HAxBRO <span>AI</span></a><div class="pill">BROWSER AGENT</div></header>
+<header><a class="brand" href="/app/">HAxBRO <span>AI</span></a><div class="browser-header-actions"><a class="connect-link" href="/connect-ais/">Connect ChatGPT ↗</a><div class="pill">BROWSER AGENT</div></div></header>
 <section class="intro"><p class="eyebrow">KAI · WEB AUTOMATION</p><h1>Let the browser do the work.</h1><p class="sub">Navigate websites, interact with visible page controls, submit prompts and bring the page response back into HAxBRO.</p></section>
 <section class="panel"><form id="taskForm">
 <label for="url">Website URL</label><input id="url" type="url" value="https://notrack.ai/chat" required placeholder="https://example.com">
 <label for="prompt">What should the browser do?</label><textarea id="prompt" rows="4" placeholder="Example: Hi. Please introduce yourself." required></textarea>
 <div class="actions"><select id="action" aria-label="Browser action"><option value="submit">Type and submit</option><option value="read">Open and read page</option><option value="search">Search / submit form</option></select><button id="run" type="submit">Run browser task <span>↗</span></button></div>
 </form></section>
+<section class="panel live-session" aria-label="HAxBRO live browser session">
+<div class="session-heading"><div><p class="eyebrow">FIRST-PARTY BROWSER</p><h2>Live browser session</h2></div><span class="session-state" id="sessionState">Not connected</span></div>
+<p class="session-help">Open a real Cloudflare browser session owned by HAxBRO. Navigate it, resume it, and inspect the same live session without starting a new browser task.</p>
+<label for="sessionUrl">Website URL</label>
+<div class="session-controls"><input id="sessionUrl" type="url" value="https://example.com" placeholder="https://example.com"><button id="openSession" type="button">Open browser</button></div>
+<div class="session-actions"><button id="navigateSession" type="button" disabled>Go to URL</button><button id="refreshSession" type="button" disabled>Refresh live view</button><button id="closeSession" type="button" disabled>Close session</button></div>
+<div class="session-view" id="sessionView" hidden><div class="session-view-head"><strong id="sessionTitle">Browser session</strong><a id="sessionLiveView" target="_blank" rel="noopener noreferrer">Open live view ↗</a></div><iframe id="sessionFrame" title="HAxBRO live browser session" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="no-referrer"></iframe><p class="session-fallback">If the live view cannot be embedded by the browser, use “Open live view” to control the same session in a new tab.</p></div>
+<p class="session-message" id="sessionMessage" role="status" aria-live="polite">Your browser session is stored against this HAxBRO guest device and expires after inactivity.</p>
+</section>
 <section class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Ready. Your task runs in a fresh browser session.</span></section>
 <section class="result" id="result" hidden><div class="resultHead"><h2 id="resultTitle">Browser result</h2><a id="resultUrl" target="_blank" rel="noopener noreferrer">Open website ↗</a></div><pre id="resultText"></pre><p id="resultNote"></p></section>
 <footer>HAxBRO AI · Browser automation for user-directed tasks. Website access controls and sign-in requirements remain respected.</footer>
