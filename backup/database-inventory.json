@@ -1,0 +1,37 @@
+{
+  "source_project": "HAxBRO AI prototype",
+  "source_project_id": "proj_jNpD7XisX8ra",
+  "deployment_version": 320,
+  "table_row_counts": {
+    "_hv_kai_knowledge": 0,
+    "deepx_runs": 0,
+    "generated_apps": 0,
+    "haxbro_agent_jobs": 0,
+    "haxbro_agent_response_cache": 0,
+    "haxbro_astra_usage": 0,
+    "haxbro_chat_analytics": 0,
+    "haxbro_chat_messages": 0,
+    "haxbro_chat_threads": 0,
+    "haxbro_complaints": 0,
+    "haxbro_generated_apps": 0,
+    "haxbro_knowledge_bridge_logs": 0,
+    "haxbro_knowledge_jobs": 0,
+    "haxbro_knowledge_workers": 0,
+    "haxbro_marketing_campaigns": 0,
+    "haxbro_pro_codes": 2,
+    "haxbro_public_traffic": 348,
+    "haxbro_users": 0,
+    "kai51_runtime_events": 0,
+    "kai_training_examples": 0,
+    "kai_training_packs": 0,
+    "kai_training_sync_state": 0,
+    "netlify_oauth_sessions": 0,
+    "users": 0
+  },
+  "notes": [
+    "Schema snapshot only; row data intentionally not included because this GitHub repository is public.",
+    "haxbro_pro_codes contains 2 code rows and must be backed up only after repository privacy is secured.",
+    "haxbro_public_traffic contains 348 rows with visitor_key, path, date and last_seen; treat as potentially identifying analytics data.",
+    "Do not consider database data migrated from this inventory."
+  ]
+}

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>HAxBRO Browser Agent</title><link rel="stylesheet" href="/browser/browser.css"></head>
+<body><main class="shell">
+<header><a class="brand" href="/app/">HAxBRO <span>AI</span></a><div class="pill">BROWSER AGENT</div></header>
+<section class="intro"><p class="eyebrow">KAI · WEB AUTOMATION</p><h1>Let the browser do the work.</h1><p class="sub">Navigate websites, interact with visible page controls, submit prompts and bring the page response back into HAxBRO.</p></section>
+<section class="panel"><form id="taskForm">
+<label for="url">Website URL</label><input id="url" type="url" value="https://notrack.ai/chat" required placeholder="https://example.com">
+<label for="prompt">What should the browser do?</label><textarea id="prompt" rows="4" placeholder="Example: Hi. Please introduce yourself." required></textarea>
+<div class="actions"><select id="action" aria-label="Browser action"><option value="submit">Type and submit</option><option value="read">Open and read page</option><option value="search">Search / submit form</option></select><button id="run" type="submit">Run browser task <span>↗</span></button></div>
+</form></section>
+<section class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusText">Ready. Your task runs in a fresh browser session.</span></section>
+<section class="result" id="result" hidden><div class="resultHead"><h2 id="resultTitle">Browser result</h2><a id="resultUrl" target="_blank" rel="noopener noreferrer">Open website ↗</a></div><pre id="resultText"></pre><p id="resultNote"></p></section>
+<footer>HAxBRO AI · Browser automation for user-directed tasks. Website access controls and sign-in requirements remain respected.</footer>
+</main><script src="/browser/browser.js" defer></script></body></html>
