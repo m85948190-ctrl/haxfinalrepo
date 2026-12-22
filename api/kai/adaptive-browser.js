@@ -184,16 +184,27 @@ async function readAiMode(page, query) {
 }
 
 async function fallbackSearch(query) {
+  let rows=[];
   try {
-    const result = await Promise.race([runSearch(query, "fast", "web"), wait(6500).then(() => null)]);
+    const result = await Promise.race([runSearch(query, "fast", "web"), wait(4500).then(() => null)]);
     const body = result?.body || {};
-    const rows = Array.isArray(body.results) ? body.results : Array.isArray(body.sources) ? body.sources : [];
-    return rows.slice(0, 8).map(row => ({
-      title: clean(row.title || "Search result", 220), url: String(row.url || ""),
-      text: clean(row.snippet || row.text || "", 1000),
-      source: clean(row.provider || row.engine || "Web Search", 80), readStatus: "search-snippet"
-    })).filter(row => /^https?:\/\//i.test(row.url));
-  } catch { return []; }
+    rows = Array.isArray(body.results) ? body.results : Array.isArray(body.sources) ? body.sources : [];
+  } catch {}
+  if(!rows.length){
+    try{
+      const response=await fetch("https://www.bing.com/search?format=rss&q="+encodeURIComponent(query),{headers:{accept:"application/rss+xml, application/xml, text/xml","user-agent":"Mozilla/5.0 (compatible; HAxBRO-Explore/1.0)"}});
+      if(response.ok){
+        const xml=await response.text(),items=xml.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi)||[];
+        const decode=value=>clean(String(value||"").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,"$1").replace(/&amp;/gi,"&").replace(/&quot;/gi,'"').replace(/&apos;|&#39;/gi,"'").replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/<[^>]+>/g," "),1400);
+        rows=items.slice(0,8).map(item=>({title:decode((item.match(/<title>([\s\S]*?)<\/title>/i)||[])[1]),url:decode((item.match(/<link>([\s\S]*?)<\/link>/i)||[])[1]),text:decode((item.match(/<description>([\s\S]*?)<\/description>/i)||[])[1]),provider:"Bing Search RSS"}));
+      }
+    }catch{}
+  }
+  return rows.slice(0,8).map(row => ({
+    title: clean(row.title || "Search result", 220), url: String(row.url || ""),
+    text: clean(row.snippet || row.text || "", 1000),
+    source: clean(row.provider || row.engine || "Web Search", 80), readStatus: "search-snippet"
+  })).filter(row => /^https?:\/\//i.test(row.url));
 }
 
 export default async function(req, res) {
@@ -228,9 +239,9 @@ export default async function(req, res) {
   } catch (error) {
     const sources = await fallbackSearch(query);
     return res.json({
-      ok: true, aiAnswer: null, answerVerified: false, stage: "browser-unavailable", mobile, sources,
-      provider: "Web Search",
-      message: mobile ? "Bing AI was unavailable. Showing search results." : "Bing AI was unavailable; desktop KAI may use its local fallback.",
+      ok: true, aiAnswer: null, answerVerified: false, stage: "search-fallback", mobile, sources,
+      provider: "Bing Search",
+      message: sources.length ? "The browser-assisted AI answer path was unavailable; standard web search results are ready." : "The browser-assisted search path was unavailable and no standard results were returned. Retry the search.",
       error: clean(error?.message || error, 260)
     });
   }
