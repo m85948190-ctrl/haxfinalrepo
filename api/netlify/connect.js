@@ -13,7 +13,7 @@ export default async function(req,res){
   if(!clientId) return res.status(503).json({error:'Netlify OAuth is not configured yet. Add the HAxBRO Netlify OAuth Client ID and Client Secret first.'});
   const sessionId=randomToken(24), state=randomToken(32);
   await db.query('INSERT INTO netlify_oauth_sessions (session_id,state) VALUES ($1,$2)',[sessionId,state]);
-  const origin=new URL(req.url,'https://haxbro.hatchable.site').origin;
+  const origin=new URL(req.url,'https://haxbro.pages.dev').origin;
   const redirectUri=origin+'/api/netlify/callback';
   const url='https://app.netlify.com/authorize?client_id='+encodeURIComponent(clientId)+'&response_type=code&redirect_uri='+encodeURIComponent(redirectUri)+'&state='+encodeURIComponent(state);
   res.cookie('haxbro_netlify_session',sessionId,{httpOnly:true,secure:true,sameSite:'lax',maxAge:600});
