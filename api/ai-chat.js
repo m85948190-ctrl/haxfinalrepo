@@ -32,7 +32,9 @@ export default async function(req,res){
   if(!message)return res.status(400).json({ok:false,error:"Enter a message."});
   const history=Array.isArray(body.history)?body.history.slice(-12):[];
   const safeHistory=history.map(x=>({role:x?.role==="assistant"?"assistant":"user",content:clean(x?.content,5000)})).filter(x=>x.content);
-  const system=clean(body.systemPrompt||"You are a helpful AI assistant. Answer clearly and accurately.",5000);
+  const baseSystem=clean(body.systemPrompt||"You are a helpful AI assistant. Answer clearly and accurately.",5000);
+  const workspaceContext="HAxBRO WORKSPACE CAPABILITY MAP: The customer-facing workspace has Ask, Build and Search modes. App Maker lives inside Build mode; there is no separate Code Writer workspace. HAxBRO capabilities include live web search, public-page reading, X Pro / DeepX public website analysis, downloadable File Creator outputs (text/source, PDF, PowerPoint and ZIP), Decoder / Encoder transformations, App Maker project creation and modification, source-level testing, preview and user-approved publishing. A managed anonymous browser can perform supported multi-step actions on public websites; it must stop at login walls, CAPTCHA, bot protection, payments and irreversible actions. The connected ChatGPT MCP app has a separate owner-authorized tool surface for workspace inventory, saved app management, browser automation, file creation, site audit, data transformation and confirmed owner operations. This model call does not automatically have direct access to every MCP tool; only claim execution when the HAxBRO client has actually invoked and returned a tool result. The same capability map is shared, but execution depends on the active model adapter and permissions.";
+  const system=(baseSystem+"\n\n"+workspaceContext).slice(0,7000);
   let timer;
   try{
     const controller=new AbortController();

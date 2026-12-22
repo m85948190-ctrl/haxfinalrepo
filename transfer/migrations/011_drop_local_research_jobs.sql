@@ -1,1 +1,0 @@
-DROP TABLE IF EXISTS haxbro_research_jobs CASCADE;
