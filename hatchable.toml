@@ -3,9 +3,9 @@
 required = false
 
 [auth]
-enabled = false
-# HAxBRO uses its own anonymous, browser-local username entry; platform email/Google sign-in is disabled.
-# Google OAuth is completed by the project owner in Hatchable Setup after verifying the custom domain and adding their Google OAuth client.
+enabled = true
+providers = ["email"]
+# Email one-time codes and passkeys are used only for the optional user-scoped ChatGPT connection. Existing public HAxBRO pages and guest workflows remain public.
 
 [[secret]]
 name = "GROQ_API_KEY_1"
@@ -108,3 +108,28 @@ name = "HAXBRO_INGEST_KEY"
 required = true
 expose = true
 description = "Dedicated HAxBRO ingestion key for external research agents; never share the Supabase service-role key"
+
+[mcp]
+enabled = true
+
+[[secret]]
+name = "HF_TOKEN"
+required = false
+expose = true
+description = "Optional Hugging Face inference token for the Hugging Face plugin"
+
+[[secret]]
+name = "OPENMONTAGE_RUNNER_URL"
+required = false
+expose = true
+description = "Optional private OpenMontage runner endpoint"
+
+[[secret]]
+name = "OPENMONTAGE_RUNNER_TOKEN"
+required = false
+expose = true
+description = "Optional authentication token for the private OpenMontage runner"
+
+[db.tables.haxbro_chatgpt_apps]
+read = "own"
+write = "own"

@@ -167,7 +167,7 @@ function organizedReport(results) {
 }
 
 async function callOpenRouter(key, messages) {
-  const r = await fetch(OR_URL, { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://haxbro.hatchable.site', 'X-Title': 'HAxBRO Ultimax Normal' }, body: JSON.stringify({ model: NORMAL_API.openRouterModel, messages, temperature: NORMAL_API.temperature, max_tokens: NORMAL_API.maxTokensDefault }) });
+  const r = await fetch(OR_URL, { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', 'HTTP-Referer': 'https://haxbro.pages.dev', 'X-Title': 'HAxBRO Ultimax Normal' }, body: JSON.stringify({ model: NORMAL_API.openRouterModel, messages, temperature: NORMAL_API.temperature, max_tokens: NORMAL_API.maxTokensDefault }) });
   const text = await r.text();
   if (!r.ok) throw new Error(`OpenRouter ${r.status}: ${clean(text, 700)}`);
   const data = JSON.parse(text); return data.choices?.[0]?.message?.content || '';
