@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Connect HAxBRO AI to Claude, Grok, Gemini and ChatGPT using one secure MCP connection.">
+<title>Connect your AIs — HAxBRO AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#111;--line:#303030;--white:#f7f7f7;--muted:#999;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(25px,calc((100vw - 1160px)/2))}
+.brand{display:flex;align-items:center;gap:11px;font:800 16px var(--display);letter-spacing:-.8px}.mark{width:34px;height:34px;border:1px solid #eee;border-radius:50%;display:grid;place-items:center}.brand span:last-child{font-weight:500;color:#aaa}.back{font-size:11px;color:#aaa}
+.shell{width:min(1160px,100%);margin:auto;padding:0 26px}main{padding:76px 0 100px}.eyebrow{font-size:9px;letter-spacing:.2em;font-weight:700;color:#999;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:8%;align-items:center}.hero h1{font:500 clamp(48px,7vw,84px)/.94 var(--display);letter-spacing:-.085em;margin:22px 0}.hero h1 span{display:block;color:#888}.lede{max-width:650px;color:#aaa;font-size:13px;line-height:1.95}
+.endpoint{border:1px solid #444;background:#111;padding:20px;margin-top:28px}.endpoint label{display:block;color:#999;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}.urlrow{display:flex;align-items:center;gap:12px}.urlrow code{font:11px ui-monospace,monospace;color:#fff;overflow-wrap:anywhere;flex:1}.copy{border:0;background:#f4f4f4;color:#111;padding:12px 15px;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer;white-space:nowrap;min-width:110px}.copy:hover{background:#ccc}.copy:disabled{opacity:.7;cursor:default}.copy-status{min-height:18px;margin-top:10px;color:#bdbdbd;font-size:10px}
+.hero-visual{min-height:270px;border:1px solid #333;background:radial-gradient(ellipse at 50% 42%,#292929,#111 58%,#090909);display:grid;place-items:center;position:relative;overflow:hidden}.orb{width:112px;height:112px;border:1px solid #aaa;border-radius:28px;display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 65px #fff1;background:linear-gradient(145deg,#252525,#090909);z-index:1}.orb b{font:800 36px var(--display);transform:rotate(-45deg)}.hero-visual small{position:absolute;bottom:22px;color:#888;letter-spacing:.18em;font-size:8px}
+.section{margin-top:86px;border-top:1px solid #444;padding-top:28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}.section-head h2{font:500 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.07em;margin:12px 0 0}.section-head p{font-size:11px;color:#888;line-height:1.8;max-width:340px;margin:0}
+.platform-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.platform{border:1px solid #333;background:#101010;padding:25px;min-width:0}.platform-top{display:flex;justify-content:space-between;gap:14px;align-items:center}.platform h3{font:600 23px var(--display);letter-spacing:-.05em;margin:0}.plan{font-size:8px;color:#bbb;border:1px solid #444;padding:6px 9px;letter-spacing:.1em;text-transform:uppercase}.platform p{font-size:11px;color:#aaa;line-height:1.9}.platform ol{padding-left:18px;margin:16px 0 0}.platform li{font-size:11px;line-height:1.9;color:#aaa;padding:3px 0}.platform strong{color:#eee}.platform .note{margin-top:15px;padding:12px 14px;border-left:2px solid #888;background:#171717;color:#bbb;font-size:10px;line-height:1.85}.platform .note.warning{border-color:#c99b52}
+.guide{margin-top:86px;border-top:1px solid #444;padding-top:28px}.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.guide-card{border:1px solid #333;background:#101010;padding:22px}.guide-card.wide{grid-column:1/-1}.guide-card h3{font:600 16px var(--display);margin:0 0 12px}.guide-card p,.guide-card li{font-size:11px;color:#aaa;line-height:1.9}.guide-card ol,.guide-card ul{padding-left:18px;margin:0}.guide-card li{padding:3px 0}.guide-card strong{color:#eee}.prompt{display:block;padding:14px;border:1px solid #383838;background:#080808;color:#eee;font:11px/1.8 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:12px}
+.note-global{margin-top:22px;border-left:2px solid #eee;padding:13px 16px;background:#151515;color:#bbb;font-size:11px;line-height:1.9}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.linkbtn{border:1px solid #555;padding:11px 14px;font-size:9px;font-weight:700;letter-spacing:.08em}.linkbtn:hover{background:#eee;color:#111}
+footer{border-top:1px solid #292929;padding:24px;color:#777;font-size:9px;letter-spacing:.12em;text-align:center}
+@media(max-width:760px){header{height:68px;padding:0 20px}.shell{padding:0 20px}.hero{grid-template-columns:1fr;gap:32px}.hero-visual{min-height:220px}.section-head{display:block}.section-head p{margin-top:12px}.platform-grid,.guide-grid{grid-template-columns:1fr}.guide-card.wide{grid-column:auto}.urlrow{align-items:stretch;flex-direction:column}.copy{width:100%}main{padding-top:56px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark">H</span><span>HAxBRO <span>AI</span></span></a><a class="back" href="/">← Back to HAxBRO</a></header>
+<main class="shell">
+<section class="hero">
+<div>
+<div class="eyebrow">ONE CONNECTION · FOUR AI CLIENTS</div>
+<h1>Connect your <span>AIs.</span></h1>
+<p class="lede">Bring HAxBRO's App Maker, workspace tools, live search, browser workflows, testing and publishing into the AI assistants you already use. Claude and Grok can connect to the same secure HAxBRO MCP server. Gemini has a regional eligibility restriction explained below. Your existing HAxBRO website and Ask / Build / Search experience stay separate and continue working normally.</p>
+<div class="endpoint">
+<label for="serverUrl">HAxBRO MCP server URL — use this same address</label>
+<div class="urlrow"><code id="serverUrl">https://haxbro-chatgpt.m85948190.workers.dev/mcp</code><button class="copy" id="copyUrl" type="button">COPY URL</button></div>
+<div class="copy-status" id="copyStatus" role="status" aria-live="polite"></div>
+</div>
+</div>
+<div class="hero-visual"><div class="orb"><b>H</b></div><small>HAxBRO · SECURE TOOL CONNECTION</small></div>
+</section>
+
+<section class="section" id="platforms">
+<div class="section-head"><div><div class="eyebrow">CHOOSE YOUR AI</div><h2>One HAxBRO. Multiple assistants.</h2></div><p>Each assistant is connected separately by you. After connection, it discovers the HAxBRO tools from the Cloudflare-hosted endpoint. This first connector uses guest access and does not request your private HAxBRO account password.</p></div>
+<div class="platform-grid">
+<article class="platform">
+<div class="platform-top"><h3>Claude</h3><span class="plan">Free · 1 custom connector</span></div>
+<p>Claude supports remote custom MCP connectors, including on its Free plan. Free accounts can add one custom connector. This is the clearest option for a Free-plan setup.</p>
+<ol><li>Open <strong>claude.ai/customize/connectors</strong>.</li><li>Choose <strong>+ Add</strong> → <strong>Add custom connector</strong>.</li><li>Name it <strong>HAxBRO AI</strong>.</li><li>Paste the HAxBRO server URL shown above and select <strong>Continue</strong>.</li><li>If the client asks for authentication, choose <strong>No authentication</strong> for this guest connector.</li><li>Click <strong>Add</strong>, then click <strong>Connect</strong> on the HAxBRO connector.</li><li>No HAxBRO login screen is expected; return to Claude when the connection completes.</li><li>In a new Claude chat, open <strong>+</strong> → <strong>Connectors</strong> and enable HAxBRO.</li></ol>
+<div class="note">If you already use your one custom connector slot on Claude Free, remove or replace that connector before adding HAxBRO. Claude's connector menu can be enabled per conversation.</div>
+<div class="links"><a class="linkbtn" href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">OPEN CLAUDE CONNECTORS ↗</a><button class="linkbtn copy-platform" type="button" data-copy="claude">COPY CLAUDE STEPS</button></div>
+</article>
+<article class="platform">
+<div class="platform-top"><h3>Grok</h3><span class="plan">All Grok users</span></div>
+<p>Grok's official connector documentation says custom MCP connectors are available to Grok users. Use the normal Grok connectors page, not the xAI API dashboard.</p>
+<ol><li>Open <strong>grok.com/connectors</strong> and sign in.</li><li>Click <strong>New Connector</strong>.</li><li>Choose <strong>Custom</strong>.</li><li>Paste the HAxBRO server URL shown above.</li><li>Complete the connection flow; this guest connector does not require a HAxBRO login.</li><li>Wait for Grok to discover the HAxBRO tools and finish connecting.</li><li>Start a chat and ask Grok to use HAxBRO for a small test action.</li></ol>
+<div class="note">For Grok Business or Enterprise, a team administrator may need to provision the connector first. For an individual Grok account, start at grok.com/connectors.</div>
+<div class="links"><a class="linkbtn" href="https://grok.com/connectors" target="_blank" rel="noopener">OPEN GROK CONNECTORS ↗</a><button class="linkbtn copy-platform" type="button" data-copy="grok">COPY GROK STEPS</button></div>
+</article>
+<article class="platform">
+<div class="platform-top"><h3>Gemini</h3><span class="plan">US eligibility restriction</span></div>
+<p>Gemini Apps now support custom MCP apps, but Google's current eligibility rules require the user to be 18 or older and in the United States, using a personal Google Account with History enabled.</p>
+<ol><li>Only if your Google account meets Google's current eligibility rules, open <strong>gemini.google.com</strong> on a computer.</li><li>Open <strong>Settings</strong> → <strong>Connected Apps</strong>. If it is not visible, check <strong>Personal Intelligence</strong> → <strong>Connected Apps</strong>.</li><li>Under <strong>Custom apps</strong>, choose <strong>Add a custom app</strong>.</li><li>Paste the HAxBRO server URL shown above and click <strong>Next</strong>.</li><li>Complete the connection flow; this guest connector does not require a HAxBRO login.</li><li>In a Gemini chat, type <strong>@</strong> and select the HAxBRO custom app.</li></ol>
+<div class="note warning"><strong>Important for India:</strong> Google's published requirements currently say the user must be in the US. This means a normal India-based account cannot currently complete this Gemini Apps custom-app setup. I have not claimed otherwise or tried to bypass Google's region controls.</div>
+<div class="links"><a class="linkbtn" href="https://gemini.google.com" target="_blank" rel="noopener">OPEN GEMINI ↗</a><a class="linkbtn" href="https://support.google.com/gemini/answer/17209137" target="_blank" rel="noopener">GOOGLE'S OFFICIAL GUIDE ↗</a><button class="linkbtn copy-platform" type="button" data-copy="gemini">COPY GEMINI STEPS</button></div>
+</article>
+<article class="platform">
+<div class="platform-top"><h3>ChatGPT</h3><span class="plan">Business · Enterprise · Edu</span></div>
+<p>Keep the existing HAxBRO connection instructions, with one important plan correction: OpenAI currently documents custom MCP server connections for Business and Enterprise/Edu workspaces, not personal Free accounts.</p>
+<ol><li>Use ChatGPT on the web and confirm your workspace supports custom MCP connections.</li><li>Open <strong>Plugins</strong> → <strong>+</strong> → <strong>Add custom MCP server</strong>.</li><li>Name the connection <strong>HAxBRO AI</strong> and paste the HAxBRO server URL above.</li><li>Select <strong>No authentication</strong> if prompted. This first release uses a guest workspace and does not request your HAxBRO password.</li><li>Review the risk notice and create the plugin.</li><li>Install it, start a new chat, type <strong>@</strong>, and select HAxBRO AI.</li></ol>
+<div class="note">Personal ChatGPT Free accounts cannot currently create custom MCP server connections under OpenAI's published plan requirements. Workspace admins control availability on Business and Enterprise/Edu.</div>
+<div class="links"><a class="linkbtn" href="https://chatgpt.com" target="_blank" rel="noopener">OPEN CHATGPT ↗</a><a class="linkbtn" href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" target="_blank" rel="noopener">OPEN OFFICIAL GUIDE ↗</a><button class="linkbtn copy-platform" type="button" data-copy="chatgpt">COPY CHATGPT STEPS</button></div>
+</article>
+</div>
+</section>
+
+<section class="guide" id="manual">
+<div class="eyebrow">LOCAL QUICK MANUAL</div><h2 class="section-head" style="display:block"><span style="font:500 clamp(30px,4vw,46px)/1 var(--display);letter-spacing:-.07em">Test the connection properly.</span></h2>
+<div class="guide-grid">
+<article class="guide-card"><h3>1 — What you are connecting</h3><p>HAxBRO exposes one remote MCP endpoint. The URL is the same for Claude, Grok, Gemini and eligible ChatGPT workspaces:</p><p><strong>https://haxbro-ai-tujj.hatchable.site/mcp</strong></p><p>Each AI provider keeps its own connection. The current connector uses a guest workspace, separate from private HAxBRO account data. Connecting Claude does not automatically connect Grok or Gemini.</p></article>
+<article class="guide-card"><h3>2 — What authorization means</h3><ol><li>Only add the URL inside the official AI provider's connector settings.</li><li>This guest connector does not request a HAxBRO password or OAuth approval; review the tool list in your AI client before connecting.</li><li>Approve only if the displayed HAxBRO project and tool access are expected.</li><li>Never paste passwords, one-time codes, refresh tokens or bearer tokens into a chat.</li></ol></article>
+<article class="guide-card wide"><h3>3 — First connection test</h3><p>After the connector appears in the AI's chat, ask it to perform a read-only check first:</p><code class="prompt">Use the HAxBRO AI connector. Confirm that the connection works, list the HAxBRO tools you can access, and run one small read-only workspace or search check. Do not create, edit, delete, publish, or deploy anything.</code><p>A connector name appearing in a menu is not proof that tool calls work. Confirm that the assistant successfully invokes a tool and returns a result.</p></article>
+<article class="guide-card"><h3>4 — What the connected AI can do</h3><ul><li>Inspect the HAxBRO workspace and saved projects.</li><li>Use HAxBRO App Maker and build workflows.</li><li>Run supported live-search and browser tasks.</li><li>Test, inspect and publish apps when you explicitly ask.</li><li>Use the existing HAxBRO MCP tool set, subject to each tool's permissions.</li></ul></article>
+<article class="guide-card"><h3>5 — Troubleshooting</h3><ul><li><strong>Tools do not appear:</strong> reconnect, refresh the connector's tool list if the client offers it, and start a new chat.</li><li><strong>Authorization repeats:</strong> remove the failed draft, add the URL again, then finish OAuth in the same browser session.</li><li><strong>Claude says connector limit:</strong> Free allows one custom connector; free up that slot if needed.</li><li><strong>Gemini does not show Custom apps:</strong> check Google's age, region, account-type and History requirements.</li><li><strong>ChatGPT option is missing:</strong> custom MCP requires an eligible Business or Enterprise/Edu workspace and admin permissions.</li></ul></article>
+</div>
+<div class="note-global"><strong>Security note:</strong> HAxBRO tools can include actions that change projects or publish apps. Start with read-only tests, review each tool's requested action, and approve write/publish actions only when you intend them.</div>
+</section>
+</main>
+<footer>HAxBRO AI · YOUR AI. TWO MODES. ONE ROBOT.</footer>
+<script>
+(()=> {
+ const endpoint=document.getElementById('serverUrl').textContent.trim();
+ const status=document.getElementById('copyStatus');
+ const steps={
+  claude:'Claude: open claude.ai/customize/connectors → + Add → Add custom connector → name HAxBRO AI → paste '+endpoint+' → Continue → choose no authentication if offered → Add → Connect → enable HAxBRO under + → Connectors in a chat. Free allows one custom connector.',
+  grok:'Grok: open grok.com/connectors → New Connector → Custom → paste '+endpoint+' → complete the no-auth connection → let Grok discover tools → test in a new chat.',
+  gemini:'Gemini: only eligible users (18+, US, personal Google Account, History on): gemini.google.com → Settings → Connected Apps → Custom apps → Add a custom app → paste '+endpoint+' → Next → finish the no-auth connection → use @HAxBRO in chat. Google currently restricts this feature to the US.',
+  chatgpt:'ChatGPT: eligible Business or Enterprise/Edu workspace only → web Plugins → + → Add custom MCP server → name HAxBRO AI → paste '+endpoint+' → choose no authentication if prompted → create as plugin → install → use @HAxBRO AI. Personal Free accounts are not currently eligible.'
+ };
+ async function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);return}
+  const area=document.createElement('textarea');area.value=text;area.setAttribute('readonly','');area.style.position='fixed';area.style.opacity='0';area.style.pointerEvents='none';document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);
+  const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('Clipboard copy was blocked by this browser.');
+ }
+ async function handleCopy(button,text,success){
+  const original=button.textContent;button.disabled=true;button.textContent='COPYING…';
+  try{await copyText(text);button.textContent='COPIED ✓';status.textContent=success+' Copied to clipboard.'}
+  catch(e){button.textContent='SELECT URL';status.textContent='Automatic copy was blocked. Select and copy this text: '+text}
+  finally{button.disabled=false;window.setTimeout(()=>{button.textContent=original},1800)}
+ }
+ document.getElementById('copyUrl').addEventListener('click',e=>handleCopy(e.currentTarget,endpoint,'HAxBRO server URL'));
+ document.querySelectorAll('.copy-platform').forEach(b=>b.addEventListener('click',()=>handleCopy(b,steps[b.dataset.copy],b.dataset.copy.toUpperCase()+' setup steps')));
+})();
+</script>
+</body></html>
