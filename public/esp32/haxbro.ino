@@ -2,7 +2,7 @@
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
 
-const char* HAXBRO_API = "https://haxbro.hatchable.site/api/chat";
+const char* HAXBRO_API = "https://haxbro.pages.dev/api/chat";
 const char* WIFI_SSID = "YOUR_WIFI_SSID";
 const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
