@@ -83,11 +83,10 @@ async function run(request,language,onStage){
    generated.lineCount=generated.files.reduce((n,f)=>n+String(f.content||"").split("\n").length,0);
    generated.independent=true;generated.externalModels=false;generated.externalAPIs=false;
   }catch(error){generationError=String(error?.message||error);generated=null;}
- }else if(p.taskSpec){
-  generationError="The anonymous browser request and Understanding Engine succeeded, and the project plan was saved. This project family does not yet have an HAxBRO-owned code synthesis engine connected. External AI models and predefined template fallbacks remain disabled; no placeholder files were created.";
-  onStage?.("GENERATION BLOCKED","No predefined templates or deterministic fallback generators will run.");
+ }else if(false && p.taskSpec){
+  generationError="No compatible HAxBRO generator is available for this project family.";
  }
- if(false && p.taskSpec){
+ if(p.taskSpec){
   onStage?.("RESEARCH","Checking optional public code references. They are evidence only, never the generator or an AI model.");
   try{refs=await research(request,p.language)}catch(e){researchError=String(e?.message||e)}
   const researchSummary=refs?{provider:refs.provider,repositoryCount:refs.repositoryCount,sourceFileCount:refs.sourceFileCount,referenceFileCount:refs.referenceFileCount,repositories:(refs.repositories||[]).map(r=>({name:r.fullName,url:r.url,license:r.license,stars:r.stars,files:(r.files||[]).map(f=>({path:f.path,kind:f.kind,url:f.url}))})),licensePolicy:refs.licensePolicy,note:refs.note}:null;
