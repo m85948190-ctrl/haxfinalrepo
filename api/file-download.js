@@ -27,7 +27,8 @@ export default async function (req, res) {
   const file = await storage.get(key);
   if (!file?.buffer) return res.status(404).send('File not found.');
   res.setHeader('Content-Type', file.contentType || 'application/octet-stream');
-  res.setHeader('Content-Disposition', `attachment; filename="${name}"; filename*=UTF-8''${encodeURIComponent(name)}`);
+  const disposition = req.query?.inline === '1' ? 'inline' : 'attachment';
+  res.setHeader('Content-Disposition', `${disposition}; filename="${name}"; filename*=UTF-8''${encodeURIComponent(name)}`);
   res.setHeader('Cache-Control', 'private, no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.send(file.buffer);
