@@ -80,7 +80,7 @@ export default async function (req, res) {
       <div><h2>${esc(heading)}</h2><p>${esc(body)}</p></div>
     </section>`).join("");
 
-  const canonical = "https://haxbro.hatchable.site/news/" + slug;
+  const canonical = "https://haxbro.pages.dev/news/" + slug;
   const html = `<!doctype html>
 <html lang="en">
 <head>

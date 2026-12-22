@@ -12,7 +12,7 @@ const sections = [
 ];
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 export default async function(req,res){
-  const canonical='https://haxbro.hatchable.site/news/kai-51-the-intelligence-layer-behind-haxbro-ai';
+  const canonical='https://haxbro.pages.dev/news/kai-51-the-intelligence-layer-behind-haxbro-ai';
   const body=sections.map(([h,p],i)=>'<section><small>0'+(i+1)+'</small><div><h2>'+esc(h)+'</h2><p>'+esc(p)+'</p></div></section>').join('');
   res.status(200);
   res.setHeader('content-type','text/html; charset=utf-8');
