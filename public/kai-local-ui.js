@@ -16,7 +16,7 @@
       picker.style.cursor = "default";
       picker.style.pointerEvents = "none";
       picker.setAttribute("aria-expanded","false");
-      picker.title = guestOnly ? "Mobile normal chat uses the guest AI failover network; local Qwen is disabled in this route." : "KAI uses one shared Qwen3-0.6B Q4_K_M model locally on this device.";
+      picker.title = guestOnly ? "Mobile normal chat uses the guest AI failover network; local Qwen is disabled in this route." : "Desktop KAI uses the local Qwen3-0.6B Q3_K_M model when it is ready.";
     }
     const menu = document.getElementById("modelPickerMenu");
     if (menu) {
