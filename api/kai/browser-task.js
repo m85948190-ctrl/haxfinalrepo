@@ -5,7 +5,6 @@ export const methods = ["POST", "OPTIONS"];
 
 const clean = (v, n=5000) => String(v ?? "").replace(/\u0000/g, "").trim().slice(0,n);
 const wait = ms => new Promise(r => setTimeout(r, ms));
-
 function safeUrl(raw) {
   try {
     const u = new URL(String(raw || ""));
@@ -14,7 +13,7 @@ function safeUrl(raw) {
     if (h === "localhost" || h.endsWith(".localhost") || h === "0.0.0.0" || h === "::1" ||
         /^127\./.test(h) || /^10\./.test(h) || /^192\.168\./.test(h) ||
         /^172\.(1[6-9]|2\d|3[01])\./.test(h) || h.startsWith("169.254.") ||
-        h.endsWith(".local") || h.endsWith(".internal") || h.startsWith("fc") || h.startsWith("fd")) return null;
+        h.endsWith(".local") || h.endsWith(".internal") || h.startsWith("fc") || h.startsWith("fd") || h.startsWith("fe80:")) return null;
     return u.href;
   } catch { return null; }
 }
@@ -26,18 +25,19 @@ export default async function(req, res) {
   const prompt = clean(req.body?.prompt, 3000);
   const action = clean(req.body?.action || "read", 20).toLowerCase();
   if (!url) return res.status(400).json({ok:false,error:"Enter a valid public website URL."});
-  if (!prompt && action !== "read") return res.status(400).json({ok:false,error:"Enter a task or message to send."});
-  if (!["read","submit","search"].includes(action)) return res.status(400).json({ok:false,error:"Unsupported browser action."});
+  if (!prompt && action !== "read" && action !== "inspect") return res.status(400).json({ok:false,error:"Enter a task or message to send."});
+  if (!["read","submit","search","inspect"].includes(action)) return res.status(400).json({ok:false,error:"Unsupported browser action."});
 
   try {
     const result = await browser.session(async page => {
       await page.setViewport({width:1365,height:900});
       await page.goto(url, {waitUntil:"domcontentloaded"});
-      await wait(1200);
+      await wait(900);
       const initial = await page.evaluate(() => ({
         title: document.title || "",
         url: location.href,
         text: (document.body?.innerText || "").trim().slice(0,7000),
+        hasPassword:!!document.querySelector('input[type="password"]'),
         fields: Array.from(document.querySelectorAll("textarea,input:not([type=hidden]),[contenteditable=true]"))
           .filter(e => e.getClientRects().length)
           .map(e => ({tag:e.tagName,type:e.getAttribute("type")||"",placeholder:e.getAttribute("placeholder")||"",
@@ -46,15 +46,17 @@ export default async function(req, res) {
           .filter(e => e.getClientRects().length)
           .map(e => (e.innerText||e.value||e.getAttribute("aria-label")||"").trim()).filter(Boolean).slice(0,30)
       }));
-      if (/automated access is not allowed|automated access.*not allowed/i.test(initial.text)) {
+      if (/verify you are human|captcha|robot check|automated requests|automated access is not allowed|access denied by bot protection/i.test(initial.text)) {
         return {ok:false,blocked:true,url:initial.url,title:initial.title,text:initial.text,
-          message:"This site explicitly declined automated access on this page. No attempt was made to bypass that restriction."};
+          message:"This site presented bot protection or a CAPTCHA. No bypass was attempted."};
       }
+      if(action==="inspect")return {ok:true,...initial,note:"Read-only inspection of visible page text, fields and buttons. No interaction was performed."};
       let submitted = false;
       if (action !== "read") {
+        if(initial.hasPassword)return {ok:false,blocked:true,url:initial.url,title:initial.title,text:initial.text,message:"This page requires sign-in. No credentials were entered."};
         const selector = await page.evaluate(() => {
           const nodes = Array.from(document.querySelectorAll("textarea,input:not([type=hidden]),[contenteditable=true]"))
-            .filter(e => e.getClientRects().length && !e.disabled);
+            .filter(e => e.getClientRects().length && !e.disabled && e.getAttribute("type")!=="password");
           const score = e => {
             const s = [e.getAttribute("placeholder"),e.getAttribute("aria-label"),e.getAttribute("name"),e.getAttribute("data-testid")].join(" ").toLowerCase();
             return (e.tagName==="TEXTAREA"?8:0)+(e.isContentEditable?7:0)+(/message|chat|prompt|ask|search|query|type/i.test(s)?6:0);
@@ -81,7 +83,7 @@ export default async function(req, res) {
         });
         if(sendSelector){await page.click(sendSelector);submitted=true;}
         else {await page.press(selector,"Enter");submitted=true;}
-        await wait(1800);
+        await wait(1500);
       }
       const final = await page.evaluate(() => ({
         title:document.title||"",url:location.href,

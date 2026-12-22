@@ -9,7 +9,7 @@ async function kaiCompute({system="",prompt="",maxTokens=8000}){
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),24000);
   try{
-    const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",signal:controller.signal,headers:{Authorization:"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":"https://haxbro.hatchable.site","X-Title":"HAxBRO KAI 51"},body:JSON.stringify({model,messages:[{role:"system",content:String(system)},{role:"user",content:String(prompt)}],max_tokens:Math.min(Number(maxTokens)||5000,5000),temperature:0.2})});
+    const r=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",signal:controller.signal,headers:{Authorization:"Bearer "+key,"Content-Type":"application/json","HTTP-Referer":"https://haxbro.pages.dev","X-Title":"HAxBRO KAI 51"},body:JSON.stringify({model,messages:[{role:"system",content:String(system)},{role:"user",content:String(prompt)}],max_tokens:Math.min(Number(maxTokens)||5000,5000),temperature:0.2})});
     const raw=await r.text();
     if(!r.ok) throw new Error("KAI compute HTTP "+r.status+": "+raw.slice(0,300));
     const j=JSON.parse(raw),text=j?.choices?.[0]?.message?.content||"";
