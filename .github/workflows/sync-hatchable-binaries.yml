@@ -1,0 +1,51 @@
+name: Sync missing Hatchable binary assets
+
+on:
+  push:
+    branches:
+      - haxbro-live-v35-migration
+    paths:
+      - ".github/workflows/sync-hatchable-binaries.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: haxbro-live-v35-migration
+      - name: Download and verify current Hatchable assets
+        shell: bash
+        env:
+          SOURCE: https://haxbro-ai-tujj.hatchable.site
+        run: |
+          set -euo pipefail
+          while read -r sha path; do
+            mkdir -p "$(dirname "$path")"
+            curl --fail --location --retry 3 --retry-all-errors "$SOURCE/$path" -o "$path"
+            echo "$sha  $path" | sha256sum --check -
+          done <<'ASSETS'
+          0235f8b1c6e5d592c4a09a2935c61f465a86129f6535d2bb1920450fbf931b92 public/haxbro-ui-ambient.mp4
+          7fb75d105ec915367dba6016dafa419fb3b200ef2c61dfd64463b6108990842d public/kai-videos/idle.mp4
+          7f4de0984df477cd5a9555e14ab10f2a1db8dc6bd59a39bcb66996bb55afc87b public/kai-videos/searching.mp4
+          e110ea19d60a380ac02f26ddb4144e0a698e1935a20d1055bcd203c0779139e1 public/kai-videos/thinking.mp4
+          f0a3427e9b7607c30650b5b316aa6fae5c04f2dbd32c0d7b8022abc30d279b27 public/kai-videos/typing.mp4
+          ced5c48a8c7c42456d44235da04045b7ce3cb1ef6e349c16ec3ccff2affc12e0 public/media/haxbro-robot-face.webp
+          a80586aa4ead0bc34a14e9b46b5d8398889b0c5228436e489e86e380bcd204e3 public/media/haxbro-robot-humanoid.jpg
+          fb379d247189f4289edc80ac709439270e74920e88016034e13c985579e0d2e1 public/media/monolith-detail.jpg
+          3bf982df147401c7e1e60969db782685943d11485b4b7841924950e6f318e5f1 public/media/monolith-hero.jpg
+          05664d1bbefcaf8586259f1676cbf648fdd715b1fcb41c4e8322f0ec88a592be public/media/monolith-interior.jpg
+          df1dd7382390c12441b9ab1fa759e795476865b3597a3c3fcd03433f762f5929 public/media/website-robot.mp4
+          ASSETS
+      - name: Commit binary assets to migration branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/
+          git commit -m "Add remaining verified Hatchable binary assets"
+          git push origin haxbro-live-v35-migration
