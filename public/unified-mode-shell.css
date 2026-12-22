@@ -33,3 +33,9 @@
 .chat-panel.haxbro-mode-search #chatForm{display:flex!important}
 .chat-panel.haxbro-mode-search .hint{display:block!important}
 @media(max-width:700px){.haxbro-mode-dock{padding:9px 12px 8px}.haxbro-mode-capsule{width:min(100%,340px)}.haxbro-mode-capsule button{min-height:36px;font-size:12px}.haxbro-mode-stage{min-height:0}}
+/* Build-mode iframe must occupy the complete flex space on desktop and mobile. */
+.chat-panel.haxbro-mode-build{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+.chat-panel.haxbro-mode-build #haxbroModeStage:not([hidden]){display:block!important;position:relative!important;flex:1 1 0!important;height:0!important;width:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+#haxbroBuildPane.haxbro-mode-pane{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important}
+#haxbroBuildPane>.haxbro-mode-frame{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;border:0!important;background:#050505!important}
+@media(max-width:700px){.chat-panel.haxbro-mode-build #haxbroModeStage:not([hidden]){flex:1 1 0!important;height:0!important;min-height:0!important}#haxbroBuildPane>.haxbro-mode-frame{height:100%!important;min-height:100%!important}}

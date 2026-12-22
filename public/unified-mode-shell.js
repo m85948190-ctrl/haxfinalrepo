@@ -8,7 +8,7 @@ function ensure(){
  if($("haxbroModeDock"))return true;
  const head=panel.querySelector(".chat-head"),form=$("chatForm");
  const dock=document.createElement("nav");dock.id="haxbroModeDock";dock.className="haxbro-mode-dock";dock.setAttribute("aria-label","HAxBRO workspace modes");
- dock.innerHTML='<div class="haxbro-mode-capsule" role="tablist" aria-label="Choose workspace"><button type="button" role="tab" data-mode="ask" aria-selected="true" class="active">Ask</button><button type="button" role="tab" data-mode="build" aria-selected="false">Build</button><button type="button" role="tab" data-mode="explore" aria-selected="false">Explore</button><span class="haxbro-capsule-indicator" aria-hidden="true"></span></div>';
+ dock.innerHTML='<div class="haxbro-mode-capsule" role="tablist" aria-label="Choose workspace"><button type="button" role="tab" data-mode="ask" aria-selected="true" class="active">Ask</button><button type="button" role="tab" data-mode="build" aria-selected="false">Build</button><button type="button" role="tab" data-mode="explore" aria-selected="false">Search</button><span class="haxbro-capsule-indicator" aria-hidden="true"></span></div>';
  stage=document.createElement("section");stage.id="haxbroModeStage";stage.className="haxbro-mode-stage";stage.hidden=true;
  if(head)head.insertAdjacentElement("afterend",dock);else panel.prepend(dock);
  if(form)form.insertAdjacentElement("beforebegin",stage);else panel.append(stage);
@@ -19,7 +19,7 @@ function ensure(){
  const buildPane=document.createElement("div");buildPane.id="haxbroBuildPane";buildPane.className="haxbro-mode-pane";buildPane.append(buildFrame);
  searchHost=document.createElement("div");searchHost.id="haxbroSearchPane";searchHost.className="haxbro-mode-pane haxbro-search-pane";
  stage.append(buildPane,searchHost);
- buildFrame.addEventListener("load",()=>{try{const d=buildFrame.contentDocument;const a=d.querySelector(".top-right a");if(a)a.remove();d.documentElement.classList.add("haxbro-embedded-maker")}catch{}});
+ buildFrame.loading="eager";buildFrame.addEventListener("load",()=>{try{const d=buildFrame.contentDocument;const a=d.querySelector(".top-right a.back-to-chat")||d.querySelector(".top-right a");if(a){a.textContent="← Back to HAxBRO Chat";a.href="/app/";a.setAttribute("aria-label","Back to HAxBRO Chat");a.addEventListener("click",e=>{e.preventDefault();try{window.parent.HAxBROUnifiedModes?.switchMode("ask")}catch{window.parent.location.href="/app/"}} ,true)}d.documentElement.classList.add("haxbro-embedded-maker")}catch{}});
  window.HAxBROUnifiedModes={switchMode,mode:()=>mode,buildFrame};
  return true;
 }
@@ -36,7 +36,7 @@ function switchMode(next){
  if(messages)messages.hidden=!showChat;
  if(shortcuts)shortcuts.hidden=mode!=="ask";
  if(form){form.hidden=!showChat;form.style.setProperty("display",showChat?"flex":"none","important");form.style.setProperty("position",showChat?"absolute":"static","important");form.style.setProperty("z-index",showChat?"2147483000":"auto","important");}
- if(hint){hint.hidden=!showChat;hint.textContent=window.HAxBRO_DISABLE_LOCAL_QWEN===true?"Guest AI network · automatic provider failover · Enter to send":"Device-optimized local KAI model · Enter to send"}
+ if(hint){hint.hidden=!showChat;hint.textContent="KAI is ready · Enter to send"}
  if(head)head.hidden=false;
  stageEl.hidden=mode!=="build";
  if(mode!=="explore")window.HAxBROXpro?.close?.();
