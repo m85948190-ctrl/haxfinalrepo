@@ -62,6 +62,6 @@
   window.HAxBROKai51WorkspaceTools = Object.freeze({
     version:"workspace-tools-v1",
     route,
-    capabilities:["web search","read-only managed browser","App Maker","Code Writer","File Creator (PDF/PPTX/ZIP)","Decoder","Encoder","X Pro / DeepX website analysis"]
+    capabilities:["Ask mode","Build mode with App Maker","Search mode","web search","read-only managed browser","multi-step anonymous browser automation","App Maker project creation and modification","File Creator (PDF/PPTX/ZIP)","Decoder","Encoder","X Pro / DeepX website analysis"]
   });
 })();
