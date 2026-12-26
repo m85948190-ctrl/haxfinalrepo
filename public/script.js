@@ -346,7 +346,7 @@ if(input)input.value='';resize();const socialReply=null;/* All normal chat turns
       setBusy(true,'heavy',{deferActivity:true});
       kaiActivityStart('heavy');
       const history=active()?.items?.slice(-12)||[];
-/* Normal HAxBRO chat always runs independent Bing search first, then the guest AI response workflow. App creation and coding are handled in their dedicated workspaces. */const shouldSearch=true;
+/* Normal HAxBRO chat always runs independent Bing search first, then the guest AI response workflow. App creation and coding are handled in their dedicated workspaces. */const shouldSearch=opts.searchMode==='deep'||opts.searchMode==='quick'||window.HAxBROSearchMode===true||/\b(?:search(?: the)? web|look up|research|latest|current|today|news|sources?|find (?:me )?(?:information|results|sources)|what happened today)\b/i.test(value);
 let dualBrowserSources=[];
 let dualBrowserFailures=[];
 let bingSearchSources=[];
@@ -412,10 +412,8 @@ if(shouldSearch){
         return true;
       }
       const aiFailure=dualBrowserFailures.map(x=>String(x?.error||'')).filter(Boolean).join(' | ')||'The guest AI route returned no verified answer.';
-      kaiActivityStep('ai-generation','AI response generation',aiFailure,'','error');
-      kaiActivityFinish({sources:bingSearchSources,provider:'AI response',sourceCount:bingSearchSources.length,generated:false,error:aiFailure});
-      addMessage("I couldn't generate the response. "+aiFailure,'bot');
-      return true;
+      kaiActivityStep('ai-generation','Guest AI bridge unavailable',aiFailure+' Local Qwen will take over.','','error');
+      console.warn('HAxBRO guest AI bridge did not return a verified answer; continuing to local Qwen.',aiFailure);
 }else{
   kaiActivityStep('chat-understanding','Understanding your message','Preparing a direct response using recent conversation context.','','running');
 }
@@ -518,6 +516,27 @@ if(shouldSearch){
         if(streamWrap){streamWrap.remove();streamWrap=null;streamBubble=null;}
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
         console.warn('KAI local model failed',e);
+        /* Recover through the AlgoChat guest bridge only if on-device Qwen cannot answer. */
+        if(!dualBrowserSources.length){
+          try{
+            kaiActivityStep('algochat-fallback','AlgoChat recovery','Local Qwen did not complete; checking the AlgoChat guest bridge.','','running');
+            const bridgeResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history})});
+            const bridgeData=await bridgeResponse.json().catch(()=>({}));
+            const bridgeAnswer=(Array.isArray(bridgeData.answerContext)?bridgeData.answerContext:[]).find(x=>x&&String(x.response||'').trim());
+            if(bridgeResponse.ok&&bridgeAnswer){
+              kaiActivitySet('algochat-fallback','done','A verified guest AI response was returned.');
+              kaiActivityFinish({provider:bridgeAnswer.engine||'AlgoChat',local:false,generated:true});
+              addMessage(String(bridgeAnswer.response).trim(),'bot',true,bridgeAnswer.links||[],{provider:bridgeAnswer.engine||'AlgoChat'});
+              return true;
+            }
+            dualBrowserFailures=Array.isArray(bridgeData.failures)?bridgeData.failures:[{engine:'AlgoChat bridge',error:bridgeData.error||'No verified guest response returned.'}];
+            kaiActivitySet('algochat-fallback','error','The guest bridge returned no verified answer.');
+          }catch(bridgeError){
+            if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
+            dualBrowserFailures=[{engine:'AlgoChat bridge',error:String(bridgeError?.message||bridgeError)}];
+            kaiActivitySet('algochat-fallback','error',String(bridgeError?.message||bridgeError));
+          }
+        }
         kaiActivitySet('router','error',activeModelName+' could not complete this response on this device.');
         const failureDetails=String(e?.message||e||'unknown local model failure').slice(0,900);
         if(dualBrowserSources.length){
