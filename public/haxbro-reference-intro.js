@@ -29,7 +29,8 @@ function boot(){
  try{if(sessionStorage.getItem(KEY)==='1')return}catch{}
  root=makeOverlay();
  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
- if(!ctx){root.querySelector('.hbri-showcase').hidden=false;return}
+ active=true;
+ if(!ctx){root.querySelector('.hbri-showcase').hidden=false;root.classList.add('hbri-showcase-on');return}
  let w=innerWidth,h=innerHeight,dpr=1;
  const resize=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};
  resize();resizeHandler=resize;window.addEventListener('resize',resizeHandler,{passive:true});
