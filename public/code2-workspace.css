@@ -207,3 +207,70 @@ body.hb2-workspace .hb2-workspace-choice small{max-width:175px;color:#858680;fon
 body.hb2-workspace .hb2-workspace-choice i{position:absolute;right:15px;top:17px;color:#888;font-style:normal}
 @media(max-width:680px){body.hb2-workspace .hb2-workspace-choices{grid-template-columns:1fr;gap:8px;margin-top:23px}body.hb2-workspace .hb2-workspace-choice{min-height:88px;padding:13px 14px 13px 54px;justify-content:center}body.hb2-workspace .hb2-choice-icon{position:absolute;left:14px;top:16px}body.hb2-workspace .hb2-workspace-choice i{top:16px}}
 
+
+
+/* Matte-white HAxBRO workspace refinement: presentation only; no request or response code. */
+:root{--hb2-paper:#fff;--hb2-white:#fff;--hb2-ink:#0a0a0a;--hb2-muted:#52525b;--hb2-line:#e4e4e7;--hb2-soft:#f8f9fa}
+html,body{background:#fff!important;color:#0a0a0a!important}
+body.hb2-workspace .app-shell{background:#fff!important;min-height:calc(100dvh - 64px)!important}
+body.hb2-workspace .sidebar{background:#f8f9fa!important;border-right:1px solid #e4e4e7!important}
+body.hb2-workspace .hb2-side-brand{border-bottom-color:#e4e4e7!important}
+body.hb2-workspace .hb2-hx-mark{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#0a0a0a;color:#fff;font:700 11px/1 var(--hb2-font);letter-spacing:-.04em}
+body.hb2-workspace .hb2-side-brand strong{color:#0a0a0a!important}
+body.hb2-workspace .hb2-side-brand small{color:#71717a!important;letter-spacing:0!important;font:500 10px/1.2 var(--hb2-font)!important}
+body.hb2-workspace .chat-panel{background:#fff!important;min-height:calc(100dvh - 64px)!important}
+body.hb2-workspace .chat-head{background:rgba(255,255,255,.94)!important;border-bottom-color:#e4e4e7!important}
+body.hb2-workspace .messages{background:#fff!important}
+body.hb2-workspace .messages>.hero-welcome{margin:clamp(42px,11vh,124px) auto 26px!important}
+body.hb2-workspace .hb2-welcome-mark{width:46px;height:46px;margin-bottom:17px;border:1px solid #e4e4e7;border-radius:14px;background:#fff;box-shadow:0 5px 18px rgba(10,10,10,.035)}
+body.hb2-workspace .hb2-welcome-hx{color:#0a0a0a;font:750 14px/1 var(--hb2-font);letter-spacing:-.06em}
+body.hb2-workspace .hero-welcome .hero-kicker{color:#71717a!important;font:650 9px/1.2 var(--hb2-font)!important;letter-spacing:.15em!important}
+body.hb2-workspace .hero-welcome h1{color:#0a0a0a!important;font:600 clamp(36px,5vw,56px)/1.06 var(--hb2-font)!important;letter-spacing:-.065em!important}
+body.hb2-workspace .hero-welcome h1 span{color:#71717a!important}
+body.hb2-workspace .hero-welcome p{color:#52525b!important;font:400 13px/1.75 var(--hb2-font)!important}
+body.hb2-workspace .chat-head .terminal{color:#52525b!important}
+body.hb2-workspace .haxbro-mode-dock{padding:15px 20px 9px!important;background:#fff!important}
+body.hb2-workspace .haxbro-mode-capsule{position:relative!important;isolation:isolate!important;gap:0!important;padding:4px!important;border:1px solid #e4e4e7!important;border-radius:999px!important;background:#f8f9fa!important;box-shadow:none!important}
+body.hb2-workspace .haxbro-mode-capsule:before{content:"";position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:#0a0a0a;transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+body.hb2-workspace #haxbroModeDock[data-active="build"] .haxbro-mode-capsule:before{transform:translateX(100%)}
+body.hb2-workspace #haxbroModeDock[data-active="explore"] .haxbro-mode-capsule:before,body.hb2-workspace #haxbroModeDock[data-active="search"] .haxbro-mode-capsule:before{transform:translateX(200%)}
+body.hb2-workspace .haxbro-mode-capsule button{z-index:1!important;min-width:92px!important;height:34px!important;flex:1 1 0!important;padding:0 17px!important;background:transparent!important;color:#52525b!important;font:600 11px var(--hb2-font)!important;letter-spacing:0!important;box-shadow:none!important}
+body.hb2-workspace .haxbro-mode-capsule button.active{background:transparent!important;color:#fff!important;box-shadow:none!important}
+body.hb2-workspace #chatForm.composer{position:sticky!important;z-index:300!important;width:min(860px,calc(100% - 56px))!important;margin:12px auto 7px!important;padding:12px 14px 10px!important;gap:9px!important;border:1px solid #e4e4e7!important;border-radius:30px!important;background:#fff!important;box-shadow:0 7px 28px rgba(10,10,10,.055)!important;backdrop-filter:blur(16px)!important;transition:box-shadow .28s,border-color .28s,transform .28s!important}
+body.hb2-workspace:not(.hb2-composer-docked) #chatForm.composer{margin-top:18px!important;box-shadow:0 12px 38px rgba(10,10,10,.07)!important}
+body.hb2-workspace #chatForm.composer:before{content:"";position:absolute;z-index:-1;inset:-15px;border-radius:42px;background:radial-gradient(62% 70% at 50% 50%,rgba(59,130,246,.20),rgba(99,102,241,.09) 55%,transparent 78%);filter:blur(17px);opacity:1;pointer-events:none;transition:opacity .28s ease}
+body.hb2-workspace.hb2-composer-docked #chatForm.composer:before{opacity:0}
+body.hb2-workspace #chatForm .input-wrap{min-width:0!important;min-height:42px!important;padding:0 8px!important;border:0!important;border-radius:0!important;background:transparent!important}
+body.hb2-workspace #chatForm .input-wrap>.terminal,body.hb2-workspace #chatForm .model-picker{display:none!important}
+body.hb2-workspace #promptInput{width:100%!important;min-height:38px!important;max-height:176px!important;padding:9px 2px!important;color:#0a0a0a!important;font:400 14px/1.6 Inter,system-ui,sans-serif!important}
+body.hb2-workspace #promptInput::placeholder{color:#a1a1aa!important}
+body.hb2-workspace #chatForm .float-tool.mic{width:28px!important;height:28px!important;min-width:28px!important;flex:0 0 28px!important;border:1px solid #e4e4e7!important;border-radius:50%!important;background:#f8f9fa!important;color:#52525b!important;box-shadow:none!important}
+body.hb2-workspace #chatForm .send{width:36px!important;height:36px!important;min-width:36px!important;border-radius:50%!important;background:#0a0a0a!important;color:#fff!important}
+body.hb2-workspace #chatForm .send:hover{background:#27272a!important}
+body.hb2-workspace .hint{color:#71717a!important;font:500 10px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:0!important}
+body.hb2-workspace .kai-activity{border-color:#e4e4e7!important;border-radius:16px!important;background:#f8f9fa!important;box-shadow:0 4px 18px rgba(10,10,10,.035)!important}
+body.hb2-workspace .messages .message .bubble{border-color:#e4e4e7!important;border-radius:17px!important;background:#fff!important;color:#0a0a0a!important;font:400 14px/1.75 Inter,system-ui,sans-serif!important}
+body.hb2-workspace .messages .user-msg .bubble{border-color:#e4e4e7!important;background:#f8f9fa!important;color:#0a0a0a!important}
+body.hb2-workspace .hax-code-wrap{overflow:hidden!important;border:1px solid #27272a!important;border-radius:14px!important;background:#09090b!important;color:#f4f4f5!important;box-shadow:none!important}
+body.hb2-workspace .hax-code-bar{background:#111113!important;border-bottom:1px solid #27272a!important;color:#a1a1aa!important}
+body.hb2-workspace .hax-code-brand{color:#f4f4f5!important}
+body.hb2-workspace .hax-code-bar button{border:1px solid #3f3f46!important;border-radius:8px!important;background:#202024!important;color:#fff!important}
+body.hb2-workspace .hax-code{background:#09090b!important;color:#f4f4f5!important}
+body.hb2-workspace .mobile-drawer{background:#f8f9fa!important}
+body.hb2-workspace .mobile-menu{display:grid!important}
+.hb2-mobile-backdrop{display:none}
+@media(max-width:680px){
+ body.hb2-workspace .app-shell{display:block!important;min-height:calc(100dvh - 58px)!important}
+ body.hb2-workspace .sidebar{position:fixed!important;z-index:1401!important;top:0!important;bottom:0!important;left:0!important;width:min(290px,86vw)!important;height:100dvh!important;min-height:0!important;display:flex!important;transform:translateX(-105%)!important;transition:transform .24s cubic-bezier(.2,.8,.2,1)!important;box-shadow:18px 0 48px rgba(0,0,0,.10)!important}
+ body.hb2-workspace.hb2-mobile-sidebar-open .sidebar{transform:translateX(0)!important}
+ body.hb2-workspace .hb2-mobile-backdrop{display:block;position:fixed;z-index:1400;inset:0;width:100%;height:100%;border:0;background:rgba(10,10,10,.24);opacity:0;pointer-events:none;transition:opacity .24s}
+ body.hb2-workspace.hb2-mobile-sidebar-open .hb2-mobile-backdrop{opacity:1;pointer-events:auto}
+ body.hb2-workspace .mobile-menu{z-index:1390!important}
+ body.hb2-workspace .chat-panel{min-height:calc(100dvh - 58px)!important}
+ body.hb2-workspace #chatForm.composer{width:calc(100% - 24px)!important;margin:10px auto 6px!important;padding:9px 10px!important;border-radius:25px!important}
+ body.hb2-workspace #promptInput{font-size:13px!important}
+ body.hb2-workspace .haxbro-mode-capsule{width:min(100%,330px)!important}
+ body.hb2-workspace .haxbro-mode-capsule button{min-width:0!important;padding:0 10px!important}
+ body.hb2-workspace .messages>.hero-welcome{margin:clamp(34px,9vh,76px) auto 18px!important}
+}
+@media(prefers-reduced-motion:reduce){body.hb2-workspace #chatForm.composer,body.hb2-workspace #chatForm.composer:before,body.hb2-workspace .haxbro-mode-capsule:before,body.hb2-workspace .sidebar,.hb2-mobile-backdrop{transition:none!important}}
