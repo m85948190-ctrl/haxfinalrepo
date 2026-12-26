@@ -56,7 +56,7 @@ function renderWelcome(panel){
  toolsHead.append(make("h2","","More ways to work"),make("span","","TOOLS & SHORTCUTS"));
  const toolsGrid=make("div","hb3-tool-grid");
  const toolData=[
-  ["code","Code Writer","Write and work with code.","⌘",()=>{const a=$(".code-writer-link",sidebar||document);if(a)a.click();}],
+  ["code","Code Writer","Write and work with code.","⌘",()=>{const a=$(".code-writer-link",document);if(a)a.click();}],
   ["study","Study Mode","Learn a topic step by step.","✳",()=>$("#studyBtn")?.click()],
   ["attach","Add an image","Bring an image into your conversation.","＋",()=>$("#attachBtn")?.click()],
   ["voice","Voice input","Speak instead of typing.","◖",()=>$("#micBtn")?.click()]
