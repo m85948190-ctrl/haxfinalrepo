@@ -81,3 +81,9 @@ body.hb2-workspace .hb2-mobile-backdrop{display:none!important}
  body.hb2-workspace.ha-has-conversation #chatForm.ha-composer{margin-bottom:max(5px,env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:reduce){.ha-landing,body.hb2-workspace #chatForm.ha-composer:before,body.hb2-workspace #chatForm.ha-composer:after,body.hb2-workspace #messages .message{animation:none!important;transition:none!important}}
+
+body.hb2-workspace .ha-sidebar-backdrop{display:none!important}
+@media(max-width:760px){
+ body.hb2-workspace .ha-sidebar-backdrop{position:fixed!important;inset:0!important;z-index:1390!important;display:block!important;border:0!important;background:rgba(14,20,29,.24)!important;opacity:0!important;pointer-events:none!important;transition:opacity .25s!important}
+ body.hb2-workspace.ha-sidebar-open .ha-sidebar-backdrop{opacity:1!important;pointer-events:auto!important}
+}
