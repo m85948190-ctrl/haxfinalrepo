@@ -28,7 +28,7 @@ function makeLanding(){
  let welcome=$("#messages .hero-welcome");
  if(!welcome){welcome=make("div","ha-home-host");messages.insertBefore(welcome,messages.firstChild)}
  welcome.replaceChildren();
- const placeholder=$("#messages .message.bot-msg").find(m=>/HAxBRO ready\. What are we building today\?/i.test(m.textContent||""));
+ const placeholder=$$("#messages .message.bot-msg").find(m=>/HAxBRO ready\. What are we building today\?/i.test(m.textContent||""));
  if(placeholder)placeholder.classList.add("ha-placeholder-greeting");
  homeHost=welcome;landing=make("section","ha-landing");landing.setAttribute("aria-label","Start a conversation");
  landing.append(make("div","ha-brand-mark","HX"),make("h1","","What’s on your mind?"),make("p","","Ask anything. Build something. Explore what’s possible."));
@@ -40,7 +40,7 @@ function cleanInlineComposer(){
 function placeComposer(){
  if(!form||!panel||!landing||!messages)return;
  cleanInlineComposer();
- const hasMessages=$("#messages .message").some(m=>!m.classList.contains("ha-placeholder-greeting"));
+ const hasMessages=$$("#messages .message").some(m=>!m.classList.contains("ha-placeholder-greeting"));
  const home=activeMode()==="ask"&&!hasMessages;
  document.body.classList.toggle("ha-has-conversation",!home&&activeMode()==="ask"&&hasMessages);
  if(home){if(form.parentElement!==landing)landing.append(form);if(hint&&hint.parentElement!==landing)landing.append(hint)}
