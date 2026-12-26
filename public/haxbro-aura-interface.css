@@ -79,3 +79,9 @@ body.hb2-workspace .app-shell>.ha-main-sidebar{grid-column:1;grid-row:1;position
 .ha-side-icon{width:20px;height:20px;display:grid;place-items:center;font-size:16px}
 body.hb2-workspace .chat-panel{grid-column:2;grid-row:1;min-width:0!important}
 @media(max-width:760px){body.hb2-workspace .app-shell{grid-template-columns:minmax(0,1fr)!important}body.hb2-workspace .app-shell>.ha-main-sidebar{position:fixed!important;left:0;top:0!important;z-index:1500!important;height:100dvh!important;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;box-shadow:18px 0 55px #00000012!important}body.hb2-workspace.hb2-mobile-sidebar-open .app-shell>.ha-main-sidebar{transform:translateX(0)!important}body.hb2-workspace .chat-panel{grid-column:1;grid-row:1}}
+
+/* Fixed rail guarantees consistent guest and desktop layout. */
+body.hb2-workspace .app-shell{display:block!important;min-height:calc(100dvh - 58px)!important}
+body.hb2-workspace .app-shell>.chat-panel{width:calc(100% - 236px)!important;margin-left:236px!important}
+body.hb2-workspace .ha-main-sidebar{position:fixed!important;left:0!important;top:58px!important;bottom:0!important;z-index:1300!important;display:flex!important;flex-direction:column!important;width:236px!important;height:calc(100dvh - 58px)!important;min-height:0!important;padding:22px 15px!important;background:#fff!important;border-right:1px solid #eceef1!important}
+@media(max-width:760px){body.hb2-workspace .app-shell>.chat-panel{width:100%!important;margin-left:0!important}body.hb2-workspace .ha-main-sidebar{top:0!important;height:100dvh!important;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1)!important;box-shadow:18px 0 55px #00000012!important}body.hb2-workspace.hb2-mobile-sidebar-open .ha-main-sidebar{transform:translateX(0)!important}}
