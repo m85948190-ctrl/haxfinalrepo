@@ -39,6 +39,20 @@ function renderWelcome(panel){
  });
  welcome.append(choices);
 }
+
+function openHTMLPreview(){
+ let overlay=$("#hb2-html-preview");if(overlay){overlay.hidden=false;document.body.classList.add("hb2-preview-open");return}
+ overlay=make("section","hb2-preview-overlay");overlay.id="hb2-html-preview";overlay.setAttribute("role","dialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-label","HTML preview workspace");
+ overlay.innerHTML='<div class="hb2-preview-window"><header class="hb2-preview-header"><div class="hb2-preview-brand"><span class="hb2-preview-mark">HX</span><div><strong>HTML Preview</strong><small>LIVE SANDBOX · HAxBRO WORKSPACE</small></div></div><div class="hb2-preview-actions"><button type="button" data-preview="render">▶ Render</button><button type="button" data-preview="close" aria-label="Close preview">×</button></div></header><div class="hb2-preview-workspace"><section class="hb2-preview-editor"><div class="hb2-preview-pane-head"><b>HTML / CSS / JS</b><span>PASTE YOUR CODE</span></div><textarea spellcheck="false" aria-label="HTML source code" placeholder="Paste your complete HTML document here…"></textarea><div class="hb2-preview-editor-foot"><span>Runs in an isolated browser frame</span><button type="button" data-preview="render">Render preview ↗</button></div></section><section class="hb2-preview-stage"><div class="hb2-preview-pane-head"><b>Live preview</b><span class="hb2-preview-live"><i></i> SANDBOX</span></div><div class="hb2-preview-frame-wrap"><iframe title="Rendered HTML preview" sandbox="allow-scripts allow-forms allow-modals allow-popups" referrerpolicy="no-referrer"></iframe></div></section></div><footer class="hb2-preview-footer"><span>HAxBRO HTML RENDERER</span><span>Preview code is isolated from the HAxBRO app.</span></footer></div>';
+ document.body.append(overlay);document.body.classList.add("hb2-preview-open");
+ const editor=$("textarea",overlay),frame=$("iframe",overlay);
+ const render=()=>{const source=editor.value.trim();if(!source){editor.focus();return}frame.srcdoc=source;overlay.dataset.rendered="true"};
+ overlay.addEventListener("click",e=>{const action=e.target.closest("[data-preview]")?.dataset.preview;if(action==="close"){overlay.hidden=true;document.body.classList.remove("hb2-preview-open")}if(action==="render")render();if(e.target===overlay){overlay.hidden=true;document.body.classList.remove("hb2-preview-open")}});
+ editor.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter"){e.preventDefault();render()}});
+ document.addEventListener("keydown",function closeOnEscape(e){if(e.key==="Escape"&&!overlay.hidden){overlay.hidden=true;document.body.classList.remove("hb2-preview-open");document.removeEventListener("keydown",closeOnEscape)}});
+ editor.focus();
+}
+
 function init(){
  const shell=$(".app-shell"),sidebar=$(".sidebar"),panel=$(".chat-panel");
  if(!shell||!sidebar||!panel||document.body.classList.contains("hb2-workspace"))return;
@@ -54,6 +68,7 @@ function init(){
  navItems.forEach(([mode,icon,label])=>{const b=make("button","", "");b.type="button";b.dataset.hb2Mode=mode;const i=make("span","hb2-nav-icon",icon);const t=make("span","",label);b.append(i,t);b.addEventListener("click",()=>switchMode(mode));nav.append(b)});
  const recentLabel=make("div","hb2-sidebar-label","RECENT CHATS");
  const footer=make("div","hb2-side-footer");
+ const previewBtn=make("button","hb2-side-action hb2-html-preview-launch","▤  HTML Preview");previewBtn.type="button";previewBtn.addEventListener("click",openHTMLPreview);footer.append(previewBtn);
  if(pro){pro.textContent="✦  Super Charge";pro.classList.add("hb2-side-action");footer.append(pro)}
  if(codeWriter){codeWriter.textContent="⌘  Code Writer";codeWriter.classList.add("hb2-side-action");footer.append(codeWriter)}
  if(install){install.textContent="↓  Install HAxBRO";install.classList.add("hb2-side-action");footer.append(install)}
