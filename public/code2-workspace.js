@@ -21,7 +21,7 @@ function switchMode(mode){
 function syncMode(mode){
  const active=normalizeMode(mode||window.HAxBROUnifiedModes?.mode?.()||"ask");
  decorateModeDock();
- $(".hb2-nav button").forEach(b=>b.classList.toggle("active",b.dataset.hb2Mode===active));
+ $$(".hb2-nav button").forEach(b=>b.classList.toggle("active",b.dataset.hb2Mode===active));
  const label=active==="build"?"BUILD":active==="explore"?"EXPLORE":"ASK";
  const badge=$("#headMode");if(badge)badge.textContent=label;
  const hint=$("#modeHint");if(hint)hint.textContent=active==="build"?"Create and preview an app":active==="explore"?"Investigate with XPro":"Ask HAxBRO anything";
