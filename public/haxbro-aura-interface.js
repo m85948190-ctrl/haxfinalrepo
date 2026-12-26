@@ -18,7 +18,7 @@ function syncMode(mode){
 }
 function buildSidebar(){
  const shell=$(".app-shell");
- if(!sidebar&&shell){sidebar=make("aside","ha-main-sidebar");sidebar.id="haMainSidebar";sidebar.setAttribute("aria-label","HAxBRO navigation");shell.insertBefore(sidebar,panel)}
+ if(!sidebar){sidebar=make("aside","ha-main-sidebar");sidebar.id="haMainSidebar";sidebar.setAttribute("aria-label","HAxBRO navigation");document.body.append(sidebar)}
  if(!sidebar)return;
  const brand=make("div","ha-side-brand");brand.append(make("span","ha-side-mark","HX"),make("strong","","HAxBRO AI"));
  const wrap=make("div","ha-side-new-wrap");
@@ -60,8 +60,8 @@ function placeComposer(){
 }
 function init(){
  panel=$(".chat-panel");sidebar=$("#haMainSidebar");form=$("#chatForm");
- if(!panel||!form||document.body.dataset.haAuraReadyV3==="1")return;
- document.body.dataset.haAuraReadyV3="1";document.body.classList.add("hb2-workspace");
+ if(!panel||!form||document.body.dataset.haAuraReadyV4==="1")return;
+ document.body.dataset.haAuraReadyV4="1";document.body.classList.add("hb2-workspace");
  buildSidebar();buildLanding();
  const input=$("#promptInput");if(input)input.placeholder="Message HAxBRO…";
  const messages=$("#messages");
