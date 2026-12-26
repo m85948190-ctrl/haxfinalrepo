@@ -2,13 +2,37 @@
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
-function switchMode(mode){const api=window.HAxBROUnifiedModes;if(api?.switchMode)api.switchMode(mode);syncMode(mode)}
+function normalizeMode(mode){return mode==="search"?"explore":mode||"ask"}
+function decorateModeDock(){
+ const dock=$("#haxbroModeDock");if(!dock)return;
+ const search=dock.querySelector('button[data-mode="search"]');
+ const explore=dock.querySelector('button[data-mode="explore"]');
+ if(search)search.textContent="Explore";
+ if(explore)explore.textContent="Explore";
+}
+function switchMode(mode){
+ const dock=$("#haxbroModeDock");
+ const target=mode==="explore"&&dock&&!dock.querySelector('button[data-mode="explore"]')&&dock.querySelector('button[data-mode="search"]')?"search":mode;
+ const api=window.HAxBROUnifiedModes;
+ if(api?.switchMode)api.switchMode(target);
+ else dock?.querySelector('button[data-mode="'+target+'"]')?.click();
+ syncMode(mode);
+}
 function syncMode(mode){
- const active=mode||window.HAxBROUnifiedModes?.mode?.()||"ask";
- $$(".hb2-nav button").forEach(b=>b.classList.toggle("active",b.dataset.hb2Mode===active));
+ const active=normalizeMode(mode||window.HAxBROUnifiedModes?.mode?.()||"ask");
+ decorateModeDock();
+ $(".hb2-nav button").forEach(b=>b.classList.toggle("active",b.dataset.hb2Mode===active));
  const label=active==="build"?"BUILD":active==="explore"?"EXPLORE":"ASK";
  const badge=$("#headMode");if(badge)badge.textContent=label;
  const hint=$("#modeHint");if(hint)hint.textContent=active==="build"?"Create and preview an app":active==="explore"?"Investigate with XPro":"Ask HAxBRO anything";
+}
+function renderWelcome(panel){
+ const welcome=$(".hero-welcome",panel);if(!welcome||welcome.dataset.hb2Welcome==="1")return;
+ welcome.dataset.hb2Welcome="1";
+ welcome.innerHTML='<img class="hero-logo-image" src="/logo-symbol.svg" alt="HAxBRO AI"><div class="hero-kicker">YOUR AI WORKSPACE</div><h1>Hello, <span>Haxbro.</span></h1><p>What would you like to work on today?</p>';
+ const suggestions=make("div","hb2-suggestions");
+ [["Explain something","Explain a difficult topic in simple terms."],["Build a website","Help me build a modern website."],["Research a topic","Research this topic and show reliable sources."]].forEach(([label,prompt])=>{const b=make("button","",label);b.type="button";b.addEventListener("click",()=>{const input=$("#promptInput");if(input){input.value=prompt;input.dispatchEvent(new Event("input",{bubbles:true}));input.focus()}});suggestions.append(b)});
+ welcome.append(suggestions);
 }
 function init(){
  const shell=$(".app-shell"),sidebar=$(".sidebar"),panel=$(".chat-panel");
@@ -35,13 +59,9 @@ function init(){
  const brand=$(".topbar .brand");if(brand){const strong=$("strong",brand);if(strong){strong.innerHTML='HAxBRO <span>AI</span>'}}
  const topCenter=$(".topbar .top-center");if(topCenter)topCenter.hidden=true;
  const head=$(".chat-head");if(head){const terminal=$(".terminal",head);if(terminal)terminal.textContent="HAxBRO AI";syncMode("ask")}
- const welcome=$(".hero-welcome",panel);
- if(welcome){
-   welcome.innerHTML='<img class="hero-logo-image" src="/logo-symbol.svg" alt="HAxBRO AI"><div class="hero-kicker">YOUR AI WORKSPACE</div><h1>Hello, <span>Haxbro.</span></h1><p>What would you like to work on today?</p>';
-   const suggestions=make("div","hb2-suggestions");
-   [["Explain something","Explain a difficult topic in simple terms."],["Build a website","Help me build a modern website."],["Research a topic","Research this topic and show reliable sources."]].forEach(([label,prompt])=>{const b=make("button","",label);b.type="button";b.addEventListener("click",()=>{const input=$("#promptInput");if(input){input.value=prompt;input.dispatchEvent(new Event("input",{bubbles:true}));input.focus()}});suggestions.append(b)});
-   welcome.append(suggestions);
- }
+ renderWelcome(panel);
+ const messagesRoot=$("#messages");
+ if(messagesRoot)new MutationObserver(()=>renderWelcome(panel)).observe(messagesRoot,{childList:true,subtree:true});
  const shortcuts=$("#haxCommandShortcuts");if(shortcuts)shortcuts.hidden=true;
  const input=$("#promptInput");if(input)input.placeholder="Message HAxBRO AI...";
  const form=$("#chatForm");
@@ -53,15 +73,18 @@ function init(){
  };
  applyComposer();
  if(form)new MutationObserver(applyComposer).observe(form,{attributes:true,attributeFilter:["style","class"]});
- const dock=$("#haxbroModeDock");
- if(dock){
+ function bindModeDock(){
+   const dock=$("#haxbroModeDock");if(!dock||dock.dataset.hb2Bound==="1")return;
+   dock.dataset.hb2Bound="1";decorateModeDock();
    dock.addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b)syncMode(b.dataset.mode)});
    new MutationObserver(()=>syncMode(dock.dataset.active)).observe(dock,{attributes:true,attributeFilter:["data-active"]});
  }
+ bindModeDock();
+ new MutationObserver(bindModeDock).observe(document.body,{childList:true,subtree:true});
  window.addEventListener("haxbro:mode-change",e=>syncMode(e.detail?.mode));
  syncMode("ask");
  const mobileNew=$("#mobileNewChatBtn");if(mobileNew&&newChat)mobileNew.addEventListener("click",()=>newChat.click());
  const menu=$("#menuBtn");if(menu)menu.setAttribute("aria-label","Open workspace navigation");
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+if(document.readyState==="loading"||document.readyState==="interactive")document.addEventListener("DOMContentLoaded",()=>requestAnimationFrame(init),{once:true});else init();
 })();
