@@ -190,3 +190,19 @@ body.hb2-workspace .mobile-drawer .maker-link{color:#555!important}
 @media(prefers-reduced-motion:reduce){
  body.hb2-workspace .messages .message,body.hb2-workspace .kai-activity,body.hb2-workspace .kai-activity-running .kai-activity-icon{animation:none!important}
 }
+
+/* Code 2 welcome surface: mode cards are real workspace actions. */
+body.hb2-workspace .messages>.hero-welcome{width:min(820px,100%)!important;margin:clamp(28px,8vh,92px) auto 28px!important;padding:14px 12px 34px!important}
+body.hb2-workspace .hb2-welcome-mark{display:grid;place-items:center;width:58px;height:58px;margin-bottom:18px;border:1px solid #e5e5df;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+body.hb2-workspace .hb2-welcome-mark .hero-logo-image{width:34px!important;height:34px!important;margin:0!important}
+body.hb2-workspace .hero-welcome h1{max-width:720px!important;margin:18px 0 12px!important;font-size:clamp(36px,5.2vw,58px)!important}
+body.hb2-workspace .hero-welcome h1 span{color:#858680!important}
+body.hb2-workspace .hero-welcome p{max-width:520px!important;font-size:13px!important}
+body.hb2-workspace .hb2-workspace-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(720px,100%);margin-top:30px;text-align:left}
+body.hb2-workspace .hb2-workspace-choice{position:relative;display:flex;min-height:148px;flex-direction:column;align-items:flex-start;gap:9px;padding:17px 16px;border:1px solid #e4e4de;border-radius:13px;background:#fff;color:#202020;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+body.hb2-workspace .hb2-workspace-choice:hover{transform:translateY(-3px);border-color:#bdbdb5;box-shadow:0 12px 28px rgba(0,0,0,.06)}
+body.hb2-workspace .hb2-choice-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f1f1ed;color:#333;font-size:15px}
+body.hb2-workspace .hb2-workspace-choice strong{font:750 12px var(--hb2-font)}
+body.hb2-workspace .hb2-workspace-choice small{max-width:175px;color:#858680;font:400 10px/1.55 var(--hb2-font)}
+body.hb2-workspace .hb2-workspace-choice i{position:absolute;right:15px;top:17px;color:#888;font-style:normal}
+@media(max-width:680px){body.hb2-workspace .hb2-workspace-choices{grid-template-columns:1fr;gap:8px;margin-top:23px}body.hb2-workspace .hb2-workspace-choice{min-height:88px;padding:13px 14px 13px 54px;justify-content:center}body.hb2-workspace .hb2-choice-icon{position:absolute;left:14px;top:16px}body.hb2-workspace .hb2-workspace-choice i{top:16px}}
