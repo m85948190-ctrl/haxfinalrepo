@@ -87,3 +87,11 @@ body.hb2-workspace .ha-sidebar-backdrop{display:none!important}
  body.hb2-workspace .ha-sidebar-backdrop{position:fixed!important;inset:0!important;z-index:1390!important;display:block!important;border:0!important;background:rgba(14,20,29,.24)!important;opacity:0!important;pointer-events:none!important;transition:opacity .25s!important}
  body.hb2-workspace.ha-sidebar-open .ha-sidebar-backdrop{opacity:1!important;pointer-events:auto!important}
 }
+
+/* Guest entry opens directly into the workspace; keep the marketing/onboarding surfaces for normal visits. */
+body.ha-direct-workspace #haxbroEntryGate,body.ha-direct-workspace #haxbroLanding,body.ha-direct-workspace #haxbroCinematicIntro{display:none!important}
+body.hb2-workspace #messages>.ha-home-host{display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:0!important;margin:0!important;padding:18px 12px!important;background:transparent!important}
+body.hb2-workspace #messages>.ha-home-host .ha-landing{width:min(760px,100%);margin:auto}
+body.hb2-workspace #messages .ha-placeholder-greeting{display:none!important}
+body.hb2-workspace #chatForm.ha-composer[style]{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:5!important}
+@media(max-width:760px){body.hb2-workspace #messages>.ha-home-host{padding:12px 4px!important}}
