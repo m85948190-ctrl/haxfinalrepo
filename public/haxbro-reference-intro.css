@@ -1,0 +1,47 @@
+/* Branded HAxBRO AI three-act welcome sequence. Scoped to /app only. */
+#haxbro-reference-intro{position:fixed;inset:0;z-index:2147483500;display:block;overflow:hidden;background:#fff;color:#172033;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;isolation:isolate;opacity:1;transition:opacity .4s ease}
+#haxbro-reference-intro.hbri-exit{opacity:0;pointer-events:none}
+#haxbro-reference-intro .hbri-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;background:#fff}
+#haxbro-reference-intro .hbri-skip{position:absolute;z-index:5;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));min-height:38px;padding:0 16px;border:1px solid rgba(226,232,240,.95);border-radius:999px;background:rgba(255,255,255,.92);color:#475569;font:650 11px/1 Inter,system-ui,sans-serif;box-shadow:0 3px 14px rgba(15,23,42,.06);backdrop-filter:blur(12px);cursor:pointer;transition:background .18s ease,transform .18s ease}
+#haxbro-reference-intro .hbri-skip:hover{background:#f8fafc;transform:translateY(-1px)}
+#haxbro-reference-intro .hbri-showcase{position:absolute;inset:0;z-index:3;display:grid;place-items:center;overflow-y:auto;padding:max(72px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom));background:rgba(255,255,255,.88);backdrop-filter:blur(18px);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+#haxbro-reference-intro .hbri-showcase[hidden]{display:none!important}
+#haxbro-reference-intro.hbri-showcase-on .hbri-showcase{opacity:1}
+#haxbro-reference-intro .hbri-radar{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;pointer-events:none}
+#haxbro-reference-intro .hbri-radar i{position:absolute;width:min(76vw,440px);aspect-ratio:1;border:1px solid rgba(59,130,246,.18);border-radius:50%;animation:hbriRadar 4.2s cubic-bezier(.16,1,.3,1) infinite}
+#haxbro-reference-intro .hbri-radar i:nth-child(2){animation-delay:1.4s;border-color:rgba(14,165,233,.16)}
+#haxbro-reference-intro .hbri-radar i:nth-child(3){animation-delay:2.8s;border-color:rgba(99,102,241,.14)}
+#haxbro-reference-intro .hbri-showcase-content{position:relative;z-index:2;width:min(760px,100%);margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+#haxbro-reference-intro .hbri-brand{display:flex;flex-direction:column;align-items:center;gap:13px;margin-bottom:25px}
+#haxbro-reference-intro .hbri-brand img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(37,99,235,.18))}
+#haxbro-reference-intro .hbri-ready{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid #dbeafe;border-radius:999px;background:#eff6ff;color:#1d4ed8;font:750 9px/1 Inter,system-ui,sans-serif;letter-spacing:.08em}
+#haxbro-reference-intro .hbri-ready i{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.4);animation:hbriReadyPulse 1.6s ease-in-out infinite}
+#haxbro-reference-intro .hbri-eyebrow{margin:0 0 9px;color:#2563eb;font:800 10px/1.4 Inter,system-ui,sans-serif;letter-spacing:.2em}
+#haxbro-reference-intro .hbri-showcase h1{margin:0;color:#17191d;font:750 clamp(32px,6vw,48px)/1.05 Inter,system-ui,sans-serif;letter-spacing:-.055em}
+#haxbro-reference-intro .hbri-showcase h1 span{background:linear-gradient(90deg,#2563eb,#0ea5e9,#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent}
+#haxbro-reference-intro .hbri-lead{margin:11px 0 24px;color:#717b89;font:450 14px/1.55 Inter,system-ui,sans-serif}
+#haxbro-reference-intro .hbri-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:0 0 24px;text-align:left}
+#haxbro-reference-intro .hbri-cards article{display:flex;flex-direction:column;gap:8px;min-height:132px;padding:17px 16px;border:1px solid #e7eaf0;border-radius:17px;background:rgba(255,255,255,.96);box-shadow:0 7px 24px rgba(15,23,42,.045)}
+#haxbro-reference-intro .hbri-cards b{color:#2563eb;font:800 9px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em}
+#haxbro-reference-intro .hbri-cards strong{color:#242932;font:750 14px/1.25 Inter,system-ui,sans-serif}
+#haxbro-reference-intro .hbri-cards span{color:#7b8490;font:450 11px/1.55 Inter,system-ui,sans-serif}
+#haxbro-reference-intro .hbri-continue{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:0 23px;border:0;border-radius:999px;background:linear-gradient(100deg,#2563eb,#0ea5e9,#4f46e5);color:#fff;font:750 12px/1 Inter,system-ui,sans-serif;box-shadow:0 10px 28px rgba(37,99,235,.25);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#haxbro-reference-intro .hbri-continue:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(37,99,235,.32)}
+#haxbro-reference-intro .hbri-continue span{font-size:16px;transition:transform .18s ease}
+#haxbro-reference-intro .hbri-continue:hover span{transform:translateX(3px)}
+#haxbro-reference-intro .hbri-footnote{margin:12px 0 0;color:#9aa1ab;font:450 9px/1.5 Inter,system-ui,sans-serif}
+@keyframes hbriRadar{0%{transform:scale(.5);opacity:.55}75%{opacity:.12}100%{transform:scale(1.8);opacity:0}}
+@keyframes hbriReadyPulse{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+@media(max-width:650px){
+ #haxbro-reference-intro .hbri-showcase{padding-left:14px;padding-right:14px}
+ #haxbro-reference-intro .hbri-brand{margin-bottom:18px}
+ #haxbro-reference-intro .hbri-brand img{width:48px;height:48px}
+ #haxbro-reference-intro .hbri-lead{margin-bottom:17px;font-size:13px}
+ #haxbro-reference-intro .hbri-cards{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+ #haxbro-reference-intro .hbri-cards article{min-height:0;padding:12px 14px;gap:5px}
+ #haxbro-reference-intro .hbri-cards span{font-size:10px}
+ #haxbro-reference-intro .hbri-continue{width:min(290px,100%)}
+}
+@media(prefers-reduced-motion:reduce){
+ #haxbro-reference-intro,#haxbro-reference-intro *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
