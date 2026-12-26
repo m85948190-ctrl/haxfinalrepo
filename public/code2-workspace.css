@@ -206,3 +206,23 @@ body.hb2-workspace .hb2-workspace-choice strong{font:750 12px var(--hb2-font)}
 body.hb2-workspace .hb2-workspace-choice small{max-width:175px;color:#858680;font:400 10px/1.55 var(--hb2-font)}
 body.hb2-workspace .hb2-workspace-choice i{position:absolute;right:15px;top:17px;color:#888;font-style:normal}
 @media(max-width:680px){body.hb2-workspace .hb2-workspace-choices{grid-template-columns:1fr;gap:8px;margin-top:23px}body.hb2-workspace .hb2-workspace-choice{min-height:88px;padding:13px 14px 13px 54px;justify-content:center}body.hb2-workspace .hb2-choice-icon{position:absolute;left:14px;top:16px}body.hb2-workspace .hb2-workspace-choice i{top:16px}}
+
+
+/* HAxBRO HTML preview workspace — real isolated srcdoc renderer */
+body.hb2-preview-open{overflow:hidden!important}
+.hb2-preview-overlay{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;padding:clamp(8px,2vw,24px);background:rgba(12,12,14,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hb2-preview-overlay[hidden]{display:none!important}
+.hb2-preview-window{display:flex;flex-direction:column;width:min(1500px,100%);height:min(920px,94dvh);min-height:420px;overflow:hidden;border:1px solid #deded8;border-radius:20px;background:#fff;color:#181818;box-shadow:0 28px 100px rgba(0,0,0,.3);font-family:Inter,Arial,sans-serif}
+.hb2-preview-header,.hb2-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;border-bottom:1px solid #e9e9e5}
+.hb2-preview-brand{display:flex;align-items:center;gap:11px}.hb2-preview-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#111;color:white;font-size:11px;font-weight:800;letter-spacing:-.04em}
+.hb2-preview-brand div{display:grid;gap:3px}.hb2-preview-brand strong{font-size:13px;font-weight:750}.hb2-preview-brand small,.hb2-preview-pane-head span,.hb2-preview-footer{color:#85857f;font-size:9px;letter-spacing:.1em}
+.hb2-preview-actions{display:flex;gap:8px}.hb2-preview-actions button,.hb2-preview-editor-foot button{height:36px;padding:0 14px;border:1px solid #deded8;border-radius:9px;background:#fff;color:#222;font-size:11px;font-weight:700;cursor:pointer}.hb2-preview-actions button[data-preview=render],.hb2-preview-editor-foot button{border-color:#111;background:#111;color:#fff}.hb2-preview-actions button[data-preview=close]{width:36px;padding:0;font-size:21px}
+.hb2-preview-workspace{display:grid;grid-template-columns:minmax(280px,.8fr) minmax(0,1.2fr);flex:1;min-height:0;gap:0}
+.hb2-preview-editor,.hb2-preview-stage{display:flex;flex-direction:column;min-width:0;min-height:0}.hb2-preview-editor{border-right:1px solid #e9e9e5;background:#fafaf9}
+.hb2-preview-pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:43px;padding:0 14px;border-bottom:1px solid #e9e9e5}.hb2-preview-pane-head b{font-size:10px;font-weight:750;letter-spacing:.04em}.hb2-preview-live{display:flex;align-items:center;gap:6px}.hb2-preview-live i{width:6px;height:6px;border-radius:50%;background:#168a58;box-shadow:0 0 0 3px #168a581c}
+.hb2-preview-editor textarea{flex:1;width:100%;min-height:0;resize:none;border:0;outline:0;padding:16px;background:#fafaf9;color:#242424;font:11px/1.65 "SFMono-Regular",Consolas,monospace;tab-size:2}
+.hb2-preview-editor textarea::placeholder{color:#a3a39c}.hb2-preview-editor-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-top:1px solid #e9e9e5}.hb2-preview-editor-foot span{color:#92928b;font-size:9px}
+.hb2-preview-frame-wrap{flex:1;min-height:0;padding:12px;background:#f0f0ed}.hb2-preview-frame-wrap iframe{display:block;width:100%;height:100%;min-height:0;border:1px solid #deded8;border-radius:9px;background:#fff}
+.hb2-preview-footer{min-height:34px;border-top:1px solid #e9e9e5;border-bottom:0;padding:8px 14px;font-size:8px}
+@media(max-width:760px){.hb2-preview-overlay{padding:0}.hb2-preview-window{height:100dvh;min-height:0;border-radius:0}.hb2-preview-workspace{grid-template-columns:1fr;grid-template-rows:minmax(190px,.8fr) minmax(220px,1.2fr)}.hb2-preview-editor{border-right:0;border-bottom:1px solid #e9e9e5}.hb2-preview-editor textarea{font-size:10px}.hb2-preview-footer span:last-child{display:none}}
+@media(prefers-reduced-motion:no-preference){.hb2-preview-window{animation:hb2PreviewIn .2s ease-out both}@keyframes hb2PreviewIn{from{opacity:.5;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}}
