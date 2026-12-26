@@ -274,3 +274,8 @@ body.hb2-workspace .mobile-menu{display:grid!important}
  body.hb2-workspace .messages>.hero-welcome{margin:clamp(34px,9vh,76px) auto 18px!important}
 }
 @media(prefers-reduced-motion:reduce){body.hb2-workspace #chatForm.composer,body.hb2-workspace #chatForm.composer:before,body.hb2-workspace .haxbro-mode-capsule:before,body.hb2-workspace .sidebar,.hb2-mobile-backdrop{transition:none!important}}
+
+/* Flow-safe composer across all workspace modes. */
+body.hb2-workspace .chat-panel{min-height:0!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important}
+body.hb2-workspace #chatForm.composer{position:sticky!important;bottom:0!important;z-index:20!important;flex-shrink:0!important;left:auto!important;right:auto!important;transform:none!important}
+body.hb2-workspace .sidebar .history-head .section-label{display:none!important}
