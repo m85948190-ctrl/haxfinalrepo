@@ -60,8 +60,8 @@ function placeComposer(){
 }
 function init(){
  panel=$(".chat-panel");sidebar=$("#haMainSidebar");form=$("#chatForm");
- if(!panel||!form||document.body.dataset.haAuraReady==="1")return;
- document.body.dataset.haAuraReady="1";document.body.classList.add("hb2-workspace");
+ if(!panel||!form||document.body.dataset.haAuraReadyV3==="1")return;
+ document.body.dataset.haAuraReadyV3="1";document.body.classList.add("hb2-workspace");
  buildSidebar();buildLanding();
  const input=$("#promptInput");if(input)input.placeholder="Message HAxBRO…";
  const messages=$("#messages");
