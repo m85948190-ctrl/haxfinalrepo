@@ -27,8 +27,14 @@ function syncMode(mode){
  const hint=$("#modeHint");if(hint)hint.textContent=active==="build"?"Create and preview an app":active==="explore"?"Investigate with XPro":"Ask HAxBRO anything";
 }
 function renderWelcome(panel){
- const welcome=$(".hero-welcome",panel);
- if(!welcome||welcome.dataset.hb2Welcome==="1")return;
+ let welcome=$(".hero-welcome",panel);
+ if(!welcome){
+  const messages=$("#messages",panel);
+  if(!messages)return;
+  welcome=make("div","hero-welcome hb3-welcome-host");
+  messages.insertBefore(welcome,messages.firstChild);
+ }
+ if(welcome.dataset.hb2Welcome==="1")return;
  welcome.dataset.hb2Welcome="1";
  const home=make("section","hb3-home");
  home.setAttribute("aria-label","HAxBRO workspace home");
