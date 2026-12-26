@@ -29,7 +29,7 @@ function syncMode(mode){
 function renderWelcome(panel){
  const welcome=$(".hero-welcome",panel);if(!welcome||welcome.dataset.hb2Welcome==="1")return;
  welcome.dataset.hb2Welcome="1";
- welcome.innerHTML='<div class="hb2-welcome-mark"><img class="hero-logo-image" src="/logo-symbol.svg" alt="HAxBRO AI"></div><div class="hero-kicker">HAxBRO AI · YOUR WORKSPACE</div><h1>What would you like to <span>work on?</span></h1><p>Ask a question, build something real, or explore the web — all from one workspace.</p>';
+ welcome.innerHTML='<div class="hb2-welcome-mark"><span class="hb2-welcome-hx">HX</span></div><div class="hero-kicker">HAxBRO AI · YOUR WORKSPACE</div><h1>Hello, Haxbro</h1><p>Ask anything, build code, or search the web — your workspace is ready.</p>';
  const choices=make("div","hb2-workspace-choices");
  [["ask","Ask","Think through ideas, questions and problems."],["build","Build","Create an app and preview it live."],["explore","Explore","Research the web and inspect sources."]].forEach(([mode,label,description])=>{
    const card=make("button","hb2-workspace-choice");card.type="button";card.dataset.mode=mode;
@@ -46,8 +46,8 @@ function init(){
  document.body.classList.add("hb2-workspace");
  const history=$(".history",sidebar),profile=$("#customerProfile"),newChat=$("#newChatBtn"),pro=$("#proModeBtn"),install=$("#sidebarInstallAppBtn"),codeWriter=$(".code-writer-link",sidebar);
  const logo=make("div","hb2-side-brand");
- const img=make("img");img.src="/logo-symbol.svg";img.alt="HAxBRO AI";
- const copy=make("div");copy.append(make("strong","","HAxBRO AI"),make("small","","YOUR AI WORKSPACE · HAXBRO.PAGES.DEV"));logo.append(img,copy);
+ const mark=make("span","hb2-hx-mark","HX");
+ const copy=make("div");copy.append(make("strong","","HAxBRO AI"),make("small","","haxbro.pages.dev"));logo.append(mark,copy);
  const newWrap=make("div","hb2-new-chat-wrap");
  if(newChat){newChat.textContent="＋  New chat";newChat.classList.add("hb2-new-chat");newChat.style.removeProperty("display");newWrap.append(newChat)}
  const nav=make("nav","hb2-nav");nav.setAttribute("aria-label","Workspace navigation");
@@ -67,9 +67,9 @@ function init(){
  const head=$(".chat-head");if(head){const terminal=$(".terminal",head);if(terminal)terminal.textContent="HAxBRO AI";syncMode("ask")}
  renderWelcome(panel);
  const messagesRoot=$("#messages");
- if(messagesRoot)new MutationObserver(()=>renderWelcome(panel)).observe(messagesRoot,{childList:true,subtree:true});
+ if(messagesRoot){const syncComposerState=()=>document.body.classList.toggle("hb2-composer-docked",!!messagesRoot.querySelector(".message"));syncComposerState();new MutationObserver(()=>{renderWelcome(panel);syncComposerState()}).observe(messagesRoot,{childList:true,subtree:true});}
  const shortcuts=$("#haxCommandShortcuts");if(shortcuts)shortcuts.hidden=true;
- const input=$("#promptInput");if(input)input.placeholder="Message HAxBRO AI...";
+ const input=$("#promptInput");if(input)input.placeholder="Ask HAxBRO anything...";
  const form=$("#chatForm");
  const applyComposer=()=>{
    if(!form)return;
@@ -90,7 +90,7 @@ function init(){
  window.addEventListener("haxbro:mode-change",e=>syncMode(e.detail?.mode));
  syncMode("ask");
  const mobileNew=$("#mobileNewChatBtn");if(mobileNew&&newChat)mobileNew.addEventListener("click",()=>newChat.click());
- const menu=$("#menuBtn");if(menu)menu.setAttribute("aria-label","Open workspace navigation");
+ const menu=$("#menuBtn");if(menu){menu.setAttribute("aria-label","Open workspace navigation");let backdrop=$("#hb2MobileBackdrop");if(!backdrop){backdrop=make("button","hb2-mobile-backdrop");backdrop.id="hb2MobileBackdrop";backdrop.type="button";backdrop.setAttribute("aria-label","Close navigation");document.body.append(backdrop)}const closeDrawer=()=>document.body.classList.remove("hb2-mobile-sidebar-open");menu.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();document.body.classList.add("hb2-mobile-sidebar-open")},true);backdrop.addEventListener("click",closeDrawer);newChat?.addEventListener("click",closeDrawer);$(".hb2-nav button").forEach(b=>b.addEventListener("click",closeDrawer));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});}
 }
 if(document.readyState==="loading"||document.readyState==="interactive")document.addEventListener("DOMContentLoaded",()=>requestAnimationFrame(init),{once:true});else init();
 })();
