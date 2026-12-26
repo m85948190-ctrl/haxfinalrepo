@@ -29,7 +29,8 @@ function syncMode(mode){
 function renderWelcome(panel){
  const welcome=$(".hero-welcome",panel);if(!welcome||welcome.dataset.hb2Welcome==="1")return;
  welcome.dataset.hb2Welcome="1";
- welcome.innerHTML='<div class="hb2-welcome-mark"><span class="hb2-welcome-hx">HX</span></div><div class="hero-kicker">HAxBRO AI · YOUR WORKSPACE</div><h1>Hello, Haxbro</h1><p>Ask anything, build code, or search the web — your workspace is ready.</p>';
+ const mark=make("div","hb2-welcome-mark");mark.append(make("span","hb2-welcome-hx","HX"));
+ welcome.replaceChildren(mark,make("div","hero-kicker","HAxBRO AI · YOUR WORKSPACE"),make("h1","","Hello, HAxBRO"),make("p","","Ask anything, build code, or search the web — your workspace is ready."));
  const choices=make("div","hb2-workspace-choices");
  [["ask","Ask","Think through ideas, questions and problems."],["build","Build","Create an app and preview it live."],["explore","Explore","Research the web and inspect sources."]].forEach(([mode,label,description])=>{
    const card=make("button","hb2-workspace-choice");card.type="button";card.dataset.mode=mode;
@@ -49,7 +50,7 @@ function init(){
  const mark=make("span","hb2-hx-mark","HX");
  const copy=make("div");copy.append(make("strong","","HAxBRO AI"),make("small","","haxbro.pages.dev"));logo.append(mark,copy);
  const newWrap=make("div","hb2-new-chat-wrap");
- if(newChat){newChat.textContent="＋  New chat";newChat.classList.add("hb2-new-chat");newChat.style.removeProperty("display");newWrap.append(newChat)}
+ if(newChat){newChat.classList.add("hb2-new-chat");newChat.style.removeProperty("display");newWrap.append(newChat)}
  const nav=make("nav","hb2-nav");nav.setAttribute("aria-label","Workspace navigation");
  const navItems=[["ask","⌂","My Stuff"],["explore","⌕","Web & Sources"],["build","▧","Apps & Gems"]];
  navItems.forEach(([mode,icon,label])=>{const b=make("button","", "");b.type="button";b.dataset.hb2Mode=mode;const i=make("span","hb2-nav-icon",icon);const t=make("span","",label);b.append(i,t);b.addEventListener("click",()=>switchMode(mode));nav.append(b)});
@@ -59,7 +60,7 @@ function init(){
  if(codeWriter){codeWriter.textContent="⌘  Code Writer";codeWriter.classList.add("hb2-side-action");footer.append(codeWriter)}
  if(install){install.textContent="↓  Install HAxBRO";install.classList.add("hb2-side-action");footer.append(install)}
  sidebar.replaceChildren(logo,newWrap,nav,recentLabel);
- if(history){history.querySelector(".history-head .section-label")?.replaceChildren(document.createTextNode("RECENT"));sidebar.append(history)}
+ if(history){history.querySelector(".history-head .section-label")?.remove();sidebar.append(history)}
  if(profile)sidebar.append(profile);
  sidebar.append(footer);
  const brand=$(".topbar .brand");if(brand){const strong=$("strong",brand);if(strong){strong.innerHTML='HAxBRO <span>AI</span>'}}
@@ -67,15 +68,13 @@ function init(){
  const head=$(".chat-head");if(head){const terminal=$(".terminal",head);if(terminal)terminal.textContent="HAxBRO AI";syncMode("ask")}
  renderWelcome(panel);
  const messagesRoot=$("#messages");
- if(messagesRoot){const syncComposerState=()=>document.body.classList.toggle("hb2-composer-docked",!!messagesRoot.querySelector(".message"));syncComposerState();new MutationObserver(()=>{renderWelcome(panel);syncComposerState()}).observe(messagesRoot,{childList:true,subtree:true});}
+ if(messagesRoot){const syncComposerState=()=>document.body.classList.toggle("hb2-composer-docked",!!messagesRoot.querySelector(".message"));syncComposerState();new MutationObserver(()=>{renderWelcome(panel);syncComposerState()}).observe(messagesRoot,{childList:true});}
  const shortcuts=$("#haxCommandShortcuts");if(shortcuts)shortcuts.hidden=true;
  const input=$("#promptInput");if(input)input.placeholder="Ask HAxBRO anything...";
  const form=$("#chatForm");
  const applyComposer=()=>{
    if(!form)return;
-   if(window.HAxBROUnifiedModes?.mode?.()!=="ask")return;
-   const wanted={position:"sticky",bottom:"0",left:"auto",right:"auto",width:"min(900px, calc(100% - 48px))",margin:"0 auto 8px",transform:"none"};
-   for(const [k,v] of Object.entries(wanted))if(form.style.getPropertyValue(k)!==v)form.style.setProperty(k,v,"important");
+   for(const k of ["position","bottom","left","right","width","margin","transform"])form.style.removeProperty(k);
  };
  applyComposer();
  if(form)new MutationObserver(applyComposer).observe(form,{attributes:true,attributeFilter:["style","class"]});
@@ -86,7 +85,7 @@ function init(){
    new MutationObserver(()=>syncMode(dock.dataset.active)).observe(dock,{attributes:true,attributeFilter:["data-active"]});
  }
  bindModeDock();
- new MutationObserver(bindModeDock).observe(document.body,{childList:true,subtree:true});
+ if($("#haxbroModeDock")?.dataset.hb2Bound!=="1"){const dockObserver=new MutationObserver(()=>{bindModeDock();if($("#haxbroModeDock")?.dataset.hb2Bound==="1")dockObserver.disconnect()});dockObserver.observe(document.body,{childList:true,subtree:true});}
  window.addEventListener("haxbro:mode-change",e=>syncMode(e.detail?.mode));
  syncMode("ask");
  const mobileNew=$("#mobileNewChatBtn");if(mobileNew&&newChat)mobileNew.addEventListener("click",()=>newChat.click());
