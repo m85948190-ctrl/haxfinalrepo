@@ -1,25 +1,66 @@
-// HAxBRO Cloudflare Pages advanced-mode entrypoint.
-// Static files are served from the GitHub main-branch public/ output.
-// Existing production API logic remains on the last known-good Pages deployment.
-const LEGACY_ORIGIN = "https://87eee805.haxbro.pages.dev";
+// HAxBRO Cloudflare Pages preview worker.
+// Latest public assets are served from the dedicated GitHub preview branch.
+// Existing production API handlers remain on the last known-good Pages deployment.
+const SOURCE = "https://raw.githubusercontent.com/m85948190-ctrl/haxfinalrepo/cloudflare-pages-preview-20261226/public";
+const API_ORIGIN = "https://87eee805.haxbro.pages.dev";
+
+const MIME = {
+  ".html": "text/html; charset=utf-8",
+  ".htm": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "application/javascript; charset=utf-8",
+  ".mjs": "application/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".gif": "image/gif",
+  ".ico": "image/x-icon",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".wasm": "application/wasm",
+  ".pdf": "application/pdf",
+  ".txt": "text/plain; charset=utf-8"
+};
 
 export default {
-  async fetch(request, env) {
+  async fetch(request) {
     const url = new URL(request.url);
 
-    // Keep all existing API handlers alive while the source is migrated to
-    // native Pages Functions. The old deployment remains the API origin.
     if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
-      const upstream = new URL(url.pathname + url.search, LEGACY_ORIGIN);
+      const upstream = new URL(url.pathname + url.search, API_ORIGIN);
       return fetch(new Request(upstream, request));
     }
 
-    // Serve the newest static assets from this deployment first.
-    const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404) return asset;
+    let path = url.pathname;
+    if (path.endsWith("/")) path += "index.html";
+    if (path === "/") path = "/index.html";
 
-    // Preserve legacy dynamic routes that are not represented by static files.
-    const upstream = new URL(url.pathname + url.search, LEGACY_ORIGIN);
+    const sourceResponse = await fetch(SOURCE + path, {
+      headers: { "Accept": "*/*" },
+      cf: { cacheTtl: 300, cacheEverything: true }
+    });
+
+    if (sourceResponse.ok) {
+      const extension = path.toLowerCase().match(/\.[a-z0-9]+$/)?.[0] || "";
+      const headers = new Headers(sourceResponse.headers);
+      headers.set("Content-Type", MIME[extension] || "application/octet-stream");
+      headers.set("Cache-Control", "public, max-age=300");
+      headers.delete("content-disposition");
+      return new Response(sourceResponse.body, {
+        status: sourceResponse.status,
+        statusText: sourceResponse.statusText,
+        headers
+      });
+    }
+
+    const upstream = new URL(url.pathname + url.search, API_ORIGIN);
     return fetch(new Request(upstream, request));
   }
 };
