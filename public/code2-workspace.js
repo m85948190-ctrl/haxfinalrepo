@@ -29,10 +29,15 @@ function syncMode(mode){
 function renderWelcome(panel){
  const welcome=$(".hero-welcome",panel);if(!welcome||welcome.dataset.hb2Welcome==="1")return;
  welcome.dataset.hb2Welcome="1";
- welcome.innerHTML='<img class="hero-logo-image" src="/logo-symbol.svg" alt="HAxBRO AI"><div class="hero-kicker">YOUR AI WORKSPACE</div><h1>Hello, <span>Haxbro.</span></h1><p>What would you like to work on today?</p>';
- const suggestions=make("div","hb2-suggestions");
- [["Explain something","Explain a difficult topic in simple terms."],["Build a website","Help me build a modern website."],["Research a topic","Research this topic and show reliable sources."]].forEach(([label,prompt])=>{const b=make("button","",label);b.type="button";b.addEventListener("click",()=>{const input=$("#promptInput");if(input){input.value=prompt;input.dispatchEvent(new Event("input",{bubbles:true}));input.focus()}});suggestions.append(b)});
- welcome.append(suggestions);
+ welcome.innerHTML='<div class="hb2-welcome-mark"><img class="hero-logo-image" src="/logo-symbol.svg" alt="HAxBRO AI"></div><div class="hero-kicker">HAxBRO AI · YOUR WORKSPACE</div><h1>What would you like to <span>work on?</span></h1><p>Ask a question, build something real, or explore the web — all from one workspace.</p>';
+ const choices=make("div","hb2-workspace-choices");
+ [["ask","Ask","Think through ideas, questions and problems."],["build","Build","Create an app and preview it live."],["explore","Explore","Research the web and inspect sources."]].forEach(([mode,label,description])=>{
+   const card=make("button","hb2-workspace-choice");card.type="button";card.dataset.mode=mode;
+   const icon=make("span","hb2-choice-icon",mode==="ask"?"↗":mode==="build"?"▧":"⌕");
+   const title=make("strong","",label);const detail=make("small","",description);const arrow=make("i","","→");
+   card.append(icon,title,detail,arrow);card.addEventListener("click",()=>switchMode(mode));choices.append(card);
+ });
+ welcome.append(choices);
 }
 function init(){
  const shell=$(".app-shell"),sidebar=$(".sidebar"),panel=$(".chat-panel");
