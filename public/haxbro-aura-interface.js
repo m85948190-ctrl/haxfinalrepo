@@ -17,20 +17,22 @@ function syncMode(mode){
  document.body.classList.toggle("ha-mode-active",active!=="ask");
 }
 function buildSidebar(){
+ const shell=$(".app-shell");
+ if(!sidebar&&shell){sidebar=make("aside","sidebar");sidebar.setAttribute("aria-label","HAxBRO navigation");shell.insertBefore(sidebar,panel)}
  if(!sidebar)return;
- const history=$(".history",sidebar),profile=$("#customerProfile"),newChat=$("#newChatBtn");
+ const profile=$("#customerProfile");
  const brand=make("div","hb2-side-brand");brand.append(make("span","hb2-hx-mark","HX"));
  const brandCopy=make("div");brandCopy.append(make("strong","","HAxBRO AI"));brand.append(brandCopy);
  const wrap=make("div","hb2-new-chat-wrap");
- if(newChat){newChat.classList.add("hb2-new-chat");newChat.textContent="＋  New chat";wrap.append(newChat)}
+ const newChat=make("button","hb2-new-chat","＋  New chat");newChat.type="button";newChat.id="haNewChatButton";
+ newChat.addEventListener("click",()=>{const native=$("#mobileNewChatBtn")||$("#clearBtn")||$("#newChatBtn");if(native)native.click();else{const messages=$("#messages");messages?.replaceChildren();document.body.classList.remove("ha-has-conversation");placeComposer()}});
+ wrap.append(newChat);
  const nav=make("nav","hb2-nav");nav.setAttribute("aria-label","Main navigation");
  const items=[["ask","⌂","My Stuff"],["explore","⌕","Web Search"],["build","▧","Apps & Gems"]];
  items.forEach(([mode,icon,label])=>{const b=make("button","");b.type="button";b.dataset.haMode=mode;b.append(make("span","hb2-nav-icon",icon),make("span","",label));b.addEventListener("click",()=>switchMode(mode));nav.append(b)});
- const footer=make("div","hb2-side-footer"),pro=$("#proModeBtn");
- if(pro){pro.textContent="✦  Account & plan";footer.append(pro)}
+ const footer=make("div","hb2-side-footer"),profileSlot=profile;
  sidebar.replaceChildren(brand,wrap,nav,footer);
- if(profile)sidebar.append(profile);
- if(history)history.hidden=true;
+ if(profileSlot)sidebar.append(profileSlot);
 }
 function buildLanding(){
  const messages=$("#messages");if(!messages)return;
