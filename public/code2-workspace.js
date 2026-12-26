@@ -27,18 +27,51 @@ function syncMode(mode){
  const hint=$("#modeHint");if(hint)hint.textContent=active==="build"?"Create and preview an app":active==="explore"?"Investigate with XPro":"Ask HAxBRO anything";
 }
 function renderWelcome(panel){
- const welcome=$(".hero-welcome",panel);if(!welcome||welcome.dataset.hb2Welcome==="1")return;
+ const welcome=$(".hero-welcome",panel);
+ if(!welcome||welcome.dataset.hb2Welcome==="1")return;
  welcome.dataset.hb2Welcome="1";
- const mark=make("div","hb2-welcome-mark");mark.append(make("span","hb2-welcome-hx","HX"));
- welcome.replaceChildren(mark,make("div","hero-kicker","HAxBRO AI · YOUR WORKSPACE"),make("h1","","Hello, HAxBRO"),make("p","","Ask anything, build code, or search the web — your workspace is ready."));
- const choices=make("div","hb2-workspace-choices");
- [["ask","Ask","Think through ideas, questions and problems."],["build","Build","Create an app and preview it live."],["explore","Explore","Research the web and inspect sources."]].forEach(([mode,label,description])=>{
-   const card=make("button","hb2-workspace-choice");card.type="button";card.dataset.mode=mode;
-   const icon=make("span","hb2-choice-icon",mode==="ask"?"↗":mode==="build"?"▧":"⌕");
-   const title=make("strong","",label);const detail=make("small","",description);const arrow=make("i","","→");
-   card.append(icon,title,detail,arrow);card.addEventListener("click",()=>switchMode(mode));choices.append(card);
+ const home=make("section","hb3-home");
+ home.setAttribute("aria-label","HAxBRO workspace home");
+ const intro=make("div","hb3-intro");
+ const eyebrow=make("div","hb3-eyebrow");
+ eyebrow.append(make("span","hb3-eyebrow-mark","H"),make("span","","YOUR AI WORKSPACE"));
+ const title=make("h1","", "What would you like to work on?");
+ const lead=make("p","","One place to think, build, research and create. Choose a workspace or just start chatting below.");
+ intro.append(eyebrow,title,lead);
+ const modes=make("div","hb3-mode-grid");
+ const modeData=[
+  ["ask","Ask HAxBRO","Think, write, plan and solve problems.","↗","hb3-ask"],
+  ["build","Build an app","Turn an idea into an interactive app with a live preview.","▧","hb3-build"],
+  ["explore","Explore the web","Research topics, compare sources and discover information.","⌕","hb3-explore"]
+ ];
+ modeData.forEach(([mode,label,description,icon,cls])=>{
+  const card=make("button","hb3-mode-card "+cls);card.type="button";card.dataset.mode=mode;
+  const top=make("span","hb3-card-top");top.append(make("span","hb3-card-icon",icon),make("span","hb3-card-arrow","↗"));
+  card.append(top,make("strong","",label),make("small","",description));
+  card.addEventListener("click",()=>switchMode(mode));
+  modes.append(card);
  });
- welcome.append(choices);
+ const toolsSection=make("section","hb3-tools");
+ const toolsHead=make("div","hb3-section-head");
+ toolsHead.append(make("h2","","More ways to work"),make("span","","TOOLS & SHORTCUTS"));
+ const toolsGrid=make("div","hb3-tool-grid");
+ const toolData=[
+  ["code","Code Writer","Write and work with code.","⌘",()=>{const a=$(".code-writer-link",sidebar||document);if(a)a.click();}],
+  ["study","Study Mode","Learn a topic step by step.","✳",()=>$("#studyBtn")?.click()],
+  ["attach","Add an image","Bring an image into your conversation.","＋",()=>$("#attachBtn")?.click()],
+  ["voice","Voice input","Speak instead of typing.","◖",()=>$("#micBtn")?.click()]
+ ];
+ toolData.forEach(([id,label,description,icon,action])=>{
+  const button=make("button","hb3-tool-card");button.type="button";button.dataset.tool=id;
+  button.append(make("span","hb3-tool-icon",icon),make("span","hb3-tool-copy"));
+  const copy=$(".hb3-tool-copy",button);copy.append(make("strong","",label),make("small","",description));
+  button.append(make("span","hb3-tool-arrow","↗"));button.addEventListener("click",action);toolsGrid.append(button);
+ });
+ toolsSection.append(toolsHead,toolsGrid);
+ const foot=make("div","hb3-home-foot");
+ foot.append(make("span","","HAxBRO AI"),make("span","","Ask · Build · Explore"),make("span","","Your ideas start here."));
+ home.append(intro,modes,toolsSection,foot);
+ welcome.replaceChildren(home);
 }
 
 function init(){
