@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
 let landing=null,form=null,panel=null,sidebar=null;
-function modeNow(){return window.HAxBROUnifiedModes?.mode?.()||"ask"}
+function modeNow(){const m=window.HAxBROUnifiedModes?.mode?.()||"ask";return m==="normal"||m==="chat"?"ask":m==="search"?"explore":m}
 function switchMode(mode){
  const dock=$("#haxbroModeDock");let target=mode;
  if(mode==="explore"&&dock&&!dock.querySelector('button[data-mode="explore"]')&&dock.querySelector('button[data-mode="search"]'))target="search";
@@ -33,8 +33,12 @@ function buildSidebar(){
  if(history)history.hidden=true;
 }
 function buildLanding(){
- const welcome=$(".hero-welcome",$("#messages"));
- if(!welcome)return;
+ const messages=$("#messages");if(!messages)return;
+ let welcome=$(".hero-welcome",messages);
+ if(!welcome){welcome=make("div","hero-welcome");messages.insertBefore(welcome,messages.firstChild)}
+ const greeting=messages.querySelector(".message.bot-msg");
+ if(greeting&&/HAxBRO ready\. What are we building today\?/i.test(greeting.textContent||""))greeting.classList.add("ha-placeholder-greeting");
+ if(welcome.dataset.haBuilt==="1")return;
  welcome.dataset.haBuilt="1";
  landing=make("section","ha-landing");landing.setAttribute("aria-label","Start a conversation");
  landing.append(make("div","ha-brand-mark","HX"),make("h1","","What’s on your mind?"),make("p","","Ask anything. Build something. Explore what’s possible."));
@@ -44,7 +48,7 @@ function buildLanding(){
 }
 function placeComposer(){
  if(!form||!panel||!landing)return;
- const hasMessages=!!$("#messages .message");
+ const hasMessages=$("#messages .message").some(m=>!m.classList.contains("ha-placeholder-greeting"));
  const active=modeNow();
  if(active!=="ask"){document.body.classList.add("ha-mode-active");if(form.parentElement!==landing)landing.append(form);return}
  document.body.classList.remove("ha-mode-active");
