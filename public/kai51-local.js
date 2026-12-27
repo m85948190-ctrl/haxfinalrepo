@@ -792,7 +792,7 @@
     }
     hooks.onStage?.("ai-generation-done",MODEL+" finished generating the response.");
     let toolCall = parseToolCall(first.response);
-    const classifierWantsResearch = !arithmetic && !!local?.classify?.(text,history)?.research;
+    const classifierWantsResearch = !arithmetic && !!local?.classify?.(text,history)?.research && explicitSearch(text);
     if (arithmetic) toolCall = null;
     if (!toolCall && !arithmetic && explicitBrowse) toolCall = {name:"browse_web",url:requestedUrl};
     if (!toolCall && !arithmetic && (first.response?.includes("<start_function_call>") || /\b(?:def\s+)?(?:search_web|browse_web)\s*\(/i.test(String(first.response||"")) || classifierWantsResearch)) {
