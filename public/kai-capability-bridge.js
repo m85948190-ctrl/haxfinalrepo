@@ -6,6 +6,14 @@
   const maker=()=>window.HAxBROCodeMaker||(window.parent&&window.parent.HAxBROCodeMaker)||null;
   const state=()=>owner()?.state?.()||{};
   function emit(h,s,d){try{h?.onStage?.(s,d)}catch{}}
+  const HAXBRO_MCP_ENDPOINT="https://haxbro-chatgpt.m85948190.workers.dev/mcp";
+  let mcpRequestId=0;
+  async function callHaxbroMcpTool(name,args={},options={}){
+    const response=await fetch(HAXBRO_MCP_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},signal:options.signal,body:JSON.stringify({jsonrpc:"2.0",id:++mcpRequestId,method:"tools/call",params:{name,arguments:args}})});
+    const rpc=await response.json().catch(()=>({}));
+    if(!response.ok||rpc.error||rpc.result?.isError)throw new Error(rpc.error?.message||rpc.result?.content?.[0]?.text||"HAxBRO MCP tool "+name+" failed.");
+    return rpc.result?.structuredContent||rpc.result||{};
+  }
   function historyBlock(history){
     return (Array.isArray(history)?history:[]).slice(-5).map(x=>{
       const role=String(x?.who||x?.role||x?.sender||"user").toLowerCase();
@@ -165,26 +173,45 @@
     if(name==="web_search"){
       const query=clean(args.query||"",700);
       if(!query)throw new Error("Web Search needs a query.");
-      const response=await fetch("/api/kai/search",{method:"POST",headers:{"Content-Type":"application/json"},signal:options.signal,body:JSON.stringify({query,mode:args.mode==="deep"?"deep":"fast"})});
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.ok)throw new Error(data.error||"Web Search failed.");
-      const sources=Array.isArray(data.sources)?data.sources:[];
-      hooks.onSources?.(sources.slice(0,6).map(s=>({title:s.title,url:s.url,text:clean(s.text||s.searchSnippet||"",520),source:s.source||s.engine||"Web Search",readStatus:s.readStatus||"retrieved"})));
-      emit(hooks,"web-search-done","Web Search returned "+sources.length+" source pages.");
-      emit(hooks,"tool-result","Web Search returned "+sources.length+" source pages.");
+      emit(hooks,"web-search-start","Searching with HAxBRO's independent web-intelligence service.");
+      const searched=await callHaxbroMcpTool("haxbro_web_search",{query,mode:args.mode==="deep"?"deep":"fast"},options);
+      const rawSources=Array.isArray(searched.sources)?searched.sources:[];
+      if(!rawSources.length)throw new Error("HAxBRO web search returned no usable public sources.");
+      const readCount=args.mode==="deep"?6:4;
+      const readSources=await Promise.all(rawSources.slice(0,readCount).map(async source=>{
+        try{
+          const page=await callHaxbroMcpTool("haxbro_read_page",{url:source.url},options);
+          return {...source,title:page.title||source.title,text:page.text||source.text||"",searchSnippet:source.text||"",readStatus:page.readStatus||"page-read",source:source.source||"HAxBRO Web Intelligence"};
+        }catch(error){
+          return {...source,searchSnippet:source.text||"",readStatus:"search-snippet-fallback",readError:clean(error?.message||error,180),source:source.source||"HAxBRO Web Intelligence"};
+        }
+      }));
+      const sources=[...readSources,...rawSources.slice(readCount,6)];
+      const data={...searched,sources,sourceCount:sources.length,engine:(searched.providers||[]).join(" + ")||"HAxBRO Web Intelligence"};
+      hooks.onSources?.(sources.slice(0,6).map(s=>({title:s.title,url:s.url,text:clean(s.text||s.searchSnippet||"",520),source:s.source||"HAxBRO Web Intelligence",readStatus:s.readStatus||"retrieved"})));
+      emit(hooks,"web-search-done","HAxBRO retrieved "+sources.length+" sources; "+readSources.filter(s=>s.readStatus==="page-read").length+" pages were read in full.");
+      emit(hooks,"tool-result","HAxBRO Web Intelligence returned "+sources.length+" source pages.");
       return {tool:name,ok:true,result:data};
     }
-    if(name==="read_page"||name==="scrape_site"){
+    if(name==="read_page"){
       const url=clean(args.url||"",1200);
-      if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
-      const response=await fetch("/api/kai/browser",{method:"POST",headers:{"Content-Type":"application/json"},signal:options.signal,body:JSON.stringify({url,crawl:name==="scrape_site",maxPages:5})});
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.ok)throw new Error(data.error||"Webpage reader could not access the URL.");
-      const readPages=Array.isArray(data.pages)?data.pages:[{url:data.url,title:data.title,text:data.text,status:"read"}];
-      hooks.onSources?.(readPages.filter(p=>p.status==="read").map(p=>({title:p.title||p.url,url:p.url,text:clean(p.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"})));
-      emit(hooks,"web-reading",name==="scrape_site"?"Reading "+(data.pagesRead||0)+" accessible pages from the supplied site.":"Reading the requested public webpage.");
-      emit(hooks,"tool-result",name==="scrape_site"?"Read "+(data.pagesRead||0)+" accessible pages from the supplied site.":"Read the requested public webpage.");
-      return {tool:name,ok:true,result:data};
+      if(!/^https?:\\/\\//i.test(url))throw new Error("A public http(s) URL is required.");
+      const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
+      const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",readStatus:page.readStatus||"page-read",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1};
+      hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
+      emit(hooks,"web-reading","HAxBRO is reading the requested public webpage.");
+      emit(hooks,"tool-result","HAxBRO read "+result.title+".");
+      return {tool:name,ok:true,result};
+    }
+    if(name==="scrape_site"){
+      const url=clean(args.url||"",1200);
+      if(!/^https?:\\/\\//i.test(url))throw new Error("A public http(s) URL is required.");
+      const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
+      const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1,partial:true,warning:"The connected HAxBRO reader currently reads the supplied page; multi-page crawling is not enabled in this connector."};
+      hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
+      emit(hooks,"web-reading","HAxBRO read the supplied page.");
+      emit(hooks,"tool-result","HAxBRO read one page; multi-page crawling is not enabled.");
+      return {tool:name,ok:true,result};
     }
     throw new Error("Unknown KAI tool: "+name);
   }
