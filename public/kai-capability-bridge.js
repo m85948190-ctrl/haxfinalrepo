@@ -57,7 +57,7 @@
     return match?match[0].replace(/[),.;!?]+$/,""):"";
   }
   function isPageReadRequest(q){
-    return /\b(?:read|open|browse|visit|review|summari[sz]e|explain|inspect|check|look at|fetch|what is on|what does .{1,50} say)\b/i.test(q);
+    return /\b(?:read|open|browse|visit|review|summari[sz]e|summar(?:y|ies)|analy[sz]e|compare|explain|inspect|check|look at|fetch|what is on|what does .{1,50} say)\b/i.test(q);
   }
   function extractiveEvidenceSummary(pages,request,maxSentences=4){
     const stop=new Set(["what","does","this","that","with","from","when","where","which","about","explain","define","tell","please","read","page","website","summarize","summary","using","their","there","these","those","have","been","were","will","into","than","then","them","they","your","user"]);
