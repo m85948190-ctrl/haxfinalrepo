@@ -547,7 +547,7 @@
     // Search first for research, current facts, explicit browsing and evidence checks.
     // Writing/code-generation requests go directly to the neural model instead of wasting time on irrelevant search results.
     const forcedWebMode = hooks.searchMode === "quick" || hooks.searchMode === "deep";
-    const wantsWeb = !arithmetic && !greeting && !personalQuestion && !/\\b(?:poem|fiction|short story|joke|song lyrics|roleplay)\\b/i.test(text);
+    const wantsWeb = !arithmetic && !greeting && !personalQuestion && !/\b(?:poem|fiction|short story|joke|song lyrics|roleplay)\b/i.test(text);
     const researchQuery=researchQueryFor(text,history);
     let utility = null;
     let research = null;
