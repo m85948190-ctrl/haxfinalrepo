@@ -59,7 +59,7 @@ function switchMode(next){
  }
  try{sessionStorage.setItem("haxbro_workspace_mode",mode)}catch{}
 }
-function boot(){if(!ensure())return;let saved="ask";try{saved=sessionStorage.getItem("haxbro_workspace_mode")||"ask"}catch{}switchMode(saved)}
+function boot(){if(!ensure())return;let saved="ask";try{saved=sessionStorage.getItem("haxbro_workspace_mode")||"ask"}catch{}const requested=new URLSearchParams(location.search).get("mode");const start=["ask","build","explore"].includes(requested)?requested:saved;switchMode(start)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 window.addEventListener("haxbro:open-app-maker",()=>switchMode("build"));
 /* XPro is the Explore workspace; Search is no longer a user-facing mode. */
