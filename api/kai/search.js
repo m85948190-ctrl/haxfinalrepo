@@ -1,4 +1,4 @@
-import { runSearch } from "lib/kai-web-search.js";
+import { runSearch } from "../../lib/kai-web-search.js";
 export const access="public";
 export const methods=["POST"];
 
