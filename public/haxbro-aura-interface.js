@@ -31,7 +31,7 @@ function makeLanding(){
  const placeholder=$$("#messages .message.bot-msg").find(m=>/HAxBRO ready\. What are we building today\?/i.test(m.textContent||""));
  if(placeholder)placeholder.classList.add("ha-placeholder-greeting");
  homeHost=welcome;landing=make("section","ha-landing");landing.setAttribute("aria-label","Start a conversation");
- landing.append(make("div","ha-brand-mark","HX"),make("h1","","What’s on your mind?"),make("p","","Ask anything. Build something. Explore what’s possible."));
+ 
  welcome.append(landing);form.classList.add("ha-composer");landing.append(form);if(hint)landing.append(hint);
 }
 function cleanInlineComposer(){
