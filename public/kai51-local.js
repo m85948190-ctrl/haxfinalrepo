@@ -13,7 +13,7 @@
   } catch {}
   let state = readState();
   const modelLabel = document.getElementById("selectedModelLabel");
-  if (modelLabel) modelLabel.textContent = window.HAxBRO_DISABLE_LOCAL_QWEN === true ? "HAxBRO · Guest AI Network" : "KAI · QWEN3 0.6B";
+  if (modelLabel) modelLabel.textContent = window.HAxBRO_DISABLE_LOCAL_QWEN === true ? "GUEST AI" : (readState().status === "ready" ? "QWEN3 · INSTALLED" : "QWEN3 · NOT DOWNLOADED");
   let enginePromise = null;
   let engine = null;
 
@@ -178,7 +178,8 @@
       state = readState();
       window.HAxBROKai51BootstrapState = state;
     }
-    hooks.onStage?.("model","Restoring the shared Qwen3-0.6B model on this device");
+    if (modelLabel) modelLabel.textContent = previouslyInstalled ? "QWEN3 · RESTORING" : "QWEN3 · DOWNLOADING";
+    hooks.onStage?.("model",previouslyInstalled ? "Restoring the shared Qwen3-0.6B model on this device" : "Downloading Qwen3-0.6B to this device");
     emit({progress:1,status:previouslyInstalled
       ? "Restoring the installed " + MODEL + " from this browser's persistent model cache"
       : "Preparing the shared Qwen3-0.6B Q3_K_M model"});
@@ -188,13 +189,14 @@
       if (typeof create !== "function") throw new Error("The shared Qwen3-0.6B local engine is missing.");
       engine = await create({
         onProgress:p => {
+          if (modelLabel) modelLabel.textContent = "QWEN3 · " + Math.max(0,Math.min(100,Math.round(Number(p.progress)||0))) + "%";
           emit(p);
           hooks.onProgress?.(p);
           hooks.onStage?.("model",p.status || ("Loading " + MODEL));
         },
         onReady:info => {
           writeState({status:"ready",installed:true,verified:true,error:null,model:info?.model || engine?.model || MODEL});
-          if(modelLabel) modelLabel.textContent = window.HAxBRO_DISABLE_LOCAL_QWEN === true ? "HAxBRO · Guest AI Network" : "KAI · QWEN3 0.6B";
+          if(modelLabel) modelLabel.textContent = "QWEN3 · READY";
           window.HAxBROKai51Installed = true;
           window.HAxBRO_KAI51_LOCAL_READY = true;
           window.dispatchEvent(new CustomEvent("haxbro:kai51-ready",{detail:info || {}}));
@@ -208,6 +210,7 @@
       engine = null;
       const message=String(error?.message || error).slice(0,800);
       writeState({status:"error",installed:false,verified:false,error:message});
+      if(modelLabel) modelLabel.textContent = "QWEN3 · ERROR";
       emit({progress:0,status:MODEL + " failed to initialize",error:message});
       hooks.onStage?.("model-error",MODEL+" failed to load after the first web search: "+message);
       throw error;
@@ -512,7 +515,7 @@
     if (!text) throw new Error("KAI received an empty message.");
     ensureActive(hooks.signal);
     // Only low-information social turns may use varied policy replies; meaningful turns stay neural-generated.
-    const casual=kaiCasualPolicy(text,history);
+    const casual=null; // All conversational answers, including greetings, must come from real Qwen inference.
     if(casual){hooks.onStage?.("conversation-policy","KAI replied instantly using its local conversation rules");return {response:casual.response,lane:"conversation-policy",provider:"KAI conversational policy",model:"10,000-entry greeting bank + local social rules",local:true,localModel:false,toolResult:true,policyCategory:casual.category,greetingBankSize:casual.greetingBankSize,casualLibrarySize:casual.librarySize,selection:casual.selection,sources:[],searchEngines:[]};}
     // The shared KAI tool agent handles substantive requests and neural-generated casual turns.
     // It uses this same loaded engine for intent selection, tool calls and synthesis.
