@@ -70,7 +70,7 @@ footer .brand{color:#f4f5ff;font-size:14px}
 <div class="shell">
 <header>
 <a class="brand" href="/" aria-label="HAxBRO AI home"><span class="brand-mark">H</span><span>HAxBRO <span>AI</span></span></a>
-<nav id="nav" aria-label="Main navigation"><a href="#what-you-can-do">What you can do</a><a href="/connect-ais/">For developers</a><a class="nav-cta" href="/app/?guest=1">Open HAxBRO AI ↗</a></nav>
+<nav id="nav" aria-label="Main navigation"><a href="#what-you-can-do">What you can do</a><a href="/connect-ais/">For developers</a><a class="nav-cta" href="/app/?guest=1&mode=ask">Open HAxBRO AI ↗</a></nav>
 <button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 <main>
@@ -79,7 +79,7 @@ footer .brand{color:#f4f5ff;font-size:14px}
 <div class="kicker">HAxBRO AI · INTELLIGENCE, REIMAGINED</div>
 <h1>Your ideas,<span>in motion.</span></h1>
 <p>A welcoming AI workspace to ask questions, explore the web, and build or improve apps. Start with what you want to do — HAxBRO helps you take the next step.</p>
-<div class="hero-actions"><a class="btn primary" href="/app/?guest=1">Open HAxBRO AI <b>↗</b></a><a class="btn secondary" href="#what-you-can-do">See what you can do <b>↓</b></a></div>
+<div class="hero-actions"><a class="btn primary" href="/app/?guest=1&mode=ask">Open HAxBRO AI <b>↗</b></a><a class="btn secondary" href="#what-you-can-do">See what you can do <b>↓</b></a></div>
 </div>
 <div class="hero-visual" aria-hidden="true">
 <div class="orbit">
@@ -91,9 +91,9 @@ footer .brand{color:#f4f5ff;font-size:14px}
 <section class="section" id="what-you-can-do">
 <div class="section-head"><div><div class="kicker">START WITH A SIMPLE CHOICE</div><h2>What would you like to do?</h2></div><p>No technical setup needed to start chatting. Open the workspace and choose the task that makes sense to you.</p></div>
 <div class="cards">
-<a class="card" href="/app/?guest=1"><div class="card-icon">✧</div><h3>Ask</h3><p>Ask questions, get explanations, and receive answers supported by live web research when it is useful.</p><span class="card-link">START A CONVERSATION ↗</span></a>
-<a class="card" href="/app/?guest=1"><div class="card-icon">◈</div><h3>Build</h3><p>Create supported apps, preview what you have made, and ask HAxBRO to change or improve your existing project.</p><span class="card-link">OPEN THE APP WORKSPACE ↗</span></a>
-<a class="card" href="/app/?guest=1"><div class="card-icon">⌕</div><h3>Explore</h3><p>Search for information and read public websites, then ask HAxBRO to explain the findings in plain language.</p><span class="card-link">EXPLORE THE WEB ↗</span></a>
+<a class="card" href="/app/?guest=1&mode=ask"><div class="card-icon">✧</div><h3>Ask</h3><p>Ask questions, get explanations, and receive answers supported by live web research when it is useful.</p><span class="card-link">START A CONVERSATION ↗</span></a>
+<a class="card" href="/app/?guest=1&mode=build"><div class="card-icon">◈</div><h3>Build</h3><p>Create supported apps, preview what you have made, and ask HAxBRO to change or improve your existing project.</p><span class="card-link">OPEN THE APP WORKSPACE ↗</span></a>
+<a class="card" href="/app/?guest=1&mode=explore"><div class="card-icon">⌕</div><h3>Explore</h3><p>Search for information and read public websites, then ask HAxBRO to explain the findings in plain language.</p><span class="card-link">EXPLORE THE WEB ↗</span></a>
 </div>
 </section>
 <section class="developer-band">
@@ -101,7 +101,7 @@ footer .brand{color:#f4f5ff;font-size:14px}
 <a class="btn secondary" href="/connect-ais/">Developer connections <b>↗</b></a>
 </section>
 </main>
-<footer><a class="brand" href="/"><span class="brand-mark">H</span><span>HAxBRO <span>AI</span></span></a><span>INDEPENDENTLY BUILT · INTELLIGENCE, REIMAGINED</span><a href="/app/?guest=1">OPEN HAXBRO AI ↗</a></footer>
+<footer><a class="brand" href="/"><span class="brand-mark">H</span><span>HAxBRO <span>AI</span></span></a><span>INDEPENDENTLY BUILT · INTELLIGENCE, REIMAGINED</span><a href="/app/?guest=1&mode=ask">OPEN HAXBRO AI ↗</a></footer>
 </div>
 <script>
 (()=>{const button=document.getElementById("menu"),nav=document.getElementById("nav");button?.addEventListener("click",()=>{const open=nav.classList.toggle("open");button.setAttribute("aria-expanded",String(open));button.textContent=open?"×":"☰"});nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");button?.setAttribute("aria-expanded","false");if(button)button.textContent="☰"}));})();
