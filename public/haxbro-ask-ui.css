@@ -672,3 +672,14 @@ body.hax-modern #messages .hero-welcome p{color:#b1b4c9!important}
   body.hax-modern #messages .hero-welcome::before,body.hax-modern #messages .hero-welcome::after,
   body.hax-modern #messages .hero-welcome h1 span{animation:none!important}
 }
+
+/* Final positioning: a true spherical core with breathing color and a clear greeting. */
+body.hax-modern #messages .hero-welcome{margin:clamp(1vh,3vh,36px) auto 22px!important;transform:translateY(-22px)!important}
+body.hax-modern #messages .hero-welcome::before{width:124px!important;height:124px!important;flex-basis:124px!important;border-radius:50%!important;margin-bottom:18px!important}
+body.hax-modern #messages .hero-welcome::after{top:9px!important;width:198px!important;height:198px!important;margin-left:-99px!important}
+body.hax-modern #messages .hero-welcome h1{display:block!important;visibility:visible!important;opacity:1!important}
+body.hax-modern #messages .hero-welcome p{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:700px){
+ body.hax-modern #messages .hero-welcome::before{width:96px!important;height:96px!important;flex-basis:96px!important}
+ body.hax-modern #messages .hero-welcome::after{width:158px!important;height:158px!important;margin-left:-79px!important}
+}
