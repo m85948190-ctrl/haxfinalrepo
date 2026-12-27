@@ -304,3 +304,24 @@ body.hax-modern #chatForm.composer::before{display:none!important;content:none!i
 body.hax-modern.ha-ask-has-conversation #chatForm.composer{bottom:24px!important;top:auto!important;transform:translateX(-50%)!important}
 body.hax-modern.ha-sidebar-collapsed #chatForm.composer,body.hax-modern.ha-sidebar-collapsed.ha-ask-has-conversation #chatForm.composer{left:50%!important;width:min(780px,calc(100vw - 48px))!important}
 @media(max-width:900px){body.hax-modern .app-shell{display:block!important}body.hax-modern .sidebar{display:none!important}body.hax-modern .chat-panel{width:100%!important}body.hax-modern #chatForm.composer,body.hax-modern.ha-ask-has-conversation #chatForm.composer{left:50%!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:calc(100vw - 24px)!important}}
+
+/* Pure monochrome final pass for the Ask workspace. */
+body.hax-modern .sidebar{border-right:1px solid #fff!important}
+body.hax-modern .sidebar .section-label{color:#fff!important}
+body.hax-modern .sidebar .side-title{border-bottom:1px solid #fff!important}
+body.hax-modern .sidebar #askSidebarToggle{border:1px solid #fff!important;background:#000!important;color:#fff!important}
+body.hax-modern .sidebar #clearBtn,body.hax-modern .sidebar #newChatBtn,body.hax-modern .sidebar #mobileNewChatBtn{border:1px solid #fff!important;background:#000!important;color:#fff!important}
+body.hax-modern .sidebar #chatHistory button,body.hax-modern .sidebar #chatHistory .chat-history-item{border-color:#fff!important;background:#000!important;color:#fff!important}
+body.hax-modern #messages .message.user-msg{border:1px solid #fff!important;background:#fff!important;color:#000!important}
+body.hax-modern #chatForm.composer{background:#fff!important;color:#000!important;border:1px solid #fff!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.hax-modern #promptInput{color:#000!important}
+body.hax-modern #promptInput::placeholder{color:#000!important;opacity:.55!important}
+body.hax-modern #chatForm #attachBtn,body.hax-modern #chatForm #micBtn{color:#000!important}
+body.hax-modern #chatForm #attachBtn:hover,body.hax-modern #chatForm #micBtn:hover{background:#000!important;color:#fff!important}
+body.hax-modern #chatForm #sendBtn{background:#000!important;color:#fff!important;border:1px solid #000!important}
+body.hax-modern #chatForm #sendBtn span{color:#fff!important}
+body.hax-modern #chatForm #sendBtn:hover{background:#000!important;color:#fff!important}
+body.hax-modern #chatForm.composer:focus-within{border-color:#000!important;box-shadow:0 0 0 1px #000!important}
+body.hax-modern .chat-menu-pop{background:#000!important;border:1px solid #fff!important;color:#fff!important}
+body.hax-modern .chat-menu-pop button{color:#fff!important}
+@media(max-width:900px){body.hax-modern .mobile-menu{border:1px solid #fff!important;background:#000!important;color:#fff!important}}
