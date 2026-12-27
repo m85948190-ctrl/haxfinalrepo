@@ -6,7 +6,7 @@
   const maker=()=>window.HAxBROCodeMaker||(window.parent&&window.parent.HAxBROCodeMaker)||null;
   const state=()=>owner()?.state?.()||{};
   function emit(h,s,d){try{h?.onStage?.(s,d)}catch{}}
-  const HAXBRO_MCP_ENDPOINT="https://haxbro-chatgpt.m85948190.workers.dev/mcp";
+  const HAXBRO_MCP_ENDPOINT="https://haxbro.pages.dev/mcp";
   let mcpRequestId=0;
   async function callHaxbroMcpTool(name,args={},options={}){
     const response=await fetch(HAXBRO_MCP_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},signal:options.signal,body:JSON.stringify({jsonrpc:"2.0",id:++mcpRequestId,method:"tools/call",params:{name,arguments:args}})});
