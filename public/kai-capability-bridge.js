@@ -195,7 +195,7 @@
     }
     if(name==="read_page"){
       const url=clean(args.url||"",1200);
-      if(!/^https?:\\/\\//i.test(url))throw new Error("A public http(s) URL is required.");
+      if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
       const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
       const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",readStatus:page.readStatus||"page-read",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1};
       hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
@@ -205,7 +205,7 @@
     }
     if(name==="scrape_site"){
       const url=clean(args.url||"",1200);
-      if(!/^https?:\\/\\//i.test(url))throw new Error("A public http(s) URL is required.");
+      if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
       const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
       const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1,partial:true,warning:"The connected HAxBRO reader currently reads the supplied page; multi-page crawling is not enabled in this connector."};
       hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
