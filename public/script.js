@@ -346,77 +346,10 @@ if(input)input.value='';resize();const socialReply=null;/* All normal chat turns
       setBusy(true,'heavy',{deferActivity:true});
       kaiActivityStart('heavy');
       const history=active()?.items?.slice(-12)||[];
-/* Normal HAxBRO chat always runs independent Bing search first, then the guest AI response workflow. App creation and coding are handled in their dedicated workspaces. */const shouldSearch=opts.searchMode==='deep'||opts.searchMode==='quick'||window.HAxBROSearchMode===true||/\b(?:search(?: the)? web|look up|research|latest|current|today|news|sources?|find (?:me )?(?:information|results|sources)|what happened today)\b/i.test(value);
+/* HAxBRO is independent: substantive turns go through HAxBRO web retrieval, then local Qwen synthesis. */
 let dualBrowserSources=[];
 let dualBrowserFailures=[];
-let bingSearchSources=[];
-if(shouldSearch){
-      kaiActivityStep('web-search','Searching the web','Preparing a live web search for your question.','','running');
-      const history=active()?.items?.slice(-12)||[];
-      let dualBrowserSources=[];
-      let dualBrowserFailures=[];
-      let bingSearchSources=[];
-      kaiActivitySet('web-search','done','Web search started');
-      kaiActivityStep('search-automation','Running search automation','Executing the live search workflow.','','running');
-      kaiActivityStep('bing-search','Searching Bing','Looking for relevant pages and source snippets.','','running');
-      try{
-        const bingResponse=await fetch('/api/kai/bing-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value})});
-        const bingData=await bingResponse.json().catch(()=>({}));
-        if(!bingResponse.ok){const detail=bingData?.error?.message||bingData?.error||('HTTP '+bingResponse.status);throw new Error(String(detail));}
-        bingSearchSources=Array.isArray(bingData.sources)?bingData.sources:[];
-        if(bingSearchSources.length){
-          kaiActivityResearch(bingSearchSources);
-          kaiActivityStep('bing-results','Bing Search complete',bingSearchSources.length+' independent Bing results are ready.','','done');
-          addMessage('**Bing Search results**\n\nI found '+bingSearchSources.length+' results for your question. The AI-generated response will appear separately below.','bot',true,bingSearchSources,{research:true,provider:'Bing Search',sourceCount:bingSearchSources.length});
-          if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
-        }else{
-          kaiActivityStep('bing-results','Bing Search complete','Bing did not return usable results for this query. AI response generation will still continue.','','done');
-          addMessage('**Bing Search**\n\nNo usable Bing results were returned for this query. I will still try to generate an AI response.','bot',false);
-          if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
-        }
-      }catch(bingError){
-        if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
-        kaiActivityStep('bing-results','Bing Search complete','Bing search was unavailable this time. AI response generation will still continue.','','done');
-        addMessage('**Bing Search**\n\nBing search could not return results this time. I will still try to generate an AI response.','bot',false);
-        if(thinkingBubble){const resultCard=messages.lastElementChild;if(resultCard&&resultCard!==thinkingBubble)messages.insertBefore(thinkingBubble,resultCard.nextSibling);}
-      }
-      kaiActivitySet('search-automation','done','Search automation finished');
-      kaiActivitySet('bing-search','done','Bing search finished');
-      kaiActivityStep('chat-check','Checking for the chat reply','Checking whether a complete AI reply is available.','','running');
-      kaiActivityStep('ai-discovery','Finding the AI','Checking the available AI response route.','','running');
-      await new Promise(resolve=>setTimeout(resolve,220));
-      kaiActivitySet('ai-discovery','done','Response route selected');
-      kaiActivityStep('ai-start','Running the AI','Starting the response workflow.','','running');
-      await new Promise(resolve=>setTimeout(resolve,220));
-      kaiActivitySet('ai-start','done','Response workflow started');
-      kaiActivityStep('model-prep','Preparing the model','Preparing the response engine.','','running');
-      await new Promise(resolve=>setTimeout(resolve,220));
-      kaiActivitySet('model-prep','done','Response engine ready');
-      kaiActivityStep('ai-generation','AI reply is generating','Generating the response now.','','running');
-      try{
-        const dualResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history})});
-        const dualData=await dualResponse.json().catch(()=>({}));
-        if(!dualResponse.ok){const detail=dualData?.error?.message||dualData?.error||('HTTP '+dualResponse.status);throw new Error(String(detail));}
-        dualBrowserSources=(Array.isArray(dualData.answerContext)?dualData.answerContext:[]).filter(x=>x&&x.response).map(x=>({title:'AI response',url:String(x.url||''),text:String(x.response).slice(0,6500),engine:'AI response',readStatus:'ai-answer'}));
-        dualBrowserFailures=Array.isArray(dualData.failures)?dualData.failures:[];
-      }catch(dualError){
-        if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
-        dualBrowserFailures=[{error:String(dualError?.message||dualError)}];
-      }
-      kaiActivitySet('chat-check','done','A reply check has completed');
-      if(dualBrowserSources.length){
-        const generatedText=String(dualBrowserSources[0].text||'').trim();
-        kaiActivityStep('ai-generation','AI reply ready','The AI-generated response is ready.','','done');
-        kaiActivityFinish({sources:bingSearchSources,provider:'AI response',sourceCount:bingSearchSources.length,generated:true});
-        addMessage('**AI-generated response**\n\n'+generatedText,'bot',true,[],{provider:'AI response',research:bingSearchSources.length>0});
-        return true;
-      }
-      const aiFailure=dualBrowserFailures.map(x=>String(x?.error||'')).filter(Boolean).join(' | ')||'The guest AI route returned no verified answer.';
-      kaiActivityStep('ai-generation','Guest AI bridge unavailable',aiFailure+' Local Qwen will take over.','','error');
-      console.warn('HAxBRO guest AI bridge did not return a verified answer; continuing to local Qwen.',aiFailure);
-}else{
-  kaiActivityStep('chat-understanding','Understanding your message','Preparing a direct response using recent conversation context.','','running');
-}
+kaiActivityStep('chat-understanding','Understanding your message','Preparing HAxBRO web research and local Qwen synthesis.','','running');
       const mark=(key,label,detail,state='running')=>kaiActivityStep(key,label,detail,'',state);
       let firstSearchCardShown=false;
       let searchNoticeShown=false;
@@ -516,27 +449,6 @@ if(shouldSearch){
         if(streamWrap){streamWrap.remove();streamWrap=null;streamBubble=null;}
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
         console.warn('KAI local model failed',e);
-        /* Recover through the AlgoChat guest bridge only if on-device Qwen cannot answer. */
-        if(!dualBrowserSources.length){
-          try{
-            kaiActivityStep('algochat-fallback','AlgoChat recovery','Local Qwen did not complete; checking the AlgoChat guest bridge.','','running');
-            const bridgeResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history})});
-            const bridgeData=await bridgeResponse.json().catch(()=>({}));
-            const bridgeAnswer=(Array.isArray(bridgeData.answerContext)?bridgeData.answerContext:[]).find(x=>x&&String(x.response||'').trim());
-            if(bridgeResponse.ok&&bridgeAnswer){
-              kaiActivitySet('algochat-fallback','done','A verified guest AI response was returned.');
-              kaiActivityFinish({provider:bridgeAnswer.engine||'AlgoChat',local:false,generated:true});
-              addMessage(String(bridgeAnswer.response).trim(),'bot',true,bridgeAnswer.links||[],{provider:bridgeAnswer.engine||'AlgoChat'});
-              return true;
-            }
-            dualBrowserFailures=Array.isArray(bridgeData.failures)?bridgeData.failures:[{engine:'AlgoChat bridge',error:bridgeData.error||'No verified guest response returned.'}];
-            kaiActivitySet('algochat-fallback','error','The guest bridge returned no verified answer.');
-          }catch(bridgeError){
-            if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
-            dualBrowserFailures=[{engine:'AlgoChat bridge',error:String(bridgeError?.message||bridgeError)}];
-            kaiActivitySet('algochat-fallback','error',String(bridgeError?.message||bridgeError));
-          }
-        }
         kaiActivitySet('router','error',activeModelName+' could not complete this response on this device.');
         const failureDetails=String(e?.message||e||'unknown local model failure').slice(0,900);
         if(dualBrowserSources.length){
@@ -824,31 +736,9 @@ async function kai51WorkspaceRoute(value){
       let dualBrowserSources=[];
       let dualBrowserFailures=[];
       let dualBrowserAttempted=false;
-      if(!attachedImage){
-        dualBrowserAttempted=true;
-        kaiActivityStep('browser','Guest AI network','Trying available guest chat providers one after another.','','running');
-        try{
-          const dualResponse=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},signal:activeChatController?.signal,body:JSON.stringify({query:value,history:localHistory})});
-          const dualData=await dualResponse.json().catch(()=>({}));
-          dualBrowserSources=(Array.isArray(dualData.answerContext)?dualData.answerContext:[]).filter(x=>x&&x.response).map(x=>({
-            title:String(x.engine||'Guest AI')+' response',
-            url:'',
-            text:String(x.response).slice(0,6500),
-            engine:String(x.engine||'Guest AI'),
-            readStatus:'ai-answer'
-          }));
-          const failures=Array.isArray(dualData.failures)?dualData.failures:[];
-          dualBrowserFailures=failures;
-          const providerCount=Array.isArray(dualData.engines)?dualData.engines.length:5;
-          kaiActivityStep('browser-results','Guest AI results',dualBrowserSources.length+' of '+providerCount+' guest AI providers returned readable answers'+(failures.length?'; '+failures.map(x=>x.engine+': '+x.error).join(' | '):''),'','done');
-          if(!dualData.ok&&!dualBrowserSources.length)console.warn('Both guest AIs failed for this turn:',dualData.failures||dualData.engines||dualData.error);
-        }catch(dualError){
-          if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
-          console.warn('Parallel guest AI retrieval failed:',dualError);
-          kaiActivityStep('browser-results','Guest providers unavailable','No guest provider returned a usable answer. KAI will answer locally without claiming browser evidence.','','error');
-        }
-      }
-      if(!attachedImage&&!window.HAxBROKai51Bootstrap?.unifiedGenerate)throw new Error('KAI local model controller did not initialize. Reload the app after the new workspace scripts finish loading.');
+      // No third-party guest AI bridge. HAxBRO web search and Qwen are the response path.
+      dualBrowserAttempted=false;
+            if(!attachedImage&&!window.HAxBROKai51Bootstrap?.unifiedGenerate)throw new Error('KAI local model controller did not initialize. Reload the app after the new workspace scripts finish loading.');
       const localResult=attachedImage?null:await withChatTimeout(()=>window.HAxBROKai51Bootstrap.unifiedGenerate(value,localHistory,{
         signal:activeChatController?.signal,
         preloadedSources:dualBrowserSources,
