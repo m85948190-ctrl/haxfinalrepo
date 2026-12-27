@@ -1079,7 +1079,7 @@ function wire(){
   bind('#shortcutBuildArt','click',()=>window.HAxBROArt?.open?.());bind('#artGenerationBtn','click',e=>{e?.preventDefault?.();window.HAxBROArt?.open?.()});bind('#mobileArtGenerationBtn','click',e=>{e?.preventDefault?.();window.HAxBROArt?.open?.()});
   bind('#shortcutUI','click',()=>$('#uiCommandCenterBtn')?.click());
   bind('#shortcutCode','click',()=>$('#codeWriterBtn')?.click());
-  const initial=chats.length?chats[0]:null;if(initial){current=initial.id;renderHistorySafe();renderMessages()}else{newChat()}
+  const initial=chats.length?chats[0]:null;if(initial&&Array.isArray(initial.items)&&initial.items.length===0){current=initial.id;renderHistorySafe();renderMessages()}else{newChat()}
   setMode(mode);if(study&&$('#studyBadge'))$('#studyBadge').hidden=false;resize();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
