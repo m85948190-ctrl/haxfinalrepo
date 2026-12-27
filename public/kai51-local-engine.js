@@ -170,7 +170,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
         const mobileDevice=/Android|iPhone|iPad|iPod/i.test(ua)||mobileViewport;
         const deviceMemory=Number(globalThis.navigator?.deviceMemory)||0;
         const lowMemoryDevice=mobileDevice||(deviceMemory>0&&deviceMemory<=4);
-        const inferenceThreads=lowMemoryDevice?1:(wasmMultiThreadAvailable?Math.max(1,Math.min(6,cores-1)):1);
+        const inferenceThreads=wasmMultiThreadAvailable?Math.max(1,Math.min(lowMemoryDevice?2:6,cores)):1;
         useWebGPU=false; // Prefer stable multi-thread WebAssembly on this device class; WebGPU offload repeatedly aborted during Qwen load.
         const loadOptions={
           n_ctx:lowMemoryDevice?2048:4096,
@@ -215,12 +215,13 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
           let timer = null;
           try {
             const result = await Promise.race([
-              runtime.createCompletion({
-                prompt:"<|im_start|>user\nReply with READY in one word. /no_think\n<|im_end|>\n<|im_start|>assistant\n",
+              runtime.createChatCompletion({
+                messages:[{role:"user",content:"Reply with READY in one word. /no_think"}],
                 max_tokens:8,
                 temperature:0,
                 top_k:1,
-                top_p:1
+                top_p:1,
+                chat_template_kwargs:{enable_thinking:false,preserve_thinking:false}
               }),
               new Promise((_,reject) => {
                 timer = setTimeout(() => reject(new Error(label+" loaded the weights but its inference worker did not answer within 45 seconds.")),45000);
@@ -314,31 +315,28 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
       : Math.min(isCoding?2048:420,contextOutputLimit);
     try {
       const systemPrompt="You are KAI 51, HAxBRO AI's local conversational assistant. Answer the user's latest request directly, naturally and accurately. Use conversation context when provided. Never invent facts, sources or completed actions. Do not expose internal reasoning; give the answer itself. For coding requests, provide complete runnable code in the requested language.";
-      const chatPrompt=[
-        "<|im_start|>system\n"+systemPrompt+"\n<|im_end|>",
-        "<|im_start|>user\n"+directPrompt+"\n/no_think\n<|im_end|>",
-        "<|im_start|>assistant\n"
-      ].join("\n");
+      const messages=[
+        {role:"system",content:systemPrompt},
+        {role:"user",content:directPrompt+"\n/no_think"}
+      ];
       const work=(async()=>{
-        const stream=await runtime.createCompletion({
-          prompt:chatPrompt,
+        const stream=await runtime.createChatCompletion({
+          messages,
           max_tokens:tokenBudget,
           temperature:options.temperature??0.35,
           top_k:20,
           top_p:options.topP??0.8,
           penalty_repeat:options.repPenalty??1.08,
           abortSignal:controller.signal,
-          stream:true
+          stream:true,
+          chat_template_kwargs:{enable_thinking:false,preserve_thinking:false}
         });
-        let rawResponse="";
         let visibleResponse="";
         for await (const chunk of stream) {
           ensureActive(options.signal);
-          const choice=chunk?.choices?.[0]||{};
-          const piece=String(choice.text??choice.delta?.content??"");
-          if(!piece)continue;
-          rawResponse+=piece;
-          const nextVisible=responseText({response:rawResponse});
+          const delta=String(chunk?.choices?.[0]?.delta?.content??"");
+          if(!delta)continue;
+          const nextVisible=responseText({response:visibleResponse+delta});
           const visibleDelta=nextVisible.slice(visibleResponse.length);
           if(!visibleDelta)continue;
           visibleResponse=nextVisible;
