@@ -286,3 +286,21 @@ body.hax-modern .chat-menu-pop button{color:#fff!important;background:transparen
 @media(prefers-reduced-motion:reduce){
  body.hax-modern .app-shell,body.hax-modern .sidebar,body.hax-modern #chatForm.composer{transition:none!important}
 }
+
+/* Final layout correction: restore the real sidebar grid and keep the composer docked. */
+body.hax-modern .app-shell{display:grid!important;grid-template-columns:264px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+body.hax-modern .sidebar{display:flex!important;position:relative!important;grid-column:1!important;grid-row:1!important;flex:0 0 264px!important;flex-direction:column!important;align-items:stretch!important;width:264px!important;min-width:264px!important;max-width:264px!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:22px 15px 14px!important;overflow:hidden!important;border:0!important;border-right:1px solid #292929!important;border-radius:0!important;background:#080808!important;color:#fff!important;box-shadow:none!important}
+body.hax-modern .sidebar .side-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0 0 26px!important;padding:0 8px!important;color:#fff!important}
+body.hax-modern .sidebar .side-title b{font:700 16px/1 Inter,system-ui,sans-serif!important;letter-spacing:-.04em!important}
+body.hax-modern .sidebar .side-title span{display:none!important}
+body.hax-modern .sidebar .history{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important;margin:0!important;padding:0!important}
+body.hax-modern .chat-panel{display:block!important;position:relative!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important;color:#fff!important}
+body.hax-modern .sidebar .section-label{color:#858585!important}
+body.hax-modern .sidebar #askSidebarToggle{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;border:1px solid #333!important;border-radius:10px!important;background:#111!important;color:#fff!important;cursor:pointer!important}
+body.hax-modern.ha-sidebar-collapsed .app-shell{grid-template-columns:0 minmax(0,1fr)!important}
+body.hax-modern.ha-sidebar-collapsed .sidebar{width:0!important;min-width:0!important;max-width:0!important;padding-left:0!important;padding-right:0!important;border:0!important}
+body.hax-modern #chatForm.composer{position:fixed!important;left:calc(264px + (100vw - 264px)/2)!important;right:auto!important;top:auto!important;bottom:24px!important;transform:translateX(-50%)!important;width:min(780px,calc(100vw - 320px))!important;min-height:68px!important;border-radius:999px!important;background:#111!important;border:1px solid #333!important;box-shadow:0 12px 42px rgba(0,0,0,.55)!important}
+body.hax-modern #chatForm.composer::before{display:none!important;content:none!important}
+body.hax-modern.ha-ask-has-conversation #chatForm.composer{bottom:24px!important;top:auto!important;transform:translateX(-50%)!important}
+body.hax-modern.ha-sidebar-collapsed #chatForm.composer,body.hax-modern.ha-sidebar-collapsed.ha-ask-has-conversation #chatForm.composer{left:50%!important;width:min(780px,calc(100vw - 48px))!important}
+@media(max-width:900px){body.hax-modern .app-shell{display:block!important}body.hax-modern .sidebar{display:none!important}body.hax-modern .chat-panel{width:100%!important}body.hax-modern #chatForm.composer,body.hax-modern.ha-ask-has-conversation #chatForm.composer{left:50%!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;width:calc(100vw - 24px)!important}}
