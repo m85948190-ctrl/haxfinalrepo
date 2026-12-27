@@ -683,3 +683,11 @@ body.hax-modern #messages .hero-welcome p{display:block!important;visibility:vis
  body.hax-modern #messages .hero-welcome::before{width:96px!important;height:96px!important;flex-basis:96px!important}
  body.hax-modern #messages .hero-welcome::after{width:158px!important;height:158px!important;margin-left:-79px!important}
 }
+
+/* Keep the AI visual clear of the composer. */
+body.hax-modern:not(.ha-ask-has-conversation) #chatForm.composer{top:70%!important}
+body.hax-modern #messages .hero-welcome{transform:translateY(-44px)!important}
+@media(max-width:700px){
+ body.hax-modern:not(.ha-ask-has-conversation) #chatForm.composer{top:73%!important}
+ body.hax-modern #messages .hero-welcome{transform:translateY(-30px)!important}
+}
