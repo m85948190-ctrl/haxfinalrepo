@@ -19,17 +19,10 @@
       return content?((role==="bot"||role==="assistant"||role==="kai")?"KAI: ":"USER: ")+content:"";
     }).filter(Boolean).join("\n");
   }
-  function wantsDirectSearch(q,history=[]){
-    const explicit=/\b(?:search(?: the)? (?:web|internet)|search online|look up online|browse the web|web research|find (?:me )?sources|verify online|fact.?check)\b/i.test(q)
-      || /\b(?:latest|today|current news|right now|breaking news|recently announced|newly released)\b/i.test(q)
-      || /\b(?:compare|comparison|versus|vs\.?|better than|better\s*,?\s*or)\b/i.test(q)
-      || /\b(?:is|are)\b.{0,55}\bbetter\b.{0,55}\b(?:than|or)\b/i.test(q)
-      || /\bbetter\b.{0,55}\b(?:than|or)\b/i.test(q);
-    const knowledgeQuestion=/^\s*(?:what\s+(?:is|are|was|were|does|do|did)|who\s+(?:is|are|was|were)|where\s+(?:is|are|was|were)|when\s+(?:did|was|were|is|are)|why\s+(?:is|are|does|do|did)|how\s+(?:does|do|did|is|are|was|were)|define\b|explain\b|tell\s+me\s+about\b)/i.test(q)
-      || /\b(?:what does .+ mean|.+ meaning)\??$/i.test(q);
-    let factual=false;
-    try{factual=!!(window.HAxBROKaiLocalIntelligence?.classify?.(q,history)?.research)}catch{}
-    return explicit||knowledgeQuestion||factual;
+  function wantsDirectSearch(q){
+    // Ordinary questions are answered directly by local Qwen. Network retrieval is opt-in
+    // for explicit web requests or clearly time-sensitive information only.
+    return /\\b(?:search(?: the)? (?:web|internet)|search online|look up online|browse the web|web research|find (?:me )?sources|verify online|fact.?check|deep research|latest|today|current news|right now|breaking news|recently announced|newly released)\\b/i.test(String(q||""));
   }
   function isArithmeticRequest(q){
     if(/\b(?:19|20)\d{2}[-/]\d{1,2}[-/]\d{1,2}\b/.test(q))return false;
