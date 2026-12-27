@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f4f0">
-<meta name="description" content="HAxBRO AI — Your AI. Two Modes. One Robot. Think, build and discover in one intelligent workspace.">
+<meta name="description" content="HAxBRO AI — Your AI. Connected. Intelligence, Reimagined. Think, build and discover in one intelligent workspace.">
 <title>HAxBRO AI — Intelligence, Reimagined</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,6 +57,55 @@ p{letter-spacing:.012em}
 .hero-copy{row-gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.eyebrow:after{animation:none;background-position:0 0}}
+
+/* HAxBRO connection-first feature hierarchy */
+:root{--paper:#fff;--white:#fff;--ink:#000;--muted:#000;--line:#000}
+html,body{background:#fff!important;color:#000!important}
+.modes.shell{padding-top:clamp(72px,9vw,126px);padding-bottom:clamp(70px,9vw,120px)}
+.modes-head{border-bottom:1px solid #000!important;padding-bottom:28px!important;margin-bottom:0!important}
+.modes-head .section-kicker,.connection-eyebrow,.connection-top,.plugin-kicker,.workspace-shortcuts{color:#000!important}
+.modes-head h2{color:#000!important;max-width:850px}
+.modes-head p{color:#000!important}
+.connection-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,.82fr);border:1px solid #000;border-top:0}
+.connection-primary,.connection-secondary{display:flex;flex-direction:column;min-width:0;padding:clamp(25px,4vw,54px);text-decoration:none;transition:background .2s,color .2s}
+.connection-primary{background:#000;color:#fff;min-height:560px}
+.connection-primary:hover{background:#111}
+.connection-secondary{background:#fff;color:#000;border-left:1px solid #000;min-height:560px}
+.connection-secondary:hover{background:#f7f7f7}
+.connection-top{display:flex;align-items:center;justify-content:space-between;gap:14px;font:700 9px/1.4 var(--sans);letter-spacing:.15em}
+.connection-primary .connection-top,.connection-primary .connection-eyebrow{color:#fff!important}
+.connection-mark{border:1px solid currentColor;border-radius:999px;padding:8px 11px;white-space:nowrap}
+.connection-main{margin:auto 0 28px}
+.connection-eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;margin-bottom:17px}
+.connection-main h3{font:600 clamp(46px,6vw,82px)/.94 var(--display);letter-spacing:-.075em;margin:0 0 22px;color:inherit}
+.connection-main h3 em{font-family:var(--serif);font-weight:400}
+.connection-main p{font-size:13px;line-height:1.9;max-width:560px;margin:0;color:inherit}
+.connection-primary .connection-main p{color:#fff}
+.connection-secondary .connection-main h3{font-size:clamp(38px,4.1vw,58px)}
+.connection-secondary .connection-main p{max-width:390px;color:#000}
+.connection-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.connection-tags span{border:1px solid #fff;border-radius:999px;padding:8px 10px;font-size:8px;letter-spacing:.1em;font-weight:700;color:#fff}
+.connection-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid currentColor;padding-top:18px;font-size:10px;font-weight:800;letter-spacing:.14em}
+.connection-foot b{font-size:21px;font-weight:400}
+.connection-foot a{color:inherit;text-decoration:none}
+.plugin-strip{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:25px 0;border-bottom:1px solid #000}
+.plugin-kicker{font-size:9px;font-weight:800;letter-spacing:.16em}
+.plugin-strip h3{font:600 clamp(24px,3vw,36px)/1 var(--display);letter-spacing:-.06em;margin:9px 0}
+.plugin-strip p{font-size:12px;line-height:1.7;margin:0;color:#000}
+.plugin-strip>a{display:flex;align-items:center;gap:18px;flex:0 0 auto;border:1px solid #000;border-radius:999px;padding:14px 18px;font-size:9px;font-weight:800;letter-spacing:.1em}
+.plugin-strip>a b{font-size:18px;font-weight:400}
+.workspace-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:22px;padding-top:23px;font-size:9px;font-weight:800;letter-spacing:.14em}
+.workspace-shortcuts span{margin-right:auto}
+.workspace-shortcuts a{border-bottom:1px solid #000;padding-bottom:4px}
+.hero .eyebrow,.hero-note,.section-kicker,.audience-head .section-kicker,.gallery-head .section-kicker{color:#000}
+@media(max-width:760px){
+ .connection-grid{grid-template-columns:1fr}
+ .connection-primary{min-height:510px}
+ .connection-secondary{min-height:420px;border-left:0;border-top:1px solid #000}
+ .plugin-strip{align-items:flex-start;flex-direction:column;gap:18px}
+ .workspace-shortcuts{gap:16px}
+ .workspace-shortcuts span{width:100%;margin:0}
+}
 </style>
 </head>
 <body>
@@ -68,10 +117,10 @@ p{letter-spacing:.012em}
 <main>
 <section class="hero">
 <div class="hero-copy">
-<div class="eyebrow">YOUR AI. TWO MODES. ONE ROBOT.</div>
+<div class="eyebrow">YOUR AI. CONNECTED. INTELLIGENCE, REIMAGINED.</div>
 <h1>Meet HAxBRO<span>AI.</span></h1>
 <p class="hero-lede">A new kind of AI workspace. Bring your questions, your ideas and your ambition. HAxBRO helps you move from thought to possibility.</p>
-<div class="hero-actions"><a class="btn btn-light" href="/app/?guest=1">EXPLORE HAXBRO <b style="font:400 17px Arial,sans-serif">→</b></a><a class="btn btn-ghost" href="#experience">DISCOVER THE EXPERIENCE <b>↓</b></a></div>
+<div class="hero-actions"><a class="btn btn-light" href="#modes">SUPERCHARGE YOUR AI <b style="font:400 17px Arial,sans-serif">→</b></a><a class="btn btn-ghost" href="/app/?guest=1">HAxBRO AI SUPPORT <b>↗</b></a></div>
 <div class="hero-note">INTELLIGENCE. REIMAGINED.</div>
 </div>
 <div class="hero-image"><video class="hero-robot-video" muted autoplay loop playsinline preload="metadata" poster="/media/haxbro-robot-humanoid.jpg" aria-label="A humanoid robot moving in a dark studio"><source src="/media/website-robot.mp4" type="video/mp4"></video><div class="image-index">01 / INTELLIGENCE, MADE VISIBLE</div></div>
@@ -82,12 +131,25 @@ p{letter-spacing:.012em}
 <div><h2>Less switching.<br><em>More doing.</em></h2><p>Some days you need a clear answer. Some days you want to make something from scratch. Other days, you need to find your way through a sea of information. HAxBRO brings those moments into one considered experience.</p><a class="text-link" href="/app/?guest=1">STEP INTO HAXBRO <span>↗</span></a></div>
 </section>
 <section class="modes shell reveal" id="modes">
-<div class="modes-head"><div><div class="section-kicker">THREE MODES. ONE PLACE.</div><h2>Choose your direction.</h2></div><p>A focused starting point for the work ahead.</p></div>
-<div class="mode-grid">
-<a class="mode" href="/app/?guest=1"><div class="mode-top"><span>01 / THINK</span></div><h3>Ask</h3><p>Talk through an idea, understand a difficult topic, write something meaningful or get help with the everyday.</p><div class="mode-foot"><span>Clarity starts here</span><span aria-hidden="true">→</span></div></a>
-<a class="mode" href="/app-maker-original/"><div class="mode-top"><span>02 / MAKE</span></div><h3>Build</h3><p>Turn a rough thought into a website, an app, a tool or a new digital experience. Start with the idea.</p><div class="mode-foot"><span>Make it real</span><span aria-hidden="true">→</span></div></a>
-<a class="mode" href="/browser/"><div class="mode-top"><span>03 / DISCOVER</span></div><h3>Search</h3><p>Explore the web, investigate a subject and bring useful information together with more purpose.</p><div class="mode-foot"><span>Find your next insight</span><span aria-hidden="true">→</span></div></a>
+<div class="modes-head"><div><div class="section-kicker">CONNECT INTELLIGENCE. BUILD WITHOUT LIMITS.</div><h2>Make your AI more capable.</h2></div><p>Two ways to bring HAxBRO intelligence into the work you are creating.</p></div>
+<div class="connection-grid">
+<a class="connection-primary" href="/connect-ais/">
+<div class="connection-top"><span>01 / THE MAIN FEATURE</span><span class="connection-mark">HAxBRO ↗</span></div>
+<div class="connection-main"><div class="connection-eyebrow">SUPERCHARGE YOUR AI</div><h3>Keep the AI<br>you built.<br><em>Give it more.</em></h3><p>Connect your own AI or agent to HAxBRO's web intelligence and tools. Keep your existing model and workflow while adding a stronger way to search, read and act on information.</p></div>
+<div class="connection-tags"><span>WEB INTELLIGENCE</span><span>PAGE READING</span><span>AGENT TOOLS</span></div>
+<div class="connection-foot"><span>CONNECT YOUR AI</span><b aria-hidden="true">↗</b></div>
+</a>
+<div class="connection-secondary">
+<div class="connection-top"><span>02 / THE HAxBRO OPTION</span><span class="connection-mark">LOCAL AI</span></div>
+<div class="connection-main"><div class="connection-eyebrow">HAxBRO AI SUPPORT</div><h3>Use our<br>own AI core.</h3><p>Connect your project to HAxBRO's own AI system, with local Qwen inference and web intelligence. The initial local-model package is planned at approximately 400 MB.</p></div>
+<div class="connection-foot"><a href="/app/?guest=1">EXPLORE HAxBRO AI</a><b aria-hidden="true">↗</b></div>
 </div>
+</div>
+<div class="plugin-strip">
+<div><span class="plugin-kicker">ANOTHER WAY TO CONNECT</span><h3>HAxBRO Plugin</h3><p>Use the HAxBRO MCP connection from compatible AI assistants and coding agents.</p></div>
+<a href="/connect-ais/">PLUGIN &amp; CONNECTION GUIDE <b aria-hidden="true">↗</b></a>
+</div>
+<div class="workspace-shortcuts"><span>INSIDE THE HAxBRO WORKSPACE</span><a href="/app/?guest=1">ASK</a><a href="/app-maker-original/">BUILD</a><a href="/browser/">SEARCH</a></div>
 </section>
 <section class="visual-gallery reveal" aria-label="HAxBRO AI visual identity"><div class="gallery-head"><div><div class="section-kicker">THE MACHINE. THE MIND. THE POSSIBILITY.</div><h2>An intelligence<br>with a presence.</h2></div><p>Built around the idea that AI should feel capable, approachable and unmistakably its own.</p></div><div class="gallery-grid"><figure class="gallery-card"><img src="/media/monolith-detail.jpg" alt="Sculptural monochrome architecture with precise geometric lines"><figcaption class="gallery-label">DESIGNED TO THINK DIFFERENTLY</figcaption></figure><figure class="gallery-card"><img src="/media/haxbro-robot-face.webp" alt="Close-up portrait of a polished silver humanoid robot face"><figcaption class="gallery-label">A NEW KIND OF COMPANION</figcaption></figure><figure class="gallery-card"><img src="/media/monolith-hero.jpg" alt="Monumental monochrome architecture with dramatic light"><figcaption class="gallery-label">SPACE FOR BIG IDEAS</figcaption></figure></div></section>
 <section class="showcase reveal">
