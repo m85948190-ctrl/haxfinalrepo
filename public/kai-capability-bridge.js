@@ -277,7 +277,7 @@
       return {...written.result,provider:written.result.provider||"HAxBRO CodeWriter · local",local:true,localModel:true,toolsUsed:[{name:"code_writer",ok:true}]};
     }
     // One or many pasted public URLs: read the actual pages, then have Qwen write one integrated answer.
-    const pageUrls=[...new Set((String(q).match(/https?:\\/\\/[^\\s<>"']+/gi)||[]).map(url=>url.replace(/[),.;!?]+$/,"")))].slice(0,10);
+    const pageUrls=[...new Set((String(q).match(/https?:\/\/[^\s<>"']+/gi)||[]).map(url=>url.replace(/[),.;!?]+$/,"")))].slice(0,10);
     if(required!=="code_writer"&&pageUrls.length&&isPageReadRequest(q)){
       emit(hooks,"web-reading","HAxBRO is opening "+pageUrls.length+" pasted websites and collecting readable content.");
       const settled=await Promise.allSettled(pageUrls.map(url=>callTool("read_page",{url},history,hooks,options)));
