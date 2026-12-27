@@ -522,7 +522,7 @@
         signal:hooks.signal,
         timeoutMs:hooks.timeoutMs,
         searchMode:hooks.searchMode==="deep"?"deep":"fast",
-        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"||(!isArithmetic(text)&&!/^(?:hi|hey|hello|yo|sup|thanks|thank you|bye|good morning|good afternoon|good evening)(?:\\s+bro)?[!.? ]*$/i.test(text)&&!/\\b(?:write|draft|compose|brainstorm|poem|story|joke|roleplay)\\b/i.test(text))
+        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"||(!isArithmetic(text)&&!/^(?:hi|hey|hello|yo|sup|thanks|thank you|bye|good morning|good afternoon|good evening)(?:\s+bro)?[!.? ]*$/i.test(text)&&!/\b(?:write|draft|compose|brainstorm|poem|story|joke|roleplay)\b/i.test(text))
       });
     }
     // Substantive natural-language requests continue to the model; simple social turns returned above.
