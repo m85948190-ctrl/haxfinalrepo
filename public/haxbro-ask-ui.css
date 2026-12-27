@@ -611,3 +611,64 @@ body.hax-modern .kai-source-snippet{display:block!important;color:#a6abc1!import
  body.hax-modern #messages .hero-welcome h1 span,body.hax-modern #chatForm.composer::before,
  body.hax-modern .kai-thinking-pill-dot,body.hax-modern .kai-activity-running .kai-activity-state{animation:none!important}
 }
+
+
+/* HAxBRO Ask visual restoration — real color and motion, never text glyph effects. */
+body.hax-modern #messages .hero-welcome{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:13px!important;
+  min-height:330px!important;padding:28px 20px 34px!important;overflow:visible!important;
+}
+body.hax-modern #messages .hero-welcome>*{
+  display:block!important;position:relative!important;z-index:3!important;
+}
+body.hax-modern #messages .hero-welcome::before{
+  content:""!important;display:block!important;position:relative!important;z-index:2!important;
+  width:108px!important;height:108px!important;flex:0 0 108px!important;margin:0 auto 18px!important;
+  border-radius:34px!important;border:1px solid rgba(211,220,255,.72)!important;
+  background:
+    radial-gradient(circle at 31% 24%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.68) 8%,transparent 24%),
+    radial-gradient(circle at 68% 72%,rgba(78,220,255,.9),transparent 37%),
+    radial-gradient(circle at 27% 73%,rgba(195,104,255,.9),transparent 42%),
+    conic-gradient(from 205deg,#4c68df,#9d72ef,#51c9e9,#8b7cff,#4c68df)!important;
+  box-shadow:0 0 0 9px rgba(113,127,255,.08),0 0 36px rgba(91,125,255,.5),
+    0 0 82px rgba(165,93,255,.26),inset 0 2px 18px rgba(255,255,255,.58)!important;
+  transform:rotate(-8deg)!important;filter:saturate(1.18)!important;
+  animation:haxCoreFloat 5.8s ease-in-out infinite,haxCorePulse 3.6s ease-in-out infinite!important;
+}
+body.hax-modern #messages .hero-welcome::after{
+  content:""!important;display:block!important;position:absolute!important;z-index:1!important;
+  top:17px!important;left:50%!important;width:176px!important;height:176px!important;
+  margin-left:-88px!important;border-radius:50%!important;
+  border:1px solid rgba(143,159,255,.22)!important;
+  border-top:2px solid rgba(87,211,255,.92)!important;
+  border-right:2px solid rgba(177,121,255,.72)!important;
+  box-shadow:0 0 22px rgba(104,138,255,.22),inset 0 0 22px rgba(123,113,255,.08)!important;
+  pointer-events:none!important;animation:haxOrbitSpin 12s linear infinite!important;
+}
+body.hax-modern #messages .hero-welcome .hero-kicker{
+  color:#b6baff!important;letter-spacing:.24em!important;font-weight:750!important;
+}
+body.hax-modern #messages .hero-welcome h1{
+  color:#f7f7ff!important;text-shadow:0 2px 24px rgba(122,135,255,.16)!important;
+}
+body.hax-modern #messages .hero-welcome h1 span{
+  color:transparent!important;background:linear-gradient(100deg,#b6baff,#fff 34%,#75dcf5 68%,#d6a5ff)!important;
+  background-size:190% auto!important;-webkit-background-clip:text!important;background-clip:text!important;
+  animation:haxHeadlineShimmer 6s linear infinite!important;
+}
+body.hax-modern #messages .hero-welcome p{color:#b1b4c9!important}
+@keyframes haxCoreFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-11px) rotate(5deg)}}
+@keyframes haxCorePulse{0%,100%{filter:saturate(1.05) brightness(1);box-shadow:0 0 0 9px rgba(113,127,255,.08),0 0 36px rgba(91,125,255,.5),0 0 82px rgba(165,93,255,.26),inset 0 2px 18px rgba(255,255,255,.58)}50%{filter:saturate(1.4) brightness(1.13);box-shadow:0 0 0 14px rgba(113,127,255,.1),0 0 55px rgba(91,160,255,.7),0 0 105px rgba(165,93,255,.38),inset 0 2px 22px rgba(255,255,255,.72)}}
+@keyframes haxOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes haxHeadlineShimmer{to{background-position:190% center}}
+@media(max-width:700px){
+  body.hax-modern #messages .hero-welcome{min-height:290px!important;padding:18px 12px 26px!important}
+  body.hax-modern #messages .hero-welcome::before{width:84px!important;height:84px!important;flex-basis:84px!important;border-radius:28px!important}
+  body.hax-modern #messages .hero-welcome::after{top:17px!important;width:142px!important;height:142px!important;margin-left:-71px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.hax-modern #messages .hero-welcome::before,body.hax-modern #messages .hero-welcome::after,
+  body.hax-modern #messages .hero-welcome h1 span{animation:none!important}
+}
