@@ -37,7 +37,7 @@ function showHaxbroConnectOffer(){
   document.head.appendChild(style);
  }
  const card=document.createElement('section');card.id='haxbroConnectOffer';
- const copy=document.createElement('div');copy.innerHTML='<div class="hco-kicker">OPTIONAL · HAxBRO INTELLIGENCE CONNECTION</div><h3>Your AI is ready. Connect HAxBRO intelligence?</h3><p>Keep the model and application you just built. Add HAxBRO web intelligence, page reading and supported agent tools without replacing your AI.</p>';
+ const copy=document.createElement('div');copy.innerHTML='<div class="hco-kicker">OPTIONAL · HAxBRO PLUGIN</div><h3>Your AI is ready. Connect HAxBRO?</h3><p>Keep the model and application you just built. Connect the HAxBRO preview tool so compatible AI clients can render your app HTML as an interactive preview. The current plugin exposes preview rendering only.</p>';
  const actions=document.createElement('div');actions.className='hco-actions';
  const connect=document.createElement('a');connect.href='/connect-ais/?source=build';connect.textContent='CONNECT HAxBRO ↗';
  const later=document.createElement('button');later.type='button';later.textContent='MAYBE LATER';later.addEventListener('click',()=>card.remove());
