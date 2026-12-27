@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Connect your AI to HAxBRO intelligence and the HAxBRO Plugin.">
+<title>Connect your AI — HAxBRO</title>
+<style>
+:root{color-scheme:light;--black:#000;--white:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{background:#fff;color:#000}body{margin:0;background:#fff;color:#000}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.shell{width:min(1100px,calc(100% - 44px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #000}
+.brand{font-size:15px;font-weight:850;letter-spacing:-.04em}.brand span{font-weight:400}
+.back{font-size:10px;font-weight:800;letter-spacing:.12em;border:1px solid #000;border-radius:999px;padding:12px 16px}
+.hero{padding:clamp(70px,11vw,130px) 0 60px}
+.kicker{font-size:10px;font-weight:850;letter-spacing:.18em}
+h1{font-size:clamp(46px,8vw,92px);line-height:.96;letter-spacing:-.075em;max-width:900px;margin:20px 0}
+.lede{max-width:660px;font-size:15px;line-height:1.9;margin:0}
+.primary{background:#000;color:#fff;padding:clamp(28px,5vw,58px);margin:0 0 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+.primary h2,.secondary h2,.plugin h2{font-size:clamp(30px,4.5vw,54px);line-height:1;letter-spacing:-.07em;margin:18px 0}
+.primary p{font-size:13px;line-height:1.9;max-width:560px}
+.primary .kicker{color:#fff}.primary .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:999px;padding:14px 18px;font-size:9px;font-weight:850;letter-spacing:.1em}
+.endpoint{align-self:center;border:1px solid #fff;padding:20px;min-width:0}
+.endpoint small{display:block;font-size:9px;letter-spacing:.14em;font-weight:800;margin-bottom:12px}
+.endpoint code{display:block;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.copy{margin-top:16px;background:#fff;color:#000;border:1px solid #fff;border-radius:999px;padding:12px 16px;font-size:9px;font-weight:850;letter-spacing:.1em}
+.secondary-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000}
+.secondary,.plugin{padding:clamp(25px,4vw,42px);min-width:0}
+.secondary{border-right:1px solid #000}
+.secondary p,.plugin p{font-size:12px;line-height:1.9;max-width:460px}
+.secondary .pill,.plugin .pill{margin-top:15px}
+.plugin{background:#fff}
+.prompt-card{margin-top:20px;border:1px solid #000;padding:20px}
+.prompt-card .kicker{margin-bottom:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.prompt-actions{display:flex;justify-content:flex-end;margin-top:16px}
+footer{margin:60px 0 30px;border-top:1px solid #000;padding-top:20px;display:flex;justify-content:space-between;gap:15px;font-size:9px;font-weight:800;letter-spacing:.12em}
+@media(max-width:720px){.primary{grid-template-columns:1fr}.secondary-grid{grid-template-columns:1fr}.secondary{border-right:0;border-bottom:1px solid #000}header{height:70px}.lede{font-size:13px}footer{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="/">HAxBRO <span>AI</span></a><a class="back" href="/">BACK TO HAxBRO ↗</a></header>
+<main>
+<section class="hero"><div class="kicker">HAxBRO DEVELOPER CONNECTIONS</div><h1>Bring more intelligence to what you build.</h1><p class="lede">Keep the AI you already made. Connect HAxBRO as an intelligence and tools layer, or explore HAxBRO's own AI support separately.</p></section>
+<section class="primary">
+<div><div class="kicker">01 / PRIMARY · SUPERCHARGE YOUR AI</div><h2>Connect your AI.<br>Extend what it can do.</h2><p>Use the HAxBRO Plugin through our MCP connection in compatible AI assistants and coding agents. Your existing model remains yours; HAxBRO supplies the connected tools that are actually available to your project.</p><div class="actions"><a class="pill" href="#agent-prompt">GET THE AGENT PROMPT ↓</a><a class="pill" href="https://haxbro.pages.dev/mcp" target="_blank" rel="noopener">OPEN MCP ENDPOINT ↗</a></div></div>
+<div class="endpoint"><small>HAxBRO MCP SERVER ENDPOINT</small><code id="endpoint">https://haxbro.pages.dev/mcp</code><button class="copy" type="button" data-copy="endpoint">COPY ENDPOINT</button></div>
+</section>
+<section class="secondary-grid">
+<div class="secondary"><div class="kicker">02 / SECONDARY · HAxBRO AI SUPPORT</div><h2>Use our own AI core.</h2><p>HAxBRO AI runs its own local Qwen model and web-research workflow. The planned portable developer package is approximately 400 MB. The standalone package for embedding that local core into third-party projects is still being prepared; this is not an unlimited hosted API key.</p><a class="pill" href="/app/?guest=1">OPEN HAxBRO AI ↗</a></div>
+<div class="plugin"><div class="kicker">PLUGIN CONNECTION</div><h2>HAxBRO Plugin.</h2><p>For supported MCP clients, add the endpoint above as a remote MCP server, then let your agent discover the available HAxBRO tools. Client setup screens differ, so use the official MCP connection flow for your client.</p><a class="pill" href="#agent-prompt">VIEW SETUP PROMPT ↓</a></div>
+</section>
+<section class="prompt-card" id="agent-prompt"><div class="kicker">COPY THIS INTO CHATGPT, CODEX OR YOUR CODING AGENT</div><pre id="agentPrompt">Connect my existing AI project to HAxBRO using the official HAxBRO MCP server: https://haxbro.pages.dev/mcp
+
+First, inspect the MCP server using the client's supported MCP connection flow and discover its actual available tools. Integrate only tools that the server really exposes. Keep my existing model, prompts, database, authentication and application architecture intact.
+
+Add an optional, clearly labelled “Connect HAxBRO” setting to my AI so I can enable or disable the HAxBRO tools. Use HAxBRO for supported web-intelligence, page-reading and agent-tool tasks. Do not invent API keys, tool names, endpoints or capabilities. Do not replace my AI model with a different provider. Keep secrets on the server side, request user consent before enabling the connection, and report any connection or permission errors honestly.
+
+After connecting, test one read-only web search and one public page-read operation if those tools are available. Show me exactly which HAxBRO tools connected and which tests passed. If the MCP server or a requested tool is unavailable, stop and explain the actual error instead of simulating success.</pre><div class="prompt-actions"><button class="copy" type="button" data-copy="agentPrompt">COPY AGENT SETUP PROMPT</button></div></section>
+</main>
+<footer><span>HAxBRO AI · INTELLIGENCE, REIMAGINED</span><a href="/">HOME ↗</a></footer>
+</div>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{const node=document.getElementById(button.dataset.copy);if(!node)return;const value=node.textContent||'';try{await navigator.clipboard.writeText(value);button.textContent='COPIED ✓';setTimeout(()=>button.textContent=button.dataset.copy==='endpoint'?'COPY ENDPOINT':'COPY AGENT SETUP PROMPT',1600)}catch{button.textContent='SELECT AND COPY THE TEXT'}}));
+</script>
+</body>
+</html>
