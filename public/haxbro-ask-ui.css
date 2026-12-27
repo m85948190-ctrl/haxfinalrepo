@@ -325,3 +325,71 @@ body.hax-modern #chatForm.composer:focus-within{border-color:#000!important;box-
 body.hax-modern .chat-menu-pop{background:#000!important;border:1px solid #fff!important;color:#fff!important}
 body.hax-modern .chat-menu-pop button{color:#fff!important}
 @media(max-width:900px){body.hax-modern .mobile-menu{border:1px solid #fff!important;background:#000!important;color:#fff!important}}
+
+
+/* ASK workspace final composition: a calm welcome state and a deliberate composer transition. */
+body.hax-modern #messages{
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  justify-content:center!important;align-items:center!important;
+  padding:28px 24px 170px!important;
+}
+body.hax-modern #messages .hero-welcome{
+  display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;gap:14px!important;
+  width:min(720px,100%)!important;max-width:720px!important;margin:0 auto!important;
+  padding:24px!important;text-align:center!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+body.hax-modern #messages .hero-welcome .hero-logo-image,
+body.hax-modern #messages .hero-welcome .hero-chips,
+body.hax-modern #messages .hero-welcome .hero-capabilities{display:none!important}
+body.hax-modern #messages .hero-welcome .hero-kicker{
+  color:#fff!important;font:700 9px/1.4 Inter,system-ui,sans-serif!important;
+  letter-spacing:.2em!important;opacity:.62!important
+}
+body.hax-modern #messages .hero-welcome h1{
+  margin:0!important;color:#fff!important;font:600 clamp(34px,5vw,58px)/1.02 Inter,system-ui,sans-serif!important;
+  letter-spacing:-.065em!important
+}
+body.hax-modern #messages .hero-welcome h1 span{color:#fff!important}
+body.hax-modern #messages .hero-welcome p{
+  max-width:440px!important;margin:0!important;color:#aaa!important;
+  font:400 14px/1.75 Inter,system-ui,sans-serif!important
+}
+body.hax-modern #messages .message{flex:0 0 auto!important}
+body.hax-modern #chatForm.composer{
+  top:57%!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  transition:top .62s cubic-bezier(.2,.8,.2,1),bottom .62s cubic-bezier(.2,.8,.2,1),
+    transform .62s cubic-bezier(.2,.8,.2,1),width .42s ease,box-shadow .3s ease!important;
+  min-height:72px!important;padding:10px 13px!important;
+}
+body.hax-modern.ha-ask-has-conversation #messages{
+  justify-content:flex-start!important;align-items:center!important;
+  padding:36px 24px 150px!important;scroll-padding-bottom:150px!important
+}
+body.hax-modern.ha-ask-has-conversation #messages .hero-welcome{display:none!important}
+body.hax-modern.ha-ask-has-conversation #chatForm.composer{
+  top:auto!important;bottom:22px!important;transform:translateX(-50%)!important;
+  box-shadow:0 12px 42px rgba(0,0,0,.5)!important
+}
+body.hax-modern.ha-sidebar-collapsed #chatForm.composer{left:50%!important}
+body.hax-modern.ha-sidebar-collapsed.ha-ask-has-conversation #chatForm.composer{left:50%!important}
+body.hax-modern #chatForm.composer .input-wrap{min-height:48px!important;display:flex!important;align-items:center!important;gap:8px!important}
+body.hax-modern #chatForm.composer #promptInput{
+  min-height:42px!important;max-height:180px!important;line-height:1.5!important;
+  padding:10px 7px!important;overflow-y:auto!important
+}
+body.hax-modern #chatForm.composer #sendBtn{flex:0 0 42px!important;width:42px!important;height:42px!important}
+@media(max-width:900px){
+  body.hax-modern #messages{padding:62px 16px 125px!important}
+  body.hax-modern #messages .hero-welcome{padding:14px!important}
+  body.hax-modern #messages .hero-welcome h1{font-size:clamp(32px,8vw,46px)!important}
+  body.hax-modern #messages .hero-welcome p{font-size:12px!important}
+  body.hax-modern #chatForm.composer{top:57%!important;bottom:auto!important;left:50%!important;width:calc(100vw - 24px)!important;min-height:64px!important}
+  body.hax-modern.ha-ask-has-conversation #chatForm.composer{top:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;left:50%!important;width:calc(100vw - 24px)!important}
+  body.hax-modern.ha-ask-has-conversation #messages{padding:66px 16px 125px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.hax-modern #chatForm.composer{transition:none!important}
+}
