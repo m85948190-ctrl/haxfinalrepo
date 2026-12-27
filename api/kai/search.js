@@ -148,10 +148,9 @@ async function multiSearch(query,mode="fast"){
     catch{return [];}
     finally{if(timer)clearTimeout(timer);}
   };
-  const [googleResults,bingResults,ddgResults,newsResults]=await Promise.all([
+  const [googleResults,bingResults,newsResults]=await Promise.all([
     guarded(()=>googleSearch(searchQuery)),
     guarded(()=>bingSearch(searchQuery)),
-    guarded(()=>ddgSearch(searchQuery)),
     guarded(()=>googleNewsSearch(searchQuery))
   ]);
   const terms=[...new Set((variants[1]||query).toLowerCase().match(/[a-z0-9]+(?:[.+-][a-z0-9]+)*/g)||[])].filter(term=>term.length>=3&&!["what","when","where","which","who","whom","whose","why","how","does","the","and","for","with","from","about","please","explain","latest","current","today","news","release","released","now","use","using","multiple","real","websites","website","read","reading","relevant","pages","page","cite","cited","links","link","search","sources","source","citations","citation","concise","answer","answers","summary","summarize","summarise"].includes(term));
@@ -164,43 +163,12 @@ async function multiSearch(query,mode="fast"){
   }).slice(0,limit).map(x=>({...x,engine}));
   const google=collect(googleResults,"Google Web",4);
   const bing=collect(bingResults,"Bing Web",5);
-  const duckduckgo=collect(ddgResults,"DuckDuckGo Web",6);
   const news=collect(newsResults,"Google News",4);
   const merged=[],seen=new Set();
-  for(let i=0;i<Math.max(google.length,bing.length,duckduckgo.length,news.length);i++){
-    for(const x of [google[i],bing[i],duckduckgo[i],news[i]])if(x&&!seen.has(x.url)){seen.add(x.url);merged.push(x);}
+  for(let i=0;i<Math.max(google.length,bing.length,news.length);i++){
+    for(const x of [google[i],bing[i],news[i]])if(x&&!seen.has(x.url)){seen.add(x.url);merged.push(x);}
   }
-  return {links:merged.slice(0,10),engine:[google.length?"Google Web":"",bing.length?"Bing Web":"",duckduckgo.length?"DuckDuckGo Web":"",news.length?"Google News":""].filter(Boolean).join(" + ")||"No web search engine returned results",engines:{google:google.length,bing:bing.length,duckduckgo:duckduckgo.length,news:news.length}};
-}
-
-async function ddgSearch(query){
-  // DuckDuckGo's public HTML results endpoint returns real website results;
-  // its Instant Answer API often returns no results for ordinary searches.
-  const url="https://html.duckduckgo.com/html/?q="+encodeURIComponent(query);
-  const response=await fetch(url,{headers:{accept:"text/html,application/xhtml+xml","user-agent":"Mozilla/5.0 (compatible; HAxBROResearch/1.0)"}});
-  if(!response.ok)throw new Error("DuckDuckGo Web HTTP "+response.status);
-  const html=await response.text();
-  const blocks=html.match(/<div class=["'][^"']*result__body[^"']*["'][\s\S]*?(?=<div class=["'][^"']*result__body|<\/body>)/gi)||[];
-  const out=[];
-  for(const block of blocks){
-    const anchor=block.match(/<a\b([^>]*class=["'][^"']*result__a[^"']*["'][^>]*)>([\s\S]*?)<\/a>/i);
-    if(!anchor)continue;
-    const href=(anchor[1].match(/href=["']([^"']+)["']/i)||[])[1]||"";
-    let target="";
-    try{
-      const parsed=new URL(href.startsWith("//")?"https:"+href:href,"https://duckduckgo.com");
-      target=parsed.searchParams.get("uddg")||"";
-      if(!/^https?:\/\//i.test(target))target=parsed.href;
-    }catch{}
-    if(!/^https?:\/\//i.test(target))continue;
-    try{if(/(^|\.)duckduckgo\.com$/i.test(new URL(target).hostname))continue;}catch{continue;}
-    const title=htmlText(anchor[2]);
-    const snippetMatch=block.match(/<(?:a|div)[^>]*class=["'][^"']*result__snippet[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div)>/i);
-    const snippet=htmlText(snippetMatch?.[1]||"");
-    if(title&&!out.some(x=>x.url===target))out.push({title,url:target,text:snippet,engine:"DuckDuckGo Web"});
-    if(out.length>=8)break;
-  }
-  return out;
+  return {links:merged.slice(0,10),engine:[google.length?"Google Web":"",bing.length?"Bing Web":"",news.length?"Google News":""].filter(Boolean).join(" + ")||"No web search engine returned results",engines:{google:google.length,bing:bing.length,duckduckgo:duckduckgo.length,news:news.length}};
 }
 
 async function wikipediaEvidence(query){
