@@ -6,13 +6,11 @@
   const maker=()=>window.HAxBROCodeMaker||(window.parent&&window.parent.HAxBROCodeMaker)||null;
   const state=()=>owner()?.state?.()||{};
   function emit(h,s,d){try{h?.onStage?.(s,d)}catch{}}
-  const HAXBRO_MCP_ENDPOINT="https://haxbro.pages.dev/mcp";
-  let mcpRequestId=0;
-  async function callHaxbroMcpTool(name,args={},options={}){
-    const response=await fetch(HAXBRO_MCP_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},signal:options.signal,body:JSON.stringify({jsonrpc:"2.0",id:++mcpRequestId,method:"tools/call",params:{name,arguments:args}})});
-    const rpc=await response.json().catch(()=>({}));
-    if(!response.ok||rpc.error||rpc.result?.isError)throw new Error(rpc.error?.message||rpc.result?.content?.[0]?.text||"HAxBRO MCP tool "+name+" failed.");
-    return rpc.result?.structuredContent||rpc.result||{};
+  async function callHaxbroApi(path,args={},options={}){
+    const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},credentials:"same-origin",signal:options.signal,body:JSON.stringify(args)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||data.ok===false)throw new Error(data.error||data.detail||("HAxBRO API "+path+" returned HTTP "+response.status));
+    return data;
   }
   function historyBlock(history){
     return (Array.isArray(history)?history:[]).slice(-5).map(x=>{
@@ -174,13 +172,13 @@
       const query=clean(args.query||"",700);
       if(!query)throw new Error("Web Search needs a query.");
       emit(hooks,"web-search-start","Searching with HAxBRO's independent web-intelligence service.");
-      const searched=await callHaxbroMcpTool("haxbro_web_search",{query,mode:args.mode==="deep"?"deep":"fast"},options);
+      const searched=await callHaxbroApi("/api/kai/search",{query,mode:args.mode==="deep"?"deep":"fast"},options);
       const rawSources=Array.isArray(searched.sources)?searched.sources:[];
       if(!rawSources.length)throw new Error("HAxBRO web search returned no usable public sources.");
       const readCount=args.mode==="deep"?6:4;
       const readSources=await Promise.all(rawSources.slice(0,readCount).map(async source=>{
         try{
-          const page=await callHaxbroMcpTool("haxbro_read_page",{url:source.url},options);
+          const page=await callHaxbroApi("/api/kai/browser",{url:source.url},options);
           return {...source,title:page.title||source.title,text:page.text||source.text||"",searchSnippet:source.text||"",readStatus:page.readStatus||"page-read",source:source.source||"HAxBRO Web Intelligence"};
         }catch(error){
           return {...source,searchSnippet:source.text||"",readStatus:"search-snippet-fallback",readError:clean(error?.message||error,180),source:source.source||"HAxBRO Web Intelligence"};
@@ -196,7 +194,7 @@
     if(name==="read_page"){
       const url=clean(args.url||"",1200);
       if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
-      const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
+      const page=await callHaxbroApi("/api/kai/browser",{url},options);
       const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",readStatus:page.readStatus||"page-read",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1};
       hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
       emit(hooks,"web-reading","HAxBRO is reading the requested public webpage.");
@@ -206,10 +204,10 @@
     if(name==="scrape_site"){
       const url=clean(args.url||"",1200);
       if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
-      const rootPage=await callHaxbroMcpTool("haxbro_read_page",{url},options);
+      const rootPage=await callHaxbroApi("/api/kai/browser",{url},options);
       const rootUrl=rootPage.url||url,rootHost=new URL(rootUrl).hostname;
       const candidates=(Array.isArray(rootPage.links)?rootPage.links:[]).filter(link=>{try{return new URL(link.url).hostname===rootHost&&/^https?:\/\//i.test(link.url)}catch{return false}});
-      const children=await Promise.all(candidates.slice(0,4).map(async link=>{try{const page=await callHaxbroMcpTool("haxbro_read_page",{url:link.url},options);return {url:page.url||link.url,title:page.title||link.title||link.url,text:page.text||"",status:"read",readStatus:page.readStatus||"page-read"}}catch(error){return {url:link.url,title:link.title||link.url,text:"",status:"unreadable",error:clean(error?.message||error,160)}}}));
+      const children=await Promise.all(candidates.slice(0,4).map(async link=>{try{const page=await callHaxbroApi("/api/kai/browser",{url:link.url},options);return {url:page.url||link.url,title:page.title||link.title||link.url,text:page.text||"",status:"read",readStatus:page.readStatus||"page-read"}}catch(error){return {url:link.url,title:link.title||link.url,text:"",status:"unreadable",error:clean(error?.message||error,160)}}}));
       const pages=[{url:rootUrl,title:rootPage.title||rootUrl,text:rootPage.text||"",status:"read",readStatus:"page-read"},...children.filter(Boolean)];
       const result={ok:true,url:rootUrl,title:rootPage.title||rootUrl,text:rootPage.text||"",pages,pagesRead:pages.filter(p=>p.status==="read").length,partial:pages.length<5,warning:pages.length<5?"Fewer than five readable same-site pages were found.":null};
       hooks.onSources?.(pages.filter(p=>p.status==="read").map(p=>({title:p.title,url:p.url,text:clean(p.text,520),source:"HAxBRO Page Reader",readStatus:p.readStatus||"page-read"})));
