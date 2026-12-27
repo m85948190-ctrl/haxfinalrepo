@@ -332,8 +332,11 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
           chat_template_kwargs:{enable_thinking:false,preserve_thinking:false}
         });
         let visibleResponse="";
+        let reasoningChars=0;
         for await (const chunk of stream) {
           ensureActive(options.signal);
+          const reasoningDelta=String(chunk?.choices?.[0]?.delta?.reasoning_content??"");
+          if(reasoningDelta)reasoningChars+=reasoningDelta.length;
           const delta=String(chunk?.choices?.[0]?.delta?.content??"");
           if(!delta)continue;
           const nextVisible=responseText({response:visibleResponse+delta});
@@ -352,7 +355,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
       const result=timeout?await Promise.race([work,timeout]):await work;
       ensureActive(options.signal);
       const response=typeof result==="string"?responseText({response:result}):responseText(result);
-      if(!response) throw new Error(MODEL+" returned an empty response from local inference.");
+      if(!response) throw new Error(MODEL+" returned an empty response from local inference."+(reasoningChars>0?" The model emitted "+reasoningChars+" hidden reasoning characters but no final answer text.":" No answer text tokens were emitted."));
       return {response,tokens:generatedTokensEstimate,tokenBudget,contextTokens:Number(readyInfo?.contextTokens)||1024,durationMs:Date.now()-generationStartedAt,provider:MODEL+" · local Wllama 3 WebAssembly inference",model:MODEL,modelId:MODEL_ID,device:"wasm",local:true,localModel:true,lane:"qwen3-06b",quantization:"Q3_K_M"};
     } finally {
       clearTimeout(timer);
