@@ -522,7 +522,7 @@
         signal:hooks.signal,
         timeoutMs:hooks.timeoutMs,
         searchMode:hooks.searchMode==="deep"?"deep":"fast",
-        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"
+        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"||(!isArithmetic(text)&&!/^(?:hi|hey|hello|yo|sup|thanks|thank you|bye|good morning|good afternoon|good evening)(?:\\s+bro)?[!.? ]*$/i.test(text)&&!/\\b(?:write|draft|compose|brainstorm|poem|story|joke|roleplay)\\b/i.test(text))
       });
     }
     // Substantive natural-language requests continue to the model; simple social turns returned above.
@@ -547,11 +547,7 @@
     // Search first for research, current facts, explicit browsing and evidence checks.
     // Writing/code-generation requests go directly to the neural model instead of wasting time on irrelevant search results.
     const forcedWebMode = hooks.searchMode === "quick" || hooks.searchMode === "deep";
-    const wantsWeb = !arithmetic && !greeting && !creativeRequest && !personalQuestion && (
-      forcedWebMode || explicitBrowse || explicitSearch(text) || comparisonQuestion || evidenceFollowup ||
-      (classifiedResearch && (!codeRequest || /\b(?:docs|documentation|latest|current|version|api|framework|library)\b/i.test(text))) ||
-      (knowledgeQuestion && !codeRequest)
-    );
+    const wantsWeb = !arithmetic && !greeting && !creativeRequest && !personalQuestion;
     const researchQuery=researchQueryFor(text,history);
     let utility = null;
     let research = null;
