@@ -25,7 +25,25 @@ function setScene(label){
   const names=['SIGNAL','UNDERSTANDING','PONDERING','ARCHITECTING','BUILDING','INSPECTING','REPAIRING','BUILD READY'];
   $('#activityMode').textContent=names[idx]||String(label||'STANDBY');
 }
-function render(){result.classList.remove('hidden');if($('#resultReport')&&reportStream)$('#resultReport').innerHTML=reportStream.innerHTML;$('#resultName').textContent=project.name;$('#resultSummary').textContent=project.summary;$('#publishBadge').textContent=project.published?'● PUBLISHED':'● READY';$('#publishExternal').disabled=false;$('#publishExternal').textContent=project.published?'Republish & Redeploy':'Publish & Deploy';$('#projectInfo').innerHTML=`${project.name}<br><span>Application made · ${project.published?'Published':'Ready to modify'} · ${project.files.length} files</span>`;const link=$('#publicUrl');link.href=project.publicUrl;link.textContent=project.publicUrl;filesEl.innerHTML='';project.files.forEach((f,i)=>{const el=document.createElement('div');el.className='file'+(i===0?' active':'');el.textContent=f.path;el.addEventListener('click',()=>{document.querySelectorAll('.file').forEach(x=>x.classList.remove('active'));el.classList.add('active');showPreview(f)});filesEl.appendChild(el)});showPreview(project.files[0]);persistProject()}
+function showHaxbroConnectOffer(){
+ const existing=document.getElementById('haxbroConnectOffer');
+ const projectText=[project.request,project.name,project.summary].join(' ');
+ const isAiProject=/\b(?:artificial intelligence|\bai\b|assistant|agent|chatbot|chat bot|llm|language model|copilot)\b/i.test(projectText);
+ if(!project.files?.length||!isAiProject){existing?.remove();return}
+ if(existing)return;
+ if(!document.getElementById('haxbroConnectOfferStyle')){
+  const style=document.createElement('style');style.id='haxbroConnectOfferStyle';
+  style.textContent='#haxbroConnectOffer{margin:22px 0;padding:24px;border:1px solid #000;background:#fff;color:#000;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}#haxbroConnectOffer .hco-kicker{font-size:9px;font-weight:850;letter-spacing:.16em}#haxbroConnectOffer h3{font-size:clamp(22px,3vw,32px);line-height:1.05;letter-spacing:-.06em;margin:9px 0}#haxbroConnectOffer p{font-size:12px;line-height:1.7;max-width:560px;margin:0}#haxbroConnectOffer .hco-actions{display:flex;gap:9px;flex-wrap:wrap}#haxbroConnectOffer a,#haxbroConnectOffer button{border:1px solid #000;border-radius:999px;padding:12px 15px;background:#000;color:#fff;font-size:9px;font-weight:850;letter-spacing:.1em;text-decoration:none}#haxbroConnectOffer button{background:#fff;color:#000}';
+  document.head.appendChild(style);
+ }
+ const card=document.createElement('section');card.id='haxbroConnectOffer';
+ const copy=document.createElement('div');copy.innerHTML='<div class="hco-kicker">OPTIONAL · HAxBRO INTELLIGENCE CONNECTION</div><h3>Your AI is ready. Want to connect HAxBRO?</h3><p>Keep the AI you just built. Add HAxBRO as a connected intelligence and tools layer through the supported plugin connection.</p>';
+ const actions=document.createElement('div');actions.className='hco-actions';
+ const connect=document.createElement('a');connect.href='/connect-ais/?source=build';connect.textContent='CONNECT HAxBRO ↗';
+ const later=document.createElement('button');later.type='button';later.textContent='MAYBE LATER';later.addEventListener('click',()=>card.remove());
+ actions.append(connect,later);card.append(copy,actions);result.appendChild(card);
+}
+function render(){result.classList.remove('hidden');if($('#resultReport')&&reportStream)$('#resultReport').innerHTML=reportStream.innerHTML;$('#resultName').textContent=project.name;$('#resultSummary').textContent=project.summary;$('#publishBadge').textContent=project.published?'● PUBLISHED':'● READY';$('#publishExternal').disabled=false;$('#publishExternal').textContent=project.published?'Republish & Redeploy':'Publish & Deploy';$('#projectInfo').innerHTML=`${project.name}<br><span>Application made · ${project.published?'Published':'Ready to modify'} · ${project.files.length} files</span>`;const link=$('#publicUrl');link.href=project.publicUrl;link.textContent=project.publicUrl;filesEl.innerHTML='';project.files.forEach((f,i)=>{const el=document.createElement('div');el.className='file'+(i===0?' active':'');el.textContent=f.path;el.addEventListener('click',()=>{document.querySelectorAll('.file').forEach(x=>x.classList.remove('active'));el.classList.add('active');showPreview(f)});filesEl.appendChild(el)});showPreview(project.files[0]);showHaxbroConnectOffer();persistProject()}
 function showPreview(f){
  if(!f)return;
  let html=String(f.content||"");
