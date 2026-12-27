@@ -141,7 +141,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
     const choice = result?.choices?.[0];
     const content = choice?.message?.content ?? choice?.text;
     const raw = content ?? result?.response ?? result?.text ?? result?.content ?? result?.message ?? result ?? "";
-    return String(raw||"").replace(/<\|im_end\|>|<\|im_start\|>assistant/gi,"").replace(/<think>[\s\S]*?<\/think>/gi,"").trim();
+    return String(raw||"").replace(/<\|im_end\|>|<\|im_start\|>assistant|<\|endoftext\|>|<\|fim_suffix\|>/gi,"").replace(/<think>[\s\S]*?<\/think>/gi,"").replace(/<think>[\s\S]*$/gi,"").trim();
   };
 
   async function prepare() {
@@ -171,7 +171,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
         const deviceMemory=Number(globalThis.navigator?.deviceMemory)||0;
         const lowMemoryDevice=mobileDevice||(deviceMemory>0&&deviceMemory<=4);
         const inferenceThreads=lowMemoryDevice?1:(wasmMultiThreadAvailable?Math.max(1,Math.min(6,cores-1)):1);
-        useWebGPU=!!runtime.isSupportWebGPU?.();
+        useWebGPU=false; // Prefer stable multi-thread WebAssembly on this device class; WebGPU offload repeatedly aborted during Qwen load.
         const loadOptions={
           n_ctx:lowMemoryDevice?2048:4096,
           n_batch:lowMemoryDevice?16:32,
@@ -216,8 +216,8 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
           try {
             const result = await Promise.race([
               runtime.createCompletion({
-                prompt:"The next letter after Q is",
-                max_tokens:2,
+                prompt:"<|im_start|>user\\nReply with READY in one word. /no_think\\n<|im_end|>\\n<|im_start|>assistant\\n",
+                max_tokens:8,
                 temperature:0,
                 top_k:1,
                 top_p:1
@@ -227,7 +227,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
               })
             ]);
             if(!result || !Array.isArray(result.choices)) throw new Error(label+" inference worker returned an invalid completion response.");
-            return responseText(result) || "inference-ok";
+            const smoke=responseText(result); if(!smoke) throw new Error(label+" loaded the weights but returned no text for the ChatML smoke test."); return smoke;
           } catch(error) {
             try { await runtime?.interrupt?.(); } catch {}
             throw error;
@@ -313,43 +313,49 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
       ? Math.min(3072,contextOutputLimit,Math.max(16,Math.floor(requestedBudget)))
       : Math.min(isCoding?2048:420,contextOutputLimit);
     try {
+      const systemPrompt="You are KAI 51, HAxBRO AI's local conversational assistant. Answer the user's latest request directly, naturally and accurately. Use conversation context when provided. Never invent facts, sources or completed actions. Do not expose internal reasoning; give the answer itself. For coding requests, provide complete runnable code in the requested language.";
+      const chatPrompt=[
+        "<|im_start|>system\\n"+systemPrompt+"\\n<|im_end|>",
+        "<|im_start|>user\\n"+directPrompt+"\\n/no_think\\n<|im_end|>",
+        "<|im_start|>assistant\\n"
+      ].join("\\n");
       const work=(async()=>{
-        const stream=await runtime.createChatCompletion({
-          messages:[
-            {role:"system",content:"You are KAI 51, HAxBRO AI's natural conversational assistant. HAxBRO was created by Mainak Kuila, a 14-year-old independent developer. If asked who made or created HAxBRO or you, answer directly: Mainak Kuila, a 14-year-old developer. For casual messages such as just talking, chatting, greetings or how are you, respond warmly and naturally; do not search the web. Answer the exact latest message in context. Never repeat a generic greeting such as 'Hello! What can I do for you today?' on every turn. Do not greet again when the conversation is already underway. Interpret short follow-ups such as 'ok what?' and 'what?' using the recent conversation. If the user says nothing, never mind or asks you to leave, acknowledge it once without pushing; if they speak again, resume from that context. Vary phrasing naturally and avoid repeating recent assistant replies. For coding tasks, provide complete, correct, runnable code with concise explanation. If the user names a programming language, you MUST use that exact language and never substitute Python or another language. For comparisons, evaluate clear criteria. Never invent sources, facts, or actions. Never refuse ordinary harmless questions."},
-            {role:"user",content:directPrompt}
-          ],
+        const stream=await runtime.createCompletion({
+          prompt:chatPrompt,
           max_tokens:tokenBudget,
           temperature:options.temperature??0.35,
           top_k:20,
           top_p:options.topP??0.8,
           penalty_repeat:options.repPenalty??1.08,
           abortSignal:controller.signal,
-          chat_template_kwargs:{enable_thinking:false},
           stream:true
         });
-        let response="";
+        let rawResponse="";
+        let visibleResponse="";
         for await (const chunk of stream) {
           ensureActive(options.signal);
-          const delta=String(chunk?.choices?.[0]?.delta?.content||"");
-          if(!delta)continue;
-          response+=delta;
-          generatedChars=response.length;
-          // Wllama emits text chunks, not one callback per tokenizer token.
-          // Estimate tokens from UTF-8 text length so progress/rate is meaningful.
-          generatedTokensEstimate=Math.max(1,Math.ceil(new TextEncoder().encode(response).length/4));
-          try{options.onToken?.(delta,response,generatedTokensEstimate);}catch{}
+          const choice=chunk?.choices?.[0]||{};
+          const piece=String(choice.text??choice.delta?.content??"");
+          if(!piece)continue;
+          rawResponse+=piece;
+          const nextVisible=responseText({response:rawResponse});
+          const visibleDelta=nextVisible.slice(visibleResponse.length);
+          if(!visibleDelta)continue;
+          visibleResponse=nextVisible;
+          generatedChars=visibleResponse.length;
+          generatedTokensEstimate=Math.max(1,Math.ceil(new TextEncoder().encode(visibleResponse).length/4));
+          try{options.onToken?.(visibleDelta,visibleResponse,generatedTokensEstimate);}catch{}
         }
-        return response;
+        return visibleResponse;
       })();
       const requestedTimeoutMs=Number(options.timeoutMs);
-      const timeoutMs=Number.isFinite(requestedTimeoutMs)&&requestedTimeoutMs>0?Math.max(15000,Math.min(1800000,requestedTimeoutMs)):0;
+      const timeoutMs=Number.isFinite(requestedTimeoutMs)&&requestedTimeoutMs>0?Math.max(15000,Math.min(1800000,requestedTimeoutMs)):300000;
       const timeout=timeoutMs?new Promise((_,reject)=>{timer=setTimeout(()=>{abort();const elapsed=Math.max(1,Math.round((Date.now()-generationStartedAt)/1000));reject(new Error(MODEL+" generation timed out after "+Math.round(timeoutMs/60000)+" minutes. The local model emitted approximately "+generatedTokensEstimate+" tokens / "+generatedChars+" characters in "+elapsed+" seconds before timeout."));},timeoutMs);}):null;
       const result=timeout?await Promise.race([work,timeout]):await work;
       ensureActive(options.signal);
       const response=typeof result==="string"?responseText({response:result}):responseText(result);
       if(!response) throw new Error(MODEL+" returned an empty response from local inference.");
-      return {response,tokens:generatedTokensEstimate,tokenBudget,contextTokens:Number(readyInfo?.contextTokens)||1024,durationMs:Date.now()-generationStartedAt,provider:MODEL+" · local Wllama 3 "+(useWebGPU?"WebGPU":"WebAssembly")+" inference",model:MODEL,modelId:MODEL_ID,device:useWebGPU?"webgpu":"wasm",local:true,localModel:true,lane:"qwen3-06b",quantization:"Q3_K_M"};
+      return {response,tokens:generatedTokensEstimate,tokenBudget,contextTokens:Number(readyInfo?.contextTokens)||1024,durationMs:Date.now()-generationStartedAt,provider:MODEL+" · local Wllama 3 WebAssembly inference",model:MODEL,modelId:MODEL_ID,device:"wasm",local:true,localModel:true,lane:"qwen3-06b",quantization:"Q3_K_M"};
     } finally {
       clearTimeout(timer);
       options.signal?.removeEventListener?.("abort",abort);
