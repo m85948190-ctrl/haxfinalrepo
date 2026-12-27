@@ -196,7 +196,7 @@
       if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
       const page=await callHaxbroApi("/api/kai/browser",{url},options);
       const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",readStatus:page.readStatus||"page-read",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1};
-      hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
+      if(!options.suppressSources)hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
       emit(hooks,"web-reading","HAxBRO is reading the requested public webpage.");
       emit(hooks,"tool-result","HAxBRO read "+result.title+".");
       return {tool:name,ok:true,result};
@@ -278,7 +278,7 @@
     const pageUrls=[...new Set((String(q).match(/https?:\/\/[^\s<>"']+/gi)||[]).map(url=>url.replace(/[),.;!?]+$/,"")))].slice(0,10);
     if(required!=="code_writer"&&pageUrls.length&&isPageReadRequest(q)){
       emit(hooks,"web-reading","HAxBRO is opening "+pageUrls.length+" pasted websites and collecting readable content.");
-      const settled=await Promise.allSettled(pageUrls.map(url=>callTool("read_page",{url},history,hooks,options)));
+      const settled=await Promise.allSettled(pageUrls.map(url=>callTool("read_page",{url},history,hooks,{...options,suppressSources:true})));
       if(options.signal?.aborted)throw new DOMException("Aborted","AbortError");
       const pages=settled.flatMap(item=>item.status==="fulfilled"?(item.value?.result?.pages||[]).filter(p=>p.status==="read"&&String(p.text||"").trim().length>80):[]).slice(0,10);
       if(!pages.length)throw new Error("None of the pasted websites returned enough readable page text to summarize.");
