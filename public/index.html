@@ -70,6 +70,45 @@ footer{padding:22px 0 30px;border-top:1px solid #000;display:flex;justify-conten
 @media(max-width:620px){.shell{width:calc(100% - 38px)}header{height:68px}nav{display:none;position:absolute;z-index:10;top:68px;left:0;right:0;background:#fff;padding:20px 22px 25px;border-bottom:1px solid #000;flex-direction:column;align-items:stretch;gap:8px}nav.open{display:flex}nav a{padding:13px 0}.menu{display:block}.hero{padding:70px 0 55px}.hero h1{font-size:clamp(54px,15vw,78px)}.hero-copy p{font-size:13px}.hero-aside{padding-left:18px}.primary{min-height:470px;padding:25px 22px}.primary h3{font-size:clamp(47px,13vw,66px)}.secondary{padding:24px 22px}.plugin{grid-template-columns:1fr;align-items:start}.plugin .pill{width:max-content}.steps-grid{grid-template-columns:1fr}.step{min-height:0;padding:22px 0}.step+.step{border-left:0;border-top:1px solid #000;padding-left:0}.step h3{margin:13px 0 8px}.bottom-cta{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
+
+<style id="haxbro-premium-home-polish">
+:root{--ink:#10121b;--accent:#6878df;--accent2:#7a62bd;--ice:#5baccb}
+body{position:relative;isolation:isolate;background:#fbfbfe}
+body:before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 8%,rgba(105,130,225,.11),transparent 30%),radial-gradient(ellipse at 92% 38%,rgba(157,117,209,.085),transparent 28%),linear-gradient(180deg,#fff 0%,#fafaff 100%)}
+header{border-bottom-color:rgba(29,34,66,.16)}
+.brand-mark{border-color:#737ed0;color:#5c66bd;box-shadow:0 0 0 5px rgba(110,122,217,.07)}
+.nav-cta{background:linear-gradient(115deg,#20253d,#4f5eaa)!important;border-color:transparent!important;box-shadow:0 7px 22px rgba(75,88,165,.16);transition:transform .22s ease,box-shadow .22s ease}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(75,88,165,.24)}
+.hero{position:relative}
+.hero h1{animation:homeRise .8s cubic-bezier(.18,.8,.25,1) both}
+.hero h1 span{background:linear-gradient(100deg,#6d75c9,#8c68b8 48%,#559bb7);background-size:180% auto;color:transparent;-webkit-background-clip:text;background-clip:text;animation:homeShimmer 9s linear infinite}
+.kicker{color:#6570b7}
+.hero-aside{border-left-color:rgba(92,104,180,.48)}
+.hero-aside strong{color:#20243a}
+.hero-link{border-bottom-color:#6976bd;color:#4f5eaa}
+.section-head h2,.steps-head h2{color:#191c2b}
+.feature-grid{border-color:rgba(32,38,70,.3);border-radius:22px;overflow:hidden;box-shadow:0 26px 70px rgba(40,46,88,.075)}
+.primary{background:radial-gradient(ellipse at 90% 8%,rgba(111,131,228,.28),transparent 40%),linear-gradient(145deg,#111522,#171b2e 58%,#202039);min-height:540px}
+.primary:after{border-color:rgba(180,189,255,.18);box-shadow:0 0 0 35px rgba(145,156,255,.035),0 0 0 70px rgba(145,156,255,.025)}
+.primary h3 em{color:#aeb9ff}
+.primary .tags span{border-color:rgba(181,191,255,.35);background:rgba(255,255,255,.035);color:#dce2ff}
+.primary-foot{border-top-color:rgba(210,216,255,.35)}
+.secondary{background:linear-gradient(155deg,#fff,#f7f7ff);border-left:1px solid rgba(32,38,70,.22)}
+.secondary .number{border-color:#a9aee0;color:#626bb4}
+.download-note{border-color:rgba(91,106,181,.32);color:#5d64a7}
+.download-note b{background:linear-gradient(110deg,#6474d2,#956db7);color:transparent;-webkit-background-clip:text;background-clip:text}
+.plugin{border-bottom-color:rgba(50,57,101,.2)}
+.pill{border-color:rgba(82,94,167,.45);color:#4d589e;transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+.pill:hover{transform:translateY(-2px);background:#f0f1ff;box-shadow:0 8px 20px rgba(92,103,190,.1)}
+.pill.dark{background:linear-gradient(110deg,#252b4b,#5867b2);border-color:transparent;color:#fff}
+.steps-grid{border-color:rgba(50,57,101,.28)}
+.step+.step{border-left-color:rgba(50,57,101,.22)}
+footer{border-top-color:rgba(50,57,101,.22)}
+@keyframes homeRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes homeShimmer{to{background-position:180% center}}
+@media(max-width:850px){.secondary{border-left:0}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero h1 span{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="shell">
