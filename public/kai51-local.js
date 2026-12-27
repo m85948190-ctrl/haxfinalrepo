@@ -184,7 +184,7 @@
       ? "Restoring the installed " + MODEL + " from this browser's persistent model cache"
       : "Preparing the shared Qwen3-0.6B Q3_K_M model"});
     enginePromise = (async () => {
-      const mod = await import("/kai51-local-engine.js?v=147");
+      const mod = await import("/kai51-local-engine.js?v=149");
       const create = mod.createKai51Engine;
       if (typeof create !== "function") throw new Error("The shared Qwen3-0.6B local engine is missing.");
       engine = await create({
