@@ -13,7 +13,23 @@
    const meta=document.querySelector('meta[name="theme-color"]');
    if(meta)meta.content=root.dataset.theme==="dark"?"#09090e":"#ffffff";
  }
- input.placeholder="Message HAxBRO…";
+
+ const welcome=messages.querySelector(".hero-welcome");
+ if(welcome&&!welcome.querySelector("h1")){
+   welcome.replaceChildren();
+   const kicker=document.createElement("div");
+   kicker.className="hero-kicker";
+   kicker.textContent="HAxBRO AI · ASK";
+   const heading=document.createElement("h1");
+   heading.append(document.createTextNode("What can I "));
+   const accent=document.createElement("span");
+   accent.textContent="help with?";
+   heading.append(accent);
+   const subtitle=document.createElement("p");
+   subtitle.textContent="Ask anything. Think freely.";
+   welcome.append(kicker,heading,subtitle);
+ }
+\n input.placeholder="Message HAxBRO…";
  const sideTitle=document.querySelector(".side-title");
  if(sideTitle&&!document.getElementById("askSidebarToggle")){
    const toggle=document.createElement("button");
