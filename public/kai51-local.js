@@ -525,7 +525,7 @@
         signal:hooks.signal,
         timeoutMs:hooks.timeoutMs,
         searchMode:hooks.searchMode==="deep"?"deep":"fast",
-        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"||(!isArithmetic(text)&&!/^(?:hi|hey|hello|yo|sup|thanks|thank you|bye|good morning|good afternoon|good evening)(?:\s+bro)?[!.? ]*$/i.test(text)&&!/\b(?:poem|fiction|short story|joke|song lyrics|roleplay)\b/i.test(text))
+        forceWebSearch:hooks.searchMode==="quick"||hooks.searchMode==="deep"
       });
     }
     // Substantive natural-language requests continue to the model; simple social turns returned above.
