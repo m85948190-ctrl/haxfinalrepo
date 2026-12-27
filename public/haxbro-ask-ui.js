@@ -6,7 +6,7 @@
  const input=document.getElementById("promptInput");
  if(!body||!messages||!form||!input)return;
  function syncConversation(){
-   const active=!!messages.querySelector(".message.user-msg:not(.ha-placeholder-greeting),.message.bot-msg:not(.ha-placeholder-greeting)");
+   const active=!!messages.querySelector(".message.user-msg:not(.ha-placeholder-greeting)");
    body.classList.toggle("ha-ask-has-conversation",active);
  }
  function syncThemeMeta(){
