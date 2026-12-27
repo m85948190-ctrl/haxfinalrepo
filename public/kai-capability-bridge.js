@@ -324,14 +324,8 @@
         if(!response)throw new Error("Qwen returned an empty research summary.");
       }catch(error){
         if(options.signal?.aborted)throw error;
-        synthesisUnavailable=true;
-        const sourceSummary=extractiveEvidenceSummary(sources,q,4);
-        if(sourceSummary){
-          response="**Answer from the retrieved source text**\n\n"+sourceSummary+"\n\nI’ve kept this answer tied to the retrieved source text. Local AI synthesis did not finish on this device, so I have not added unsupported interpretation.";
-        }else{
-          response="I retrieved "+sources.length+" source pages, but local Qwen could not finish the synthesis and the returned snippets were not sufficient for a safe summary. Here are the retrieved sources:\n\n"+sources.slice(0,4).map((s,i)=>(i+1)+". "+clean(s.title||"Source",180)+"\n"+clean(s.url,900)+"\n"+clean(s.readStatus||"retrieved",40)+"\n"+clean(s.text||s.searchSnippet||"",500)).join("\n\n");
-        }
-        emit(hooks,"ai-generation-error","Sources were retrieved, but local synthesis did not finish: "+clean(error?.message||error,220));
+        emit(hooks,"ai-generation-error","Qwen could not finish writing the answer: "+clean(error?.message||error,220));
+        throw new Error("HAxBRO retrieved the websites, but Qwen did not finish generating the requested answer. Please retry once the local model is ready: "+clean(error?.message||error,220));
       }
       return {response,provider:"Qwen3-0.6B · local KAI with live Web Search",model:"Qwen3-0.6B",local:true,research:true,sources,toolsUsed:[{name:"web_search",ok:true}],synthesisUnavailable};
     }
