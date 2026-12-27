@@ -47,3 +47,10 @@ html[data-theme="dark"] body.hax-modern.ha-ask-has-conversation #chatForm.compos
  body.hax-modern.ha-ask-has-conversation #chatForm.composer{top:calc(100dvh - 104px - env(safe-area-inset-bottom) - var(--hb-keyboard-inset,0px))!important;width:calc(100vw - 22px)!important}
 }
 @media(prefers-reduced-motion:reduce){body.hax-modern #chatForm.composer,body.hax-modern #chatForm.composer::before,body.hax-modern #messages{animation:none!important;transition:none!important}}
+
+/* Aura visibility refinement: render the light field above the composer surface, behind controls. */
+body.hax-modern #chatForm.composer{isolation:isolate!important;box-shadow:var(--ask-shadow),-68px 0 76px -56px rgba(105,145,255,.34),68px 0 76px -56px rgba(166,126,255,.32)!important}
+body.hax-modern #chatForm.composer::before{z-index:0!important;inset:-38px -88px!important;background:radial-gradient(ellipse 31% 66% at 16% 50%,rgba(103,146,255,.42),transparent 75%),radial-gradient(ellipse 31% 66% at 84% 50%,rgba(169,128,255,.37),transparent 75%)!important;filter:blur(31px)!important;mix-blend-mode:multiply!important;opacity:.94!important}
+body.hax-modern #chatForm.composer>*{position:relative!important;z-index:1!important}
+html[data-theme="dark"] body.hax-modern #chatForm.composer{box-shadow:var(--ask-shadow),-68px 0 76px -56px rgba(91,139,255,.28),68px 0 76px -56px rgba(160,118,255,.26)!important}
+html[data-theme="dark"] body.hax-modern #chatForm.composer::before{mix-blend-mode:screen!important;opacity:.82!important}
