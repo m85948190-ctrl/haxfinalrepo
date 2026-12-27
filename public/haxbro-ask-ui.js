@@ -14,6 +14,38 @@
    if(meta)meta.content=root.dataset.theme==="dark"?"#09090e":"#ffffff";
  }
  input.placeholder="Message HAxBRO…";
+ const sideTitle=document.querySelector(".side-title");
+ if(sideTitle&&!document.getElementById("askSidebarToggle")){
+   const toggle=document.createElement("button");
+   toggle.id="askSidebarToggle";toggle.type="button";toggle.textContent="☰";
+   toggle.setAttribute("aria-label","Collapse sidebar");toggle.title="Collapse sidebar";
+   sideTitle.appendChild(toggle);
+   toggle.addEventListener("click",()=>{
+     const collapsed=body.classList.toggle("ha-sidebar-collapsed");
+     try{localStorage.setItem("haxbro_ask_sidebar_collapsed",collapsed?"1":"0")}catch{}
+     toggle.setAttribute("aria-label",collapsed?"Expand sidebar":"Collapse sidebar");
+     toggle.title=collapsed?"Expand sidebar":"Collapse sidebar";
+     toggle.textContent=collapsed?"☰":"☰";
+   });
+ }
+ try{
+   if(localStorage.getItem("haxbro_ask_sidebar_collapsed")==="1"){
+     body.classList.add("ha-sidebar-collapsed");
+     const toggle=document.getElementById("askSidebarToggle");
+     toggle?.setAttribute("aria-label","Expand sidebar");
+     if(toggle)toggle.title="Expand sidebar";
+   }
+ }catch{}
+ const resetComposer=()=>{
+   input.value="";
+   input.dispatchEvent(new Event("input",{bubbles:true}));
+   body.classList.remove("ha-ask-has-conversation");
+   messages.scrollTop=0;
+   requestAnimationFrame(()=>input.focus());
+ };
+ ["#clearBtn","#newChatBtn","#mobileNewChatBtn"].forEach(selector=>{
+   document.querySelector(selector)?.addEventListener("click",()=>requestAnimationFrame(resetComposer));
+ });
  const observer=new MutationObserver(()=>requestAnimationFrame(syncConversation));
  observer.observe(messages,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
  const themeObserver=new MutationObserver(syncThemeMeta);
