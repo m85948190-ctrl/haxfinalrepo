@@ -28,7 +28,7 @@ function setScene(label){
 function showHaxbroConnectOffer(){
  const existing=document.getElementById('haxbroConnectOffer');
  const projectText=[project.request,project.name,project.summary].join(' ');
- const isAiProject=/\b(?:artificial intelligence|\bai\b|assistant|agent|chatbot|chat bot|llm|language model|copilot)\b/i.test(projectText);
+ const hasAiSignal=/\b(?:artificial intelligence|\bai\b|llm|language model|chatbot|chat bot|copilot|conversational ai)\b/i.test(projectText);const hasAssistantIntent=/\b(?:assistant|agent|chat|answer|search|questions?|conversation|model|bot|research)\b/i.test(projectText);const isAiProject=hasAiSignal&&hasAssistantIntent;
  if(!project.files?.length||!isAiProject){existing?.remove();return}
  if(existing)return;
  if(!document.getElementById('haxbroConnectOfferStyle')){
@@ -37,7 +37,7 @@ function showHaxbroConnectOffer(){
   document.head.appendChild(style);
  }
  const card=document.createElement('section');card.id='haxbroConnectOffer';
- const copy=document.createElement('div');copy.innerHTML='<div class="hco-kicker">OPTIONAL · HAxBRO INTELLIGENCE CONNECTION</div><h3>Your AI is ready. Want to connect HAxBRO?</h3><p>Keep the AI you just built. Add HAxBRO as a connected intelligence and tools layer through the supported plugin connection.</p>';
+ const copy=document.createElement('div');copy.innerHTML='<div class="hco-kicker">OPTIONAL · HAxBRO INTELLIGENCE CONNECTION</div><h3>Your AI is ready. Connect HAxBRO intelligence?</h3><p>Keep the model and application you just built. Add HAxBRO web intelligence, page reading and supported agent tools without replacing your AI.</p>';
  const actions=document.createElement('div');actions.className='hco-actions';
  const connect=document.createElement('a');connect.href='/connect-ais/?source=build';connect.textContent='CONNECT HAxBRO ↗';
  const later=document.createElement('button');later.type='button';later.textContent='MAYBE LATER';later.addEventListener('click',()=>card.remove());
@@ -54,10 +54,10 @@ function showPreview(f){
  // Keep large game runtimes as real script requests in the sandboxed preview.
  // Inlining the 670 KB Three.js bundle is truncated by HTML script parsing on some browsers.
  html=html
-  .replace(/src=["']\.\/three\.min\.js(?:\?[^"']*)?["']/gi,'src="https://haxbro-ai-oybr.hatchable.site/vendor/three.min.js?v=1"')
-  .replace(/src=["']\.\/character-games-3d\.js(?:\?[^"']*)?["']/gi,'src="https://haxbro-ai-oybr.hatchable.site/app-maker-original/character-games-3d.js?v=4"')
-  .replace(/src=["']\.\/html5-games-3d\.js(?:\?[^"']*)?["']/gi,'src="https://haxbro-ai-oybr.hatchable.site/app-maker-original/html5-games-3d.js?v=1"')
-  .replace(/src=["']\.\/html5-games\.js(?:\?[^"']*)?["']/gi,'src="https://haxbro-ai-oybr.hatchable.site/app-maker-original/html5-games.js?v=1"');
+  .replace(/src=["']\.\/three\.min\.js(?:\?[^"']*)?["']/gi,'src="/vendor/three.min.js?v=1"')
+  .replace(/src=["']\.\/character-games-3d\.js(?:\?[^"']*)?["']/gi,'src="/app-maker-original/character-games-3d.js?v=4"')
+  .replace(/src=["']\.\/html5-games-3d\.js(?:\?[^"']*)?["']/gi,'src="/app-maker-original/html5-games-3d.js?v=1"')
+  .replace(/src=["']\.\/html5-games\.js(?:\?[^"']*)?["']/gi,'src="/app-maker-original/html5-games.js?v=1"');
  html=html.replace("</body>",'<script src="/app-maker-original/visual-editor.js?v=1"></scr'+'ipt></body>');
  frame.srcdoc=html;
 }
