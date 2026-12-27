@@ -216,7 +216,7 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
           try {
             const result = await Promise.race([
               runtime.createCompletion({
-                prompt:"<|im_start|>user\\nReply with READY in one word. /no_think\\n<|im_end|>\\n<|im_start|>assistant\\n",
+                prompt:"<|im_start|>user\nReply with READY in one word. /no_think\n<|im_end|>\n<|im_start|>assistant\n",
                 max_tokens:8,
                 temperature:0,
                 top_k:1,
@@ -315,10 +315,10 @@ export async function createKai51Engine({onProgress=()=>{},onReady=()=>{}}={}) {
     try {
       const systemPrompt="You are KAI 51, HAxBRO AI's local conversational assistant. Answer the user's latest request directly, naturally and accurately. Use conversation context when provided. Never invent facts, sources or completed actions. Do not expose internal reasoning; give the answer itself. For coding requests, provide complete runnable code in the requested language.";
       const chatPrompt=[
-        "<|im_start|>system\\n"+systemPrompt+"\\n<|im_end|>",
-        "<|im_start|>user\\n"+directPrompt+"\\n/no_think\\n<|im_end|>",
-        "<|im_start|>assistant\\n"
-      ].join("\\n");
+        "<|im_start|>system\n"+systemPrompt+"\n<|im_end|>",
+        "<|im_start|>user\n"+directPrompt+"\n/no_think\n<|im_end|>",
+        "<|im_start|>assistant\n"
+      ].join("\n");
       const work=(async()=>{
         const stream=await runtime.createCompletion({
           prompt:chatPrompt,
