@@ -206,11 +206,15 @@
     if(name==="scrape_site"){
       const url=clean(args.url||"",1200);
       if(!/^https?:\/\//i.test(url))throw new Error("A public http(s) URL is required.");
-      const page=await callHaxbroMcpTool("haxbro_read_page",{url},options);
-      const result={ok:true,url:page.url||url,title:page.title||url,text:page.text||"",pages:[{url:page.url||url,title:page.title||url,text:page.text||"",status:"read"}],pagesRead:1,partial:true,warning:"The connected HAxBRO reader currently reads the supplied page; multi-page crawling is not enabled in this connector."};
-      hooks.onSources?.([{title:result.title,url:result.url,text:clean(result.text,520),source:"HAxBRO Page Reader",readStatus:"page-read"}]);
-      emit(hooks,"web-reading","HAxBRO read the supplied page.");
-      emit(hooks,"tool-result","HAxBRO read one page; multi-page crawling is not enabled.");
+      const rootPage=await callHaxbroMcpTool("haxbro_read_page",{url},options);
+      const rootUrl=rootPage.url||url,rootHost=new URL(rootUrl).hostname;
+      const candidates=(Array.isArray(rootPage.links)?rootPage.links:[]).filter(link=>{try{return new URL(link.url).hostname===rootHost&&/^https?:\/\//i.test(link.url)}catch{return false}});
+      const children=await Promise.all(candidates.slice(0,4).map(async link=>{try{const page=await callHaxbroMcpTool("haxbro_read_page",{url:link.url},options);return {url:page.url||link.url,title:page.title||link.title||link.url,text:page.text||"",status:"read",readStatus:page.readStatus||"page-read"}}catch(error){return {url:link.url,title:link.title||link.url,text:"",status:"unreadable",error:clean(error?.message||error,160)}}}));
+      const pages=[{url:rootUrl,title:rootPage.title||rootUrl,text:rootPage.text||"",status:"read",readStatus:"page-read"},...children.filter(Boolean)];
+      const result={ok:true,url:rootUrl,title:rootPage.title||rootUrl,text:rootPage.text||"",pages,pagesRead:pages.filter(p=>p.status==="read").length,partial:pages.length<5,warning:pages.length<5?"Fewer than five readable same-site pages were found.":null};
+      hooks.onSources?.(pages.filter(p=>p.status==="read").map(p=>({title:p.title,url:p.url,text:clean(p.text,520),source:"HAxBRO Page Reader",readStatus:p.readStatus||"page-read"})));
+      emit(hooks,"web-reading","HAxBRO read "+result.pagesRead+" same-site pages.");
+      emit(hooks,"tool-result","HAxBRO read "+result.pagesRead+" same-site pages.");
       return {tool:name,ok:true,result};
     }
     throw new Error("Unknown KAI tool: "+name);
