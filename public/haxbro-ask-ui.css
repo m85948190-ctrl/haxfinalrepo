@@ -54,3 +54,19 @@ body.hax-modern #chatForm.composer::before{z-index:0!important;inset:-38px -88px
 body.hax-modern #chatForm.composer>*{position:relative!important;z-index:1!important}
 html[data-theme="dark"] body.hax-modern #chatForm.composer{box-shadow:var(--ask-shadow),-68px 0 76px -56px rgba(91,139,255,.28),68px 0 76px -56px rgba(160,118,255,.26)!important}
 html[data-theme="dark"] body.hax-modern #chatForm.composer::before{mix-blend-mode:screen!important;opacity:.82!important}
+
+/* Final aura correction: the glow is an external shadow, not a pseudo-element hidden behind the composer surface. */
+body.hax-modern #chatForm.composer{
+ box-shadow:0 14px 42px rgba(18,20,35,.075),-28px 0 52px 8px rgba(105,145,255,.28),28px 0 52px 8px rgba(166,126,255,.25)!important;
+}
+body.hax-modern #chatForm.composer::before{z-index:0!important;opacity:.72!important;inset:-34px -78px!important;filter:blur(34px)!important;mix-blend-mode:normal!important}
+body.hax-modern #chatForm.composer>*{position:relative!important;z-index:2!important}
+body.hax-modern.ha-ask-has-conversation #chatForm.composer{
+ box-shadow:0 12px 45px rgba(18,20,35,.075)!important;
+}
+html[data-theme="dark"] body.hax-modern #chatForm.composer{
+ box-shadow:0 14px 42px rgba(0,0,0,.35),-28px 0 52px 8px rgba(91,139,255,.23),28px 0 52px 8px rgba(160,118,255,.22)!important;
+}
+html[data-theme="dark"] body.hax-modern.ha-ask-has-conversation #chatForm.composer{
+ box-shadow:0 12px 45px rgba(0,0,0,.32)!important;
+}
