@@ -1,4 +1,3 @@
-import { browser } from "hatchable";
 import { runSearch } from "lib/kai-web-search.js";
 export const access="public";
 export const methods=["POST"];
@@ -134,7 +133,7 @@ async function googleNewsSearch(query){
 }
 
 async function multiSearch(query,mode="fast"){
-  // Keep the live chat search inside Hatchable's short function-execution window.
+  // Keep the live chat search bounded so independent providers can fail independently.
   // One real query is sent concurrently to independent engines; query expansion
   // and Wikipedia are intentionally omitted from this latency-critical path.
   // Give independent providers enough time to return useful results instead of
@@ -186,7 +185,13 @@ async function wikipediaEvidence(query){
           // A short REST summary is useful, but the answer model needs article context.
           // Read the rendered article when available and keep the summary if blocked.
           try{
-            const html=await Promise.race([browser.html(summary.url),new Promise(resolve=>setTimeout(()=>resolve(""),3500))]);
+            const pageController=new AbortController();
+            const pageTimer=setTimeout(()=>pageController.abort(),2800);
+            let html="";
+            try{
+              const pageResponse=await fetch(summary.url,{signal:pageController.signal,headers:{"user-agent":"Mozilla/5.0 (compatible; HAxBROResearch/1.0)","accept":"text/html,application/xhtml+xml"}});
+              if(pageResponse.ok)html=await pageResponse.text();
+            }finally{clearTimeout(pageTimer)}
             const full=pageText(html);
             const blocked=/captcha|access denied|security verification|checking your browser|enable javascript/i.test(full);
             if(!blocked&&full.length>summary.text.length+250)return {...summary,text:full.slice(0,9000),readStatus:"wikipedia-article"};
@@ -195,25 +200,7 @@ async function wikipediaEvidence(query){
         }
       }
     }catch{}finally{clearTimeout(timer)}
-    /* Some server runtimes block direct Wikipedia API fetches. Use the managed
-       browser session as a second retrieval transport rather than returning a
-       page title with an empty body. */
-    try{
-      const pageResult=await Promise.race([
-        browser.session(async page=>{
-          await page.goto("https://en.wikipedia.org/wiki/"+encodeURIComponent(normalizedTitle),{waitUntil:"domcontentloaded"});
-          return await page.evaluate(()=>{
-            const title=document.querySelector("#firstHeading")?.innerText||document.title||"";
-            const paragraphs=Array.from(document.querySelectorAll("#mw-content-text .mw-parser-output > p"))
-              .map(p=>(p.innerText||p.textContent||"").replace(/\s+/g," ").trim())
-              .filter(t=>t.length>45&&!/may refer to|disambiguation/i.test(t));
-            return {title,text:paragraphs.slice(0,3).join(" ")};
-          });
-        }),
-        new Promise(resolve=>setTimeout(()=>resolve(null),1800))
-      ]);
-      if(pageResult?.text&&pageResult.text.length>45)return {title:clean(pageResult.title||title,220),url:"https://en.wikipedia.org/wiki/"+encodeURIComponent(normalizedTitle),text:clean(pageResult.text,1800),engine:"Wikipedia"};
-    }catch{}
+    // The REST summary is the safe fallback when the public article endpoint is unavailable.
     return null;
   };
   /* Try the exact article first; this is faster and more accurate for clean topics. */
@@ -236,30 +223,8 @@ async function wikipediaEvidence(query){
 
 async function bingRenderedSearch(bingQuery){
   try{
-    const result=await Promise.race([
-      browser.session(async page=>{
-        await page.goto("https://www.bing.com/search?q="+encodeURIComponent(query));
-        try{await page.waitForSelector("li.b_algo h2 a",{timeout:3500})}catch{}
-        return await page.evaluate(()=>{
-          const rows=Array.from(document.querySelectorAll("#b_results li.b_algo, li.b_algo")).slice(0,10).map(item=>{
-            const anchor=item.querySelector("h2 a");
-            const title=(anchor?.textContent||anchor?.innerText||"").replace(/\\s+/g," ").trim();
-            const url=anchor?.href||"";
-            const snippet=(item.querySelector("p")?.textContent||item.querySelector("p")?.innerText||item.textContent||item.innerText||"").replace(/\\s+/g," ").trim();
-            return title&&url?{title,url,text:snippet.slice(0,1400)}:null;
-          }).filter(Boolean);
-          const overviewNodes=Array.from(document.querySelectorAll("#b_content .b_ans, #b_content [data-tag*='answer'], #b_content [class*='ai_overview']"));
-          const overview=overviewNodes.map(node=>(node.innerText||"").replace(/\\s+/g," ").trim()).find(value=>value.length>180)||"";
-          return {results:rows,overview};
-        });
-      }),
-      new Promise(resolve=>setTimeout(()=>resolve(null),5000))
-    ]);
-    if(!result)return {results:[],overview:""};
-    return {
-      results:(Array.isArray(result.results)?result.results:[]).map(row=>({...row,url:decodeBingTarget(row.url)})).filter(row=>row.url),
-      overview:String(result.overview||"").slice(0,5000)
-    };
+    const results=await bingSearch(bingQuery);
+    return {results,overview:""};
   }catch{return {results:[],overview:""}}
 }
 
