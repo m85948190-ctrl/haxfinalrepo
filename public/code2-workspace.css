@@ -110,7 +110,7 @@ body.hb2-workspace #haxCommandShortcuts{display:none!important}
 body.hb2-workspace #haxbroModeStage{flex:1 1 auto!important;min-height:0!important;padding:10px 18px 20px!important;background:var(--hb2-paper)!important}
 body.hb2-workspace .haxbro-mode-frame{width:100%!important;min-height:calc(100dvh - 220px)!important;border:1px solid var(--hb2-line)!important;border-radius:12px!important;background:#fff!important}
 body.hb2-workspace #chatForm.composer{
- position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;z-index:300!important;
+ position:sticky!important;left:auto!important;right:auto!important;bottom:0!important;z-index:20!important;
  display:flex!important;align-items:center!important;gap:8px!important;width:min(900px,calc(100% - 48px))!important;
  margin:0 auto 8px!important;padding:10px!important;border:1px solid #dfdfd9!important;border-radius:18px!important;
  background:rgba(255,255,255,.97)!important;box-shadow:0 12px 36px rgba(0,0,0,.075)!important;backdrop-filter:blur(16px)!important;
@@ -236,7 +236,7 @@ body.hb2-workspace #haxbroModeDock[data-active="build"] .haxbro-mode-capsule:bef
 body.hb2-workspace #haxbroModeDock[data-active="explore"] .haxbro-mode-capsule:before,body.hb2-workspace #haxbroModeDock[data-active="search"] .haxbro-mode-capsule:before{transform:translateX(200%)}
 body.hb2-workspace .haxbro-mode-capsule button{z-index:1!important;min-width:92px!important;height:34px!important;flex:1 1 0!important;padding:0 17px!important;background:transparent!important;color:#52525b!important;font:600 11px var(--hb2-font)!important;letter-spacing:0!important;box-shadow:none!important}
 body.hb2-workspace .haxbro-mode-capsule button.active{background:transparent!important;color:#fff!important;box-shadow:none!important}
-body.hb2-workspace #chatForm.composer{position:sticky!important;z-index:300!important;width:min(860px,calc(100% - 56px))!important;margin:12px auto 7px!important;padding:12px 14px 10px!important;gap:9px!important;border:1px solid #e4e4e7!important;border-radius:30px!important;background:#fff!important;box-shadow:0 7px 28px rgba(10,10,10,.055)!important;backdrop-filter:blur(16px)!important;transition:box-shadow .28s,border-color .28s,transform .28s!important}
+body.hb2-workspace #chatForm.composer{position:sticky!important;z-index:20!important;width:min(860px,calc(100% - 56px))!important;margin:12px auto 7px!important;padding:12px 14px 10px!important;gap:9px!important;border:1px solid #e4e4e7!important;border-radius:30px!important;background:#fff!important;box-shadow:0 7px 28px rgba(10,10,10,.055)!important;backdrop-filter:blur(16px)!important;transition:box-shadow .28s,border-color .28s,transform .28s!important}
 body.hb2-workspace:not(.hb2-composer-docked) #chatForm.composer{margin-top:18px!important;box-shadow:0 12px 38px rgba(10,10,10,.07)!important}
 body.hb2-workspace #chatForm.composer:before{content:"";position:absolute;z-index:-1;inset:-15px;border-radius:42px;background:radial-gradient(62% 70% at 50% 50%,rgba(59,130,246,.20),rgba(99,102,241,.09) 55%,transparent 78%);filter:blur(17px);opacity:1;pointer-events:none;transition:opacity .28s ease}
 body.hb2-workspace.hb2-composer-docked #chatForm.composer:before{opacity:0}
@@ -278,7 +278,7 @@ body.hb2-workspace .mobile-menu{display:grid!important}
 /* Flow-safe composer across all workspace modes. */
 body.hb2-workspace .chat-panel{min-height:0!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important}
 body.hb2-workspace #chatForm.composer{position:sticky!important;bottom:0!important;z-index:20!important;flex-shrink:0!important;left:auto!important;right:auto!important;transform:none!important}
-body.hb2-workspace .sidebar .history-head .section-label{display:none!important}
+
 
 /* HAxBRO Studio home — presentation layer only; all existing controls and runtimes stay in place. */
 body.hb2-workspace .messages{width:100%!important;max-width:none!important;padding:clamp(26px,4vw,56px) clamp(18px,4vw,64px) 28px!important;overflow:visible!important}
@@ -345,3 +345,69 @@ body.hb2-workspace .hint{width:min(980px,calc(100% - 64px))!important}
  body.hb2-workspace .hint{width:calc(100% - 20px)!important}
 }
 @media(prefers-reduced-motion:reduce){body.hb2-workspace .hb3-home,body.hb2-workspace .hb3-mode-card,body.hb2-workspace .hb3-tool-card{animation:none!important;transition:none!important}}
+
+
+/* HAxBRO AI matte-white workspace and flow-safe composer alignment. */
+body.hb2-workspace {
+  --hb2-paper: #FFFFFF;
+  --hb2-white: #FFFFFF;
+  --hb2-ink: #0A0A0A;
+  --hb2-muted: #71717A;
+  --hb2-line: #E4E4E7;
+  --hb2-soft: #F8F9FA;
+  height: 100dvh;
+  overflow: hidden;
+  background: #FFFFFF;
+  color: #0A0A0A;
+}
+body.hb2-workspace .app-shell {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+body.hb2-workspace .sidebar {
+  background: #F8F9FA;
+  border-right: 1px solid #E4E4E7;
+}
+body.hb2-workspace .chat-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+body.hb2-workspace #chatForm.composer {
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 20 !important;
+  flex-shrink: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+  border-radius: 30px !important;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.14) !important;
+}
+body.hb2-workspace.hb2-composer-docked #chatForm.composer {
+  box-shadow: 0 4px 16px rgba(10, 10, 10, 0.06) !important;
+}
+body.hb2-workspace details.hb2-thinking-box {
+  border: 1px solid #E4E4E7;
+  background: #F8F9FA;
+  color: #0A0A0A;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+body.hb2-workspace details.hb2-thinking-box > summary {
+  cursor: pointer;
+  user-select: none;
+}
+body.hb2-workspace details.hb2-thinking-box:not([open]) > :not(summary) {
+  display: none !important;
+}
+body.hb2-workspace pre,
+body.hb2-workspace pre code,
+body.hb2-workspace code.hb2-code-block {
+  background: #09090B !important;
+  color: #F4F4F5 !important;
+}

@@ -96,13 +96,15 @@ function init(){
   const nav=make("nav","hb2-nav");nav.setAttribute("aria-label","Workspace navigation");
   const navItems=[["ask","⌂","My Stuff"],["explore","⌕","Web & Sources"],["build","▧","Apps & Gems"]];
   navItems.forEach(([mode,icon,label])=>{const b=make("button","", "");b.type="button";b.dataset.hb2Mode=mode;const i=make("span","hb2-nav-icon",icon);const t=make("span","",label);b.append(i,t);b.addEventListener("click",()=>switchMode(mode));nav.append(b)});
-  const recentLabel=make("div","hb2-sidebar-label","RECENT CHATS");
+  const historyHeading=history?.querySelector(".history-head .section-label");
+  if(historyHeading){historyHeading.classList.add("hb2-sidebar-label");historyHeading.textContent="RECENT CHATS";}
+  else if(history){const fallbackHeading=make("div","hb2-sidebar-label","RECENT CHATS");history.insertBefore(fallbackHeading,history.firstChild);}
   const footer=make("div","hb2-side-footer");
   if(pro){pro.textContent="✦  Super Charge";pro.classList.add("hb2-side-action");footer.append(pro)}
   if(codeWriter){codeWriter.textContent="⌘  Code Writer";codeWriter.classList.add("hb2-side-action");footer.append(codeWriter)}
   if(install){install.textContent="↓  Install HAxBRO";install.classList.add("hb2-side-action");footer.append(install)}
-  sidebar.replaceChildren(logo,newWrap,nav,recentLabel);
-  if(history){history.querySelector(".history-head .section-label")?.remove();sidebar.append(history)}
+  sidebar.replaceChildren(logo,newWrap,nav);
+  if(history)sidebar.append(history)
   if(profile)sidebar.append(profile);
   sidebar.append(footer);
  }
@@ -115,17 +117,36 @@ function init(){
  const shortcuts=$("#haxCommandShortcuts");if(shortcuts)shortcuts.hidden=true;
  const input=$("#promptInput");if(input)input.placeholder="Ask HAxBRO anything...";
  const form=$("#chatForm");
- const applyComposer=()=>{if(!form)return;for(const k of ["position","bottom","left","right","width","margin","transform"])form.style.removeProperty(k)};
- applyComposer();if(form)new MutationObserver(applyComposer).observe(form,{attributes:true,attributeFilter:["style","class"]});
+ function applyComposer(forcedMode) {
+  const composer = document.querySelector("#chatForm");
+  if (!composer) return;
+  const active = normalizeMode(forcedMode || window.HAxBROUnifiedModes?.mode?.() || "ask");
+  const wanted = {
+    position: "sticky",
+    bottom: "0",
+    left: "auto",
+    right: "auto",
+    width: active === "ask" ? "min(900px, calc(100% - 48px))" : "min(980px, calc(100% - 36px))",
+    margin: "0 auto 10px",
+    transform: "none"
+  };
+  for (const [k, v] of Object.entries(wanted)) {
+    if (composer.style.getPropertyValue(k) !== v) {
+      composer.style.setProperty(k, v, "important");
+    }
+  }
+}
+ applyComposer();
+ if(form)new MutationObserver(()=>applyComposer()).observe(form,{attributes:true,attributeFilter:["style","class"]});
  function bindModeDock(){
   const dock=$("#haxbroModeDock");if(!dock||dock.dataset.hb2Bound==="1")return;
   dock.dataset.hb2Bound="1";decorateModeDock();
-  dock.addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b)syncMode(b.dataset.mode)});
-  new MutationObserver(()=>syncMode(dock.dataset.active)).observe(dock,{attributes:true,attributeFilter:["data-active"]});
+  dock.addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(b){syncMode(b.dataset.mode);applyComposer(b.dataset.mode)}});
+  new MutationObserver(()=>{syncMode(dock.dataset.active);applyComposer(dock.dataset.active)}).observe(dock,{attributes:true,attributeFilter:["data-active"]});
  }
  bindModeDock();
  if($("#haxbroModeDock")?.dataset.hb2Bound!=="1"){const dockObserver=new MutationObserver(()=>{bindModeDock();if($("#haxbroModeDock")?.dataset.hb2Bound==="1")dockObserver.disconnect()});dockObserver.observe(document.body,{childList:true,subtree:true})}
- window.addEventListener("haxbro:mode-change",e=>syncMode(e.detail?.mode));syncMode("ask");
+ window.addEventListener("haxbro:mode-change",e=>{syncMode(e.detail?.mode);applyComposer(e.detail?.mode)});syncMode("ask");applyComposer("ask");
  const mobileNew=$("#mobileNewChatBtn"),newChat=$("#newChatBtn");if(mobileNew&&newChat)mobileNew.addEventListener("click",()=>newChat.click());
  const menu=$("#menuBtn");if(menu&&sidebar){menu.setAttribute("aria-label","Open workspace navigation");let backdrop=$("#hb2MobileBackdrop");if(!backdrop){backdrop=make("button","hb2-mobile-backdrop");backdrop.id="hb2MobileBackdrop";backdrop.type="button";backdrop.setAttribute("aria-label","Close navigation");document.body.append(backdrop)}const closeDrawer=()=>document.body.classList.remove("hb2-mobile-sidebar-open");menu.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();document.body.classList.add("hb2-mobile-sidebar-open")},true);backdrop.addEventListener("click",closeDrawer);newChat?.addEventListener("click",closeDrawer);$(".hb2-nav button").forEach(b=>b.addEventListener("click",closeDrawer));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()})}
 }
