@@ -185,7 +185,7 @@
         }
       }));
       const sources=[...readSources,...rawSources.slice(readCount,6)];
-      const data={...searched,sources,sourceCount:sources.length,engine:(searched.providers||[]).join(" + ")||"HAxBRO Web Intelligence"};
+      const data={...searched,sources,sourceCount:sources.length,engine:searched.engine||"HAxBRO Web Intelligence"};
       hooks.onSources?.(sources.slice(0,6).map(s=>({title:s.title,url:s.url,text:clean(s.text||s.searchSnippet||"",520),source:s.source||"HAxBRO Web Intelligence",readStatus:s.readStatus||"retrieved"})));
       emit(hooks,"web-search-done","HAxBRO retrieved "+sources.length+" sources; "+readSources.filter(s=>s.readStatus==="page-read").length+" pages were read in full.");
       emit(hooks,"tool-result","HAxBRO Web Intelligence returned "+sources.length+" source pages.");
