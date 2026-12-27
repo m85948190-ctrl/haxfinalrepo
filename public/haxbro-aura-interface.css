@@ -95,3 +95,17 @@ body.hb2-workspace #messages>.ha-home-host .ha-landing{width:min(760px,100%);mar
 body.hb2-workspace #messages .ha-placeholder-greeting{display:none!important}
 body.hb2-workspace #chatForm.ha-composer[style]{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;z-index:5!important}
 @media(max-width:760px){body.hb2-workspace #messages>.ha-home-host{padding:12px 4px!important}}
+
+/* Workspace layout: one composer, no overlapping legacy hero. */
+@media(min-width:761px){
+ body.hb2-workspace .app-shell{padding-left:238px!important;box-sizing:border-box!important}
+}
+body.hb2-workspace #messages>.hero-welcome{position:relative!important;display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+body.hb2-workspace #messages>.hero-welcome>:not(.ha-landing){display:none!important}
+body.hb2-workspace .ha-landing{width:min(760px,100%)!important;min-width:0!important;gap:0!important;transform:none!important}
+body.hb2-workspace #chatForm.ha-composer{box-sizing:border-box!important;max-width:100%!important;flex-shrink:0!important}
+body.hb2-workspace .ha-landing #chatForm.ha-composer{border-color:#8cb7ff!important;box-shadow:0 0 20px rgba(73,137,255,.24),0 0 42px rgba(97,175,255,.13)!important}
+body.hb2-workspace.ha-has-conversation #chatForm.ha-composer:before,body.hb2-workspace.ha-has-conversation #chatForm.ha-composer:after{display:none!important}
+body.hb2-workspace.ha-has-conversation #chatForm.ha-composer{box-shadow:none!important;border-color:#e2e5ea!important}
+body.hb2-workspace #chatForm .model-picker{display:none!important}
+body.hb2-workspace #chatForm .input-wrap{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;box-sizing:border-box!important}
