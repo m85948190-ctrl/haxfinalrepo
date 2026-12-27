@@ -451,9 +451,10 @@ kaiActivityStep('chat-understanding','Understanding your message','Preparing HAx
         console.warn('KAI local model failed',e);
         kaiActivitySet('router','error',activeModelName+' could not complete this response on this device.');
         const failureDetails=String(e?.message||e||'unknown local model failure').slice(0,900);
-              kaiActivityFinish({localModel:false,error:reason,guestFailures:dualBrowserFailures});
-      addMessage('KAI could not generate a reply because the local model failed.\n\n'+reason+'\n\nYour message is safe. You can retry after the model status changes to READY.','bot');
-      return true;
+              kaiActivityFinish({localModel:false,error:failureDetails});
+        const researchFailure=/zero readable sources|web research|search pass|distinct readable source/i.test(failureDetails);
+        addMessage((researchFailure?'Web research could not complete. The local model was not necessarily the cause. ':'KAI could not complete this response with '+activeModelName+' on this device. No cloud AI fallback was used. ')+'Details: '+failureDetails,'bot');
+        return true;
     }
     let adaptiveSources=[];
     const researchIntent=/\b(?:explain|what is|what are|who is|who are|why|how|compare|comparison|research|investigate|latest|current|today|news|weather|price|cost|history|meaning|facts|statistics|verify|look up|search|find out|overview|pros and cons|advantages|disadvantages)\b/i.test(value)
