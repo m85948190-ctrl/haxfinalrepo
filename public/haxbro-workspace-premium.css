@@ -90,3 +90,15 @@ html[data-theme="dark"] body.hax-modern .sidebar .maker-link,html[data-theme="da
  body.hax-modern .hint{margin-bottom:6px!important;font-size:8px!important}
 }
 @media(prefers-reduced-motion:reduce){body.hax-modern .topbar,body.hax-modern .sidebar,body.hax-modern .app-shell{transition:none!important}}
+
+/* Final layout guards for the dynamically-created mode dock and composer. */
+body.hax-modern #haxbroModeDock{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:60!important;flex:0 0 auto!important;align-self:center!important;pointer-events:auto!important}
+body.hax-modern #haxbroModeDock .haxbro-mode-capsule{display:grid!important;visibility:visible!important;opacity:1!important;grid-template-columns:repeat(3,minmax(76px,1fr))!important;width:min(360px,calc(100vw - 34px))!important}
+body.hax-modern #haxbroModeDock button[data-mode]{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.hax-modern .topbar{display:flex!important;visibility:visible!important;opacity:1!important}
+body.hax-modern #haxCommandShortcuts{display:flex!important;visibility:visible!important;opacity:1!important}
+body.hax-modern #chatForm.composer{position:relative!important;inset:auto!important;z-index:24!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important}
+@media(max-width:760px){
+ body.hax-modern #haxbroModeDock .haxbro-mode-capsule{width:min(340px,calc(100vw - 28px))!important}
+ body.hax-modern #haxCommandShortcuts{display:flex!important}
+}
