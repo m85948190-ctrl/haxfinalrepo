@@ -1,5 +1,69 @@
 /* Temporary research-focus override removed; normal HAxBRO workspace is active. */
-const $=s=>document.querySelector(s),messages=$('#messages'),input=$('#promptInput');const activeModelName='Qwen3-0.6B';
+const $=s=>document.querySelector(s),messages=$('#messages'),input=$('#promptInput');const activeModelName='Qwen3-0.6B';/* HAxBRO first-party backend adapter: Ask streams through the existing chat endpoints. */
+window.HAXBRO_BACKEND={
+ async send(prompt,history=[],options={}){
+  const signal=options.signal||window.HAxBROActiveChatSignal;
+  const mode=window.HAxBROUnifiedModes?.mode?.()||"ask";
+  const normalized=mode==="search"?"explore":mode;
+  const username=localStorage.getItem("haxbro_username")||"";
+  const historyJson=JSON.stringify((history||[]).slice(-20));
+  const kaiMemory=JSON.stringify(window.getKaiMemory?.()||{});
+  const payload={message:String(prompt||""),searchMode:options.searchMode||"normal",kaiMode:window.kaiMode||"deep",prompt:"Answer the user naturally as HAxBRO. Keep internal orchestration and implementation details private.",mode:normalized,study:!!window.study,username,history:historyJson,kaiMemory};
+  const stage=(name,detail)=>options.onStage?.(name,detail||"");
+  let sources=[];
+  stage("understanding","Preparing the HAxBRO response.");
+  if(normalized==="explore"){
+   stage("web-search","Searching with HAxBRO Explore.");
+   const sr=await fetch("/api/kai/search",{method:"POST",headers:{"Content-Type":"application/json"},signal,body:JSON.stringify({query:String(prompt||""),mode:"fast"})});
+   const sd=await sr.json().catch(()=>({}));
+   if(!sr.ok)throw new Error(sd.error||"Explore search failed (HTTP "+sr.status+").");
+   sources=Array.isArray(sd.sources)?sd.sources:[];
+   options.onSources?.(sources);
+   stage("web-search-done",String(sources.length)+" sources returned by "+String(sd.engine||"HAxBRO Search")+".");
+  }
+  let fullText="",completed=null,streamError=null;
+  try{
+   const response=await fetch("/api/chat-stream",{method:"POST",headers:{"Content-Type":"application/json","Accept":"text/event-stream"},signal,body:JSON.stringify(payload)});
+   if(response.ok&&response.body){
+    stage("ai-generating","Receiving the live HAxBRO response.");
+    const reader=response.body.getReader();const decoder=new TextDecoder();let buffer="";
+    while(true){
+     const part=await reader.read();if(part.done)break;
+     buffer+=decoder.decode(part.value,{stream:true});
+     const frames=buffer.split(/\r?\n\r?\n/);buffer=frames.pop()||"";
+     for(const frame of frames){
+      const dataLine=frame.split(/\r?\n/).find(line=>line.startsWith("data:"));
+      if(!dataLine)continue;
+      let event;try{event=JSON.parse(dataLine.slice(5).trim())}catch{continue}
+      if(event.type==="token"){
+       const token=String(event.token??event.delta??"");if(token){fullText+=token;options.onToken?.(token,fullText)}
+      }else if(event.type==="complete"){completed=event.result||event.data||event; if(completed.response||completed.text||completed.answer||completed.output)fullText=String(completed.response||completed.text||completed.answer||completed.output)}
+      else if(event.type==="error")throw new Error(event.message||"HAxBRO stream failed.");
+     }
+    }
+    if(buffer.trim()){
+     const line=buffer.split(/\r?\n/).find(x=>x.startsWith("data:"));
+     if(line){try{const event=JSON.parse(line.slice(5).trim());if(event.type==="complete")completed=event.result||event.data||event;if(event.type==="token"){const token=String(event.token??"");fullText+=token;options.onToken?.(token,fullText)}if(event.type==="error")throw new Error(event.message||"HAxBRO stream failed.")}catch(error){if(error?.message!=="Unexpected end of JSON input")throw error}}
+    }
+   }else streamError=new Error("Chat stream returned HTTP "+response.status+".");
+  }catch(error){if(error?.name==="AbortError")throw error;streamError=error}
+  if(!fullText){
+   const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal,body:JSON.stringify(payload)});
+   const data=await response.json().catch(()=>({}));
+   if(!response.ok)throw new Error(data.error||streamError?.message||"HAxBRO chat failed (HTTP "+response.status+").");
+   fullText=String(data.response||data.text||data.message||data.answer||data.output||"");
+   if(!fullText)throw new Error(data.error||streamError?.message||"HAxBRO returned an empty response.");
+   sources=Array.isArray(data.sources)?data.sources:Array.isArray(data.webSteps)?data.webSteps:sources;
+   options.onToken?.(fullText,fullText);
+   completed=data;
+  }
+  const finalSources=Array.isArray(completed?.sources)?completed.sources:Array.isArray(completed?.webSteps)?completed.webSteps:sources;
+  options.onSources?.(finalSources);
+  stage("ai-generation-done","HAxBRO finished generating the response.");
+  return {response:fullText,sources:finalSources,model:completed?.model||"HAxBRO backend",provider:completed?.provider||"HAxBRO",local:false,research:normalized==="explore"||finalSources.length>0,searchEngines:completed?.searchEngines||[]};
+ }
+};
+
 let kaiImageWorker=null,kaiImageRequestId=0;const kaiImagePending=new Map();
 function getKaiImageWorker(){
   if(kaiImageWorker)return kaiImageWorker;
@@ -358,7 +422,7 @@ kaiActivityStep('chat-understanding','Understanding your message','Preparing HAx
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
         // PHASE 1: keep every chat message on the local language model only.
         // Workspace tools are deliberately not invoked until the model passes its standalone tests.
-        const result=await window.HAxBROKai51Bootstrap?.unifiedGenerate?.(value,history,{
+        const result=await window.HAXBRO_BACKEND.send(value,history,{
           searchMode:opts.searchMode||'normal',
           preloadedSources:dualBrowserSources,
           dualBrowserAttempted:true,
