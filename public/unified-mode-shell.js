@@ -20,6 +20,7 @@ function ensure(){
  searchHost=document.createElement("div");searchHost.id="haxbroSearchPane";searchHost.className="haxbro-mode-pane haxbro-search-pane";
  stage.append(buildPane,searchHost);
  buildFrame.addEventListener("load",()=>{try{const d=buildFrame.contentDocument;const a=d.querySelector(".top-right a");if(a)a.remove();d.documentElement.classList.add("haxbro-embedded-maker")}catch{}});
+ window.dispatchEvent(new Event("haxbro:mode-change"));
  window.HAxBROUnifiedModes={switchMode,mode:()=>mode,buildFrame};
  return true;
 }
@@ -35,7 +36,7 @@ function switchMode(next){
  const showChat=mode==="ask";
  if(messages)messages.hidden=!showChat;
  if(shortcuts)shortcuts.hidden=mode!=="ask";
- if(form){form.hidden=!showChat;form.style.setProperty("display",showChat?"flex":"none","important");form.style.setProperty("position",showChat?"relative":"static","important");form.style.setProperty("z-index",showChat?"24":"auto","important");}
+ if(form){form.hidden=!showChat;form.style.setProperty("display",showChat?"flex":"none","important");if(showChat){const active=document.body.classList.contains("ha-ask-has-conversation"),collapsed=document.body.classList.contains("ha-sidebar-collapsed"),mobile=window.matchMedia("(max-width:760px)").matches;form.style.setProperty("position","fixed","important");form.style.setProperty("left",mobile?"50%":(collapsed?"calc(72px + (100vw - 72px)/2)":"calc(248px + (100vw - 248px)/2)"),"important");form.style.setProperty("right","auto","important");form.style.setProperty("top",active?"auto":"calc(50% + 32px)","important");form.style.setProperty("bottom",active?"max(22px, env(safe-area-inset-bottom))":"auto","important");form.style.setProperty("transform",active?"translateX(-50%)":"translate(-50%,-50%)","important");form.style.setProperty("z-index","1200","important");}else{form.style.setProperty("position","static","important");form.style.setProperty("z-index","auto","important");}}
  if(hint){hint.hidden=!showChat;hint.textContent=window.HAxBRO_DISABLE_LOCAL_QWEN===true?"Guest AI network · automatic provider failover · Enter to send":"Device-optimized local KAI model · Enter to send"}
  if(head)head.hidden=false;
  stageEl.hidden=mode!=="build";
