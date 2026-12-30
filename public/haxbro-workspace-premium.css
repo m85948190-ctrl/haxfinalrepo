@@ -102,3 +102,59 @@ body.hax-modern #chatForm.composer{position:relative!important;inset:auto!import
  body.hax-modern #haxbroModeDock .haxbro-mode-capsule{width:min(340px,calc(100vw - 28px))!important}
  body.hax-modern #haxCommandShortcuts{display:flex!important}
 }
+
+
+/* HAxBRO monochrome workspace: remove the floating nucleus and all ambient purple. */
+:root{color-scheme:dark!important;--hb-shell:#000!important;--hb-panel:#050505!important;--hb-ink:#f5f5f5!important;--hb-muted:#858585!important;--hb-line:rgba(255,255,255,.10)!important;--hb-accent:#fff!important;--hb-accent2:#fff!important}
+html,html[data-theme="light"],html[data-theme="dark"],body.hax-modern,body.hax-modern .app-shell,body.hax-modern .chat-panel,body.hax-modern #messages{background:#000!important;color:#f5f5f5!important}
+body.hax-modern .topbar,body.hax-modern .sidebar,body.hax-modern .chat-head,body.hax-modern .haxbro-mode-dock,body.hax-modern #haxCommandShortcuts button{background:#050505!important;color:#f4f4f4!important;border-color:#202020!important;box-shadow:none!important}
+body.hax-modern .topbar .top-center .eyebrow,body.hax-modern .haxbro-mode-capsule button.active,body.hax-modern .haxbro-mode-capsule button[aria-pressed="true"],body.hax-modern #haxCommandShortcuts button span{color:#fff!important}
+body.hax-modern .haxbro-mode-capsule button.active,body.hax-modern .haxbro-mode-capsule button[aria-pressed="true"]{background:#171717!important;box-shadow:inset 0 0 0 1px #333!important}
+body.hax-modern .sidebar .history-row:hover,body.hax-modern .sidebar .history-row.selected{background:#151515!important;border-color:#282828!important}
+body.hax-modern .sidebar .maker-link,body.hax-modern .sidebar #clearBtn,body.hax-modern .sidebar .customer-profile{background:#0a0a0a!important;color:#eee!important;border-color:#252525!important}
+body.hax-modern .topbar .top-toggle:hover,body.hax-modern .topbar .top-toggle.active-theme{background:#171717!important;color:#fff!important;border-color:#444!important}
+body.hax-modern #messages .hero-welcome{display:flex!important;flex:1 0 min(64vh,620px)!important;min-height:260px!important;justify-content:center!important;gap:12px!important;background:transparent!important}
+body.hax-modern #messages .hero-welcome::before,body.hax-modern #messages .hero-welcome::after{display:none!important;content:none!important;animation:none!important}
+body.hax-modern #messages .hero-welcome>*{display:block!important}
+body.hax-modern #messages .hero-welcome .hero-kicker{color:#777!important;font-size:9px!important;letter-spacing:2px!important}
+body.hax-modern #messages .hero-welcome h1{color:#f5f5f5!important;font-size:clamp(28px,3.2vw,42px)!important;font-weight:600!important;letter-spacing:-1.6px!important}
+body.hax-modern #messages .hero-welcome h1 span{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
+body.hax-modern #messages .hero-welcome p{color:#888!important;font-size:13px!important}
+body.hax-modern #chatForm.composer{background:#080808!important;border:1px solid #292929!important;border-radius:23px!important;box-shadow:0 12px 45px rgba(0,0,0,.55)!important;transition:top .72s cubic-bezier(.2,.8,.2,1),bottom .72s cubic-bezier(.2,.8,.2,1),transform .72s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease!important}
+body.hax-modern #chatForm.composer::before{content:""!important;z-index:-1!important;inset:-30px -52px!important;opacity:0!important;filter:blur(34px)!important;background:radial-gradient(ellipse 50% 70% at 35% 50%,rgba(56,91,255,.62),transparent 72%),radial-gradient(ellipse 48% 72% at 67% 50%,rgba(119,58,255,.60),transparent 73%)!important;transition:opacity .32s ease!important;animation:none!important;pointer-events:none!important}
+body.hax-modern #chatForm.composer.ha-typing-aura,body.hax-modern #chatForm.composer:has(#promptInput:focus:not(:placeholder-shown)){border-color:#38334e!important;box-shadow:0 12px 45px rgba(0,0,0,.62),0 0 28px rgba(73,72,255,.12)!important}
+body.hax-modern #chatForm.composer.ha-typing-aura::before{opacity:.88!important}
+body.hax-modern #chatForm.composer:focus-within{outline:none!important}
+body.hax-modern #chatForm #promptInput{color:#f5f5f5!important}
+body.hax-modern #chatForm #promptInput::placeholder{color:#777!important}
+body.hax-modern #chatForm #attachBtn,body.hax-modern #chatForm #micBtn{color:#aaa!important}
+body.hax-modern #chatForm #sendBtn{background:#f2f2f2!important;color:#090909!important}
+body.hax-modern #chatForm #sendBtn span{color:#090909!important}
+body.hax-modern .kai-source-result{border-color:#252525!important}
+body.hax-modern .kai-source-result a{color:#ddd!important}
+body.hax-modern .kai-source-result small{color:#888!important}
+body.hax-modern .haxbro-thinking.kai-activity{width:min(460px,calc(100% - 26px))!important;margin:10px auto 16px!important;padding:11px 13px!important;border:1px solid #292929!important;border-radius:13px!important;background:#080808!important;box-shadow:0 10px 28px rgba(0,0,0,.48)!important;color:#eee!important;max-height:190px!important;overflow:hidden!important}
+body.hax-modern .kai-activity-head{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;margin:0 0 7px!important}
+body.hax-modern .kai-thinking-pill{display:inline-flex!important;align-items:center!important;min-height:24px!important;padding:3px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#eee!important}
+body.hax-modern .kai-thinking-pill-track{display:flex!important;align-items:center!important;gap:8px!important}
+body.hax-modern .kai-thinking-orbit{display:grid!important;place-items:center!important;width:18px!important;height:18px!important;border:1.5px solid #777!important;border-radius:50%!important;position:relative!important;transition:border-width .35s ease,border-color .35s ease,transform .35s ease!important}
+body.hax-modern .kai-thinking-orbit::before,body.hax-modern .kai-thinking-orbit::after{content:""!important;position:absolute!important;width:3px!important;height:3px!important;border-radius:50%!important;background:#eee!important;animation:hbThoughtOrbit 1.25s linear infinite!important}
+body.hax-modern .kai-thinking-orbit::after{animation-delay:-.62s!important}
+body.hax-modern .haxbro-thinking.is-complete .kai-thinking-orbit{border-width:4px!important;border-color:#eee!important;transform:scale(.92)!important}
+body.hax-modern .haxbro-thinking.is-complete .kai-thinking-orbit::before,body.hax-modern .haxbro-thinking.is-complete .kai-thinking-orbit::after{opacity:0!important}
+body.hax-modern .kai-thinking-pill-label{font-size:10px!important;font-weight:650!important;letter-spacing:.02em!important;color:#eee!important}
+body.hax-modern .kai-timer{display:flex!important;align-items:center!important;gap:8px!important;color:#777!important;font-size:9px!important}
+body.hax-modern .kai-timer-estimate,body.hax-modern .kai-timer-live{color:#777!important}
+body.hax-modern .kai-activity-list{display:grid!important;gap:5px!important;max-height:112px!important;overflow:auto!important}
+body.hax-modern .kai-activity-row{display:grid!important;grid-template-columns:18px minmax(0,1fr) 14px!important;gap:7px!important;padding:6px 8px!important;border:1px solid #202020!important;border-radius:8px!important;background:#101010!important;color:#ddd!important;font-size:10px!important}
+body.hax-modern .kai-activity-icon{display:grid!important;place-items:center!important;width:17px!important;height:17px!important;border-radius:5px!important;background:#1b1b1b!important;color:#ddd!important}
+body.hax-modern .kai-activity-copy{font-size:10px!important;color:#eee!important;line-height:1.35!important}
+body.hax-modern .kai-activity-copy small{font-size:9px!important;color:#888!important}
+body.hax-modern .kai-activity-state{width:14px!important;height:14px!important;color:#bbb!important}
+body.hax-modern .kai-activity-running .kai-activity-state{border-color:#444!important;border-top-color:#eee!important}
+body.hax-modern .kai-activity-final{border-color:#333!important;background:#141414!important}
+body.hax-modern .kai-activity-final .kai-activity-icon{background:#222!important;color:#fff!important}
+body.hax-modern .kai-activity-final .kai-activity-state{color:#fff!important}
+@keyframes hbThoughtOrbit{from{transform:rotate(0deg) translateX(6px)}to{transform:rotate(360deg) translateX(6px)}}
+@media(max-width:760px){body.hax-modern .haxbro-thinking.kai-activity{width:calc(100% - 22px)!important;padding:9px 10px!important}body.hax-modern #messages .hero-welcome{min-height:220px!important}}
+@media(prefers-reduced-motion:reduce){body.hax-modern .kai-thinking-orbit::before,body.hax-modern .kai-thinking-orbit::after{animation:none!important}}
