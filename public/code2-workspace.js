@@ -36,7 +36,7 @@ function init(){
  if(newChat){newChat.classList.add("hb2-new-chat");newChat.style.removeProperty("display");newChat.type="button";newWrap.append(newChat)}
  const nav=make("nav","hb2-nav");nav.setAttribute("aria-label","Workspace navigation");
  [["ask","⌂","My Stuff"],["explore","⌕","Web & Sources"],["build","▧","Apps & Gems"]].forEach(([mode,icon,label])=>{const b=make("button","");b.type="button";b.dataset.hb2Mode=mode;b.append(make("span","hb2-nav-icon",icon),make("span","",label));b.addEventListener("click",()=>switchMode(mode));nav.append(b)});
- const historyHead=history?.querySelector(".history-head");if(historyHead){const label=historyHead.querySelector(".section-label");if(label){label.classList.add("hb2-sidebar-label");label.textContent="RECENT CHATS"}else historyHead.prepend(make("div","hb2-sidebar-label","RECENT CHATS"));}else if(history)history.prepend(make("div","hb2-sidebar-label","RECENT CHATS"));
+ const recentTitle="RECENT CHATS";const historyHead=history?.querySelector(".history-head");if(historyHead){const label=historyHead.querySelector(".section-label");if(label){label.classList.add("hb2-sidebar-label");label.textContent=recentTitle}else historyHead.prepend(make("div","hb2-sidebar-label",recentTitle));}else if(history)history.prepend(make("div","hb2-sidebar-label",recentTitle));
  const footer=make("div","hb2-side-footer");
  if(pro){pro.textContent="✦  Super Charge";pro.classList.add("hb2-side-action");footer.append(pro)}
  if(codeWriter){codeWriter.textContent="⌘  Code Writer";codeWriter.classList.add("hb2-side-action");footer.append(codeWriter)}
