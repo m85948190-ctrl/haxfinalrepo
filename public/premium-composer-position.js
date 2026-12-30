@@ -1,0 +1,31 @@
+(()=>{"use strict";
+const body=document.body;
+const form=document.getElementById("chatForm");
+const messages=document.getElementById("messages");
+if(!body||!form||!messages)return;
+function syncComposerPosition(){
+ if(form.hidden||body.classList.contains("haxbro-mode-build")||body.classList.contains("haxbro-mode-explore"))return;
+ const active=!!messages.querySelector(".message.user-msg:not(.ha-placeholder-greeting)");
+ body.classList.toggle("ha-ask-has-conversation",active);
+ const mobile=window.matchMedia("(max-width:760px)").matches;
+ const collapsed=body.classList.contains("ha-sidebar-collapsed");
+ const left=mobile?"50%":(collapsed?"calc(72px + (100vw - 72px)/2)":"calc(248px + (100vw - 248px)/2)");
+ form.style.setProperty("position","fixed","important");
+ form.style.setProperty("left",left,"important");
+ form.style.setProperty("right","auto","important");
+ form.style.setProperty("top",active?"auto":"calc(50% + 32px)","important");
+ form.style.setProperty("bottom",active?"max(22px, env(safe-area-inset-bottom))":"auto","important");
+ form.style.setProperty("transform",active?"translateX(-50%)":"translate(-50%,-50%)","important");
+ form.style.setProperty("z-index","1200","important");
+}
+const observer=new MutationObserver(()=>requestAnimationFrame(syncComposerPosition));
+observer.observe(messages,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+observer.observe(body,{attributes:true,attributeFilter:["class"]});
+window.addEventListener("resize",syncComposerPosition,{passive:true});
+window.addEventListener("haxbro:mode-change",syncComposerPosition);
+document.getElementById("newChatBtn")?.addEventListener("click",()=>setTimeout(syncComposerPosition,80));
+document.getElementById("clearBtn")?.addEventListener("click",()=>setTimeout(syncComposerPosition,80));
+const dark=document.getElementById("themeDarkBtn");
+if(dark&&document.documentElement.dataset.theme!=="dark")dark.click();
+requestAnimationFrame(()=>requestAnimationFrame(syncComposerPosition));
+})();
