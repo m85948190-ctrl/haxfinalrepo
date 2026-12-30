@@ -8,7 +8,19 @@
  function syncConversation(){
    const active=!!messages.querySelector(".message.user-msg:not(.ha-placeholder-greeting)");
    body.classList.toggle("ha-ask-has-conversation",active);
+   const collapsed=body.classList.contains("ha-sidebar-collapsed");
+   const mobile=window.matchMedia("(max-width:760px)").matches;
+   const left=mobile?"50%":(collapsed?"calc(72px + (100vw - 72px)/2)":"calc(248px + (100vw - 248px)/2)");
+   form.style.setProperty("position","fixed","important");
+   form.style.setProperty("left",left,"important");
+   form.style.setProperty("right","auto","important");
+   form.style.setProperty("top",active?"auto":"calc(50% + 32px)","important");
+   form.style.setProperty("bottom",active?"max(22px, env(safe-area-inset-bottom))":"auto","important");
+   form.style.setProperty("transform",active?"translateX(-50%)":"translate(-50%,-50%)","important");
+   form.style.setProperty("z-index","1200","important");
  }
+ function syncTypingAura(){form.classList.toggle("ha-typing-aura",!!input.value.trim())}
+
  function syncThemeMeta(){
    const meta=document.querySelector('meta[name="theme-color"]');
    if(meta)meta.content=root.dataset.theme==="dark"?"#09090e":"#ffffff";
@@ -30,6 +42,8 @@
    welcome.append(kicker,heading,subtitle);
  }
 \n input.placeholder="Message HAxBRO…";
+ input.addEventListener("input",syncTypingAura,{passive:true});
+ syncTypingAura();
  const sideTitle=document.querySelector(".side-title");
  if(sideTitle&&!document.getElementById("askSidebarToggle")){
    const toggle=document.createElement("button");
