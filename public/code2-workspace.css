@@ -109,7 +109,7 @@ body.hb2-workspace pre,body.hb2-workspace code.hb2-code-block,body.hb2-workspace
 body.hb2-workspace .messages .kai-source-results{width:min(860px,100%)!important;margin:12px auto!important;border:1px solid #27272a!important;border-radius:12px!important;background:#0e0e10!important;color:#f4f4f5!important}
 body.hb2-workspace .messages .kai-source-results-head{color:#a1a1aa!important;font:700 8px var(--hb2-font)!important;letter-spacing:.12em!important}
 body.hb2-workspace .messages .kai-source-result a{color:#e4e4e7!important;font:650 11px var(--hb2-font)!important}
-body.hb2-workspace .mobile-menu{display:flex!important}
+body.hb2-workspace .mobile-menu{display:none!important}
 body.hb2-workspace .mobile-drawer{display:none!important}
 body.hb2-workspace .hb2-mobile-backdrop{display:none;position:fixed;inset:56px 0 0;z-index:49;border:0;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:opacity .2s}
 body.hb2-workspace.hb2-mobile-sidebar-open .hb2-mobile-backdrop{display:block;opacity:1;pointer-events:auto}
@@ -127,6 +127,7 @@ body.hb2-workspace.hb2-mobile-sidebar-open .hb2-mobile-backdrop{display:block;op
  body.hb2-workspace .sidebar{position:fixed!important;top:56px!important;bottom:0!important;left:0!important;z-index:50!important;display:flex!important;width:min(300px,86vw)!important;max-width:min(300px,86vw)!important;height:auto!important;flex:0 0 auto!important;transform:translateX(-105%)!important;transition:transform .22s ease!important;box-shadow:18px 0 60px rgba(0,0,0,.45)!important}
  body.hb2-workspace.hb2-mobile-sidebar-open .sidebar{transform:translateX(0)!important}
  body.hb2-workspace .chat-panel{width:100%!important}
+ body.hb2-workspace .mobile-menu{display:flex!important}
  body.hb2-workspace .chat-head{flex-basis:46px!important;min-height:46px!important;padding:0 14px!important}
  body.hb2-workspace .haxbro-mode-dock{padding:9px 10px 6px!important}
  body.hb2-workspace .haxbro-mode-capsule button{min-width:72px!important;padding:0 12px!important}
