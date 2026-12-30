@@ -152,7 +152,7 @@ function kaiActivityStart(profile='heavy'){
  thinkingBubble.setAttribute('aria-label','KAI 51 is working');
  const label=profile==='light'?'KAI FAST · LIVE':'KAI 51 · LIVE';
  const estimate=profile==='light'?6:12; thinkingEstimateSec=estimate;
- thinkingBubble.innerHTML='<div class="kai-activity-head"><div class="kai-thinking-pill" aria-hidden="true"><span class="kai-thinking-pill-track"><i class="kai-thinking-pill-dot"></i><span class="kai-thinking-pill-label">'+label+'</span></span></div><div class="kai-timer"><span class="kai-timer-estimate"><b>'+estimate+'</b></span><span class="kai-timer-live">LIVE <b class="kai-activity-time">0s</b></span></div></div><div class="kai-activity-list"></div>';
+ thinkingBubble.innerHTML='<div class="kai-activity-head"><div class="kai-thinking-pill" aria-hidden="true"><span class="kai-thinking-pill-track"><i class="kai-thinking-orbit"></i><span class="kai-thinking-pill-label">Thinking</span></span></div><div class="kai-timer"><span class="kai-timer-estimate"><b>'+estimate+'</b></span><span class="kai-timer-live">LIVE <b class="kai-activity-time">0s</b></span></div></div><div class="kai-activity-list"></div>';
  /* Start with no assumed AI-thinking state. The first visible row is added by the
     actual independent web-search event; model-thinking appears only after search completes. */
  messages.appendChild(thinkingBubble);
@@ -202,6 +202,7 @@ function kaiActivityFinish(data){
  const list=bubble.querySelector('.kai-activity-list');
  if(list){const final=kaiActivityRow('Answer ready','KAI 51 synthesized the result');final.classList.add('kai-activity-final');list.appendChild(final);requestAnimationFrame(()=>requestAnimationFrame(()=>list.scrollTo({top:list.scrollHeight,behavior:'smooth'})))}
  bubble.classList.add('is-complete');
+ const thoughtLabel=bubble.querySelector('.kai-thinking-pill-label');if(thoughtLabel)thoughtLabel.textContent='Thought';
  const minimumThinkingMs=650;
  const holdAfterAnswerMs=2600;
  const waitForMinimum=Math.max(0,minimumThinkingMs-elapsedMs);
