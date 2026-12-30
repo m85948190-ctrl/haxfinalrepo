@@ -35,7 +35,7 @@ function switchMode(next){
  const showChat=mode==="ask";
  if(messages)messages.hidden=!showChat;
  if(shortcuts)shortcuts.hidden=mode!=="ask";
- if(form){form.hidden=!showChat;form.style.setProperty("display",showChat?"flex":"none","important");form.style.setProperty("position",showChat?"absolute":"static","important");form.style.setProperty("z-index",showChat?"2147483000":"auto","important");}
+ if(form){form.hidden=!showChat;form.style.setProperty("display",showChat?"flex":"none","important");form.style.setProperty("position","sticky","important");form.style.setProperty("bottom","0","important");form.style.setProperty("z-index","20","important");form.style.setProperty("left","auto","important");form.style.setProperty("right","auto","important");form.style.setProperty("transform","none","important");}
  if(hint){hint.hidden=!showChat;hint.textContent=window.HAxBRO_DISABLE_LOCAL_QWEN===true?"Guest AI network · automatic provider failover · Enter to send":"Device-optimized local KAI model · Enter to send"}
  if(head)head.hidden=false;
  stageEl.hidden=mode!=="build";
@@ -47,7 +47,7 @@ function switchMode(next){
   stageEl.dataset.mode="explore";$("haxbroBuildPane").hidden=true;searchHost.hidden=true;
   const p=$("deepxPanel");if(p){p.style.display="none";document.body.classList.remove("xpro-open")}
   window.HAxBROSearchMode=false;
-  if(!window.HAxBROXpro?.open){mode="ask";dock.dataset.active="ask";dock.querySelectorAll("button[data-mode]").forEach(b=>{const active=b.dataset.mode==="ask";b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});if(messages)messages.hidden=false;if(form){form.hidden=false;form.style.setProperty("display","flex","important");form.style.setProperty("position","absolute","important");form.style.setProperty("z-index","2147483000","important")}if(hint)hint.hidden=false;try{sessionStorage.setItem("haxbro_workspace_mode","ask")}catch{}}
+  if(!window.HAxBROXpro?.open){mode="ask";dock.dataset.active="ask";dock.querySelectorAll("button[data-mode]").forEach(b=>{const active=b.dataset.mode==="ask";b.classList.toggle("active",active);b.setAttribute("aria-selected",String(active))});if(messages)messages.hidden=false;if(form){form.hidden=false;form.style.setProperty("display","flex","important");form.style.setProperty("position","sticky","important");form.style.setProperty("bottom","0","important");form.style.setProperty("z-index","20","important");form.style.setProperty("left","auto","important");form.style.setProperty("right","auto","important");form.style.setProperty("transform","none","important")}if(hint)hint.hidden=false;try{sessionStorage.setItem("haxbro_workspace_mode","ask")}catch{}}
   else window.HAxBROXpro.open();
  }else{
   const prompt=$("promptInput");if(prompt)prompt.placeholder="Message HAxBRO AI...";
