@@ -8,7 +8,7 @@ window.HAXBRO_BACKEND={
   const username=localStorage.getItem("haxbro_username")||"";
   const historyJson=JSON.stringify((history||[]).slice(-20));
   const kaiMemory=JSON.stringify(window.getKaiMemory?.()||{});
-  const payload={message:String(prompt||""),searchMode:options.searchMode||"normal",kaiMode:window.kaiMode||"deep",prompt:"Answer the user naturally as HAxBRO. Keep internal orchestration and implementation details private.",mode:normalized,study:!!window.study,username,history:historyJson,kaiMemory};
+  const payload={message:String(prompt||""),searchMode:options.searchMode||"normal",kaiMode:options.kaiMode||window.kaiMode||"deep",prompt:"Answer the user naturally as HAxBRO. Keep internal orchestration and implementation details private.",mode:normalized,study:options.study??!!window.study,username,history:historyJson,kaiMemory};
   const stage=(name,detail)=>options.onStage?.(name,detail||"");
   let sources=[];
   stage("understanding","Preparing the HAxBRO response.");
@@ -422,7 +422,7 @@ kaiActivityStep('chat-understanding','Understanding your message','Preparing HAx
         if(activeChatController?.signal.aborted||sendAttemptId!==attemptId)return true;
         // PHASE 1: keep every chat message on the local language model only.
         // Workspace tools are deliberately not invoked until the model passes its standalone tests.
-        const result=await window.HAXBRO_BACKEND.send(value,history,{
+        const result=await window.HAXBRO_BACKEND.send(value,history,{kaiMode,study,
           searchMode:opts.searchMode||'normal',
           preloadedSources:dualBrowserSources,
           dualBrowserAttempted:true,
