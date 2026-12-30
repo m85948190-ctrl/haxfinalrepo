@@ -209,14 +209,15 @@ function kaiActivityStart(profile='heavy'){
  if(thinkingBubble){thinkingBubble.classList.remove('is-fading');thinkingBubble.remove();thinkingBubble=null}
  const token=++thinkingSeq;
  thinkingStartedAt=Date.now();
- thinkingBubble=document.createElement('div');
+ thinkingBubble=document.createElement('details');
+ thinkingBubble.open=true;
  const bubble=thinkingBubble;
- thinkingBubble.className='haxbro-thinking kai-activity';
+ thinkingBubble.className='hb2-thinking-box haxbro-thinking kai-activity';
  thinkingBubble.setAttribute('role','status');
  thinkingBubble.setAttribute('aria-label','KAI 51 is working');
  const label=profile==='light'?'KAI FAST · LIVE':'KAI 51 · LIVE';
  const estimate=profile==='light'?6:12; thinkingEstimateSec=estimate;
- thinkingBubble.innerHTML='<div class="kai-activity-head"><div class="kai-thinking-pill" aria-hidden="true"><span class="kai-thinking-pill-track"><i class="kai-thinking-pill-dot"></i><span class="kai-thinking-pill-label">'+label+'</span></span></div><div class="kai-timer"><span class="kai-timer-estimate"><b>'+estimate+'</b></span><span class="kai-timer-live">LIVE <b class="kai-activity-time">0s</b></span></div></div><div class="kai-activity-list"></div>';
+ thinkingBubble.innerHTML='<summary class="kai-activity-head"><div class="kai-thinking-pill" aria-hidden="true"><span class="kai-thinking-pill-track"><i class="kai-thinking-pill-dot"></i><span class="kai-thinking-pill-label">'+label+'</span></span></div><div class="kai-timer"><span class="kai-timer-estimate"><b>'+estimate+'</b></span><span class="kai-timer-live">LIVE <b class="kai-activity-time">0s</b></span></div></summary><div class="kai-activity-list"></div>';
  /* Start with no assumed AI-thinking state. The first visible row is added by the
     actual independent web-search event; model-thinking appears only after search completes. */
  messages.appendChild(thinkingBubble);
