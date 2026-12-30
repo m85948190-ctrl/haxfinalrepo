@@ -110,10 +110,9 @@ body.hb2-workspace .messages .kai-source-results{width:min(860px,100%)!important
 body.hb2-workspace .messages .kai-source-results-head{color:#a1a1aa!important;font:700 8px var(--hb2-font)!important;letter-spacing:.12em!important}
 body.hb2-workspace .messages .kai-source-result a{color:#e4e4e7!important;font:650 11px var(--hb2-font)!important}
 body.hb2-workspace .mobile-menu{display:flex!important}
-body.hb2-workspace .hb2-mobile-backdrop{display:none}
 body.hb2-workspace .mobile-drawer{display:none!important}
-body.hb2-workspace .hb2-mobile-backdrop{position:fixed;inset:56px 0 0;z-index:49;border:0;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:opacity .2s}
-body.hb2-workspace .hb2-mobile-sidebar-open .hb2-mobile-backdrop{display:block;opacity:1;pointer-events:auto}
+body.hb2-workspace .hb2-mobile-backdrop{display:none;position:fixed;inset:56px 0 0;z-index:49;border:0;background:rgba(0,0,0,.68);opacity:0;pointer-events:none;transition:opacity .2s}
+body.hb2-workspace.hb2-mobile-sidebar-open .hb2-mobile-backdrop{display:block;opacity:1;pointer-events:auto}
 @keyframes hb2MessageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hb2Pulse{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
 @media(max-width:850px){
