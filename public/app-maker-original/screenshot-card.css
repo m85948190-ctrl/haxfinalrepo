@@ -1,0 +1,10 @@
+
+/* Static application screenshot replaces the visible interactive iframe preview. */
+.live-preview #frame{display:none!important}
+.static-screenshot-card{margin:0;border-top:1px solid #333;background:#090909}
+.screenshot-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;color:#eee;font:700 10px/1.4 ui-monospace,monospace;letter-spacing:.12em}
+#screenshotStatus{color:#999;font:500 10px/1.4 system-ui,sans-serif;letter-spacing:0}
+#staticScreenshot{display:block;width:100%;height:auto;min-height:180px;max-height:760px;object-fit:contain;object-position:top center;background:#111;border-top:1px solid #222;border-bottom:1px solid #222}
+.screenshot-card-actions{display:flex;justify-content:flex-start;padding:14px 16px}
+#visitWebsite{border:1px solid #eee;border-radius:9px;padding:11px 17px;background:#eee;color:#080808;font-size:12px;font-weight:800;cursor:pointer}
+#visitWebsite:disabled{opacity:.4;cursor:not-allowed}

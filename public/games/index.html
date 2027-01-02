@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a11">
+<meta name="description" content="HAxBRO Game Lab — Silent Vector sniper campaign and Doctor Driving 3D.">
+<title>HAxBRO GAME LAB — Sniper & Doctor Driving</title>
+<link rel="stylesheet" href="/games/games.css?v=4">
+</head>
+<body>
+<div id="menu" class="menu-shell">
+<header class="topbar"><a class="back" href="/app/?guest=1">← HAxBRO</a><div class="brand">HAxBRO <b>GAME LAB</b></div><span class="online"><i></i> TWO WORLDS ONLINE</span></header>
+<main class="menu-main">
+<section class="hero">
+<div class="hero-copy"><div class="eyebrow">HAxBRO ORIGINALS · 3D GAME LAB</div><h1>TWO WORLDS.<br><em>YOUR SKILL.</em></h1><p>Two focused 3D games. Complete the five-level Silent Vector sniper campaign, then take the wheel in a first-person Doctor Driving-style city traffic challenge.</p><div class="hero-meta"><span>REAL-TIME 3D</span><span>FULL GAMEPLAY</span><span>TOUCH + KEYBOARD</span></div></div>
+<div class="hero-art"><div class="hero-sigil"></div><div class="hero-orbit"></div><div class="hero-scan"></div><span>HXB / GAME LAB<br>BUILD 001 — 002</span></div>
+</section>
+<section class="game-grid" aria-label="Choose a game">
+<button class="game-card featured" data-game="sniper" style="--accent:#b8a2ff"><small>GAME 001 · FIVE-LEVEL SNIPER CAMPAIGN</small><b>SILENT VECTOR</b><p>Keep the existing precision campaign. Track moving human-shaped targets, manage ammunition and clear five increasingly difficult levels.</p><span>BEGIN CAMPAIGN ↗</span><i>5 LEVELS</i></button>
+<button class="game-card" data-game="doctor" style="--accent:#70dfff"><small>GAME 002 · FIRST-PERSON CITY DRIVING</small><b>DOCTOR DRIVING</b><p>Take the driver's seat with a full cockpit view. Steer the wheel, accelerate, brake, overtake traffic and avoid collisions across city roads.</p><span>START DRIVING ↗</span><i>COCKPIT · TRAFFIC · MISSIONS</i></button>
+</section>
+<footer class="menu-footer"><span>HAxBRO GAME LAB</span><span>TWO COMPLETE GAMES · BUILT FOR DESKTOP + MOBILE</span></footer>
+</main>
+</div>
+<section id="gameView" class="game-view" hidden>
+<div id="gameViewport" class="game-viewport"></div>
+<div class="game-vignette"></div>
+<header class="game-hud">
+<button id="exitBtn" class="hud-icon" aria-label="Back to game select">←</button>
+<div class="hud-title"><b id="gameTitle">SILENT VECTOR</b><small id="gameStatus">IN GAME</small></div>
+<div class="hud-metrics">
+<div><small id="metricOneLabel">DISTANCE</small><b id="metricOne">0</b></div>
+<div><small id="metricTwoLabel">SHARDS</small><b id="metricTwo">0</b></div>
+<div><small id="metricThreeLabel">BEST</small><b id="metricThree">0</b></div>
+</div>
+<button id="pauseBtn" class="hud-icon" aria-label="Pause">Ⅱ</button>
+</header>
+<div id="difficultyBar" class="difficulty-bar" hidden><span>AI DIFFICULTY</span><button data-difficulty="EASY" class="active">EASY</button><button data-difficulty="HARD">HARD</button><button data-difficulty="LIVE">LIVE</button></div>
+<div id="crosshair" class="crosshair" hidden><i></i></div>
+<div id="gameOverlay" class="game-overlay" hidden><div class="overlay-card"><small id="overlayKicker">RUN COMPLETE</small><h2 id="overlayTitle">NICE RUN</h2><p id="overlayText">The city remembers your line.</p><button id="restartBtn" class="primary">PLAY AGAIN ↗</button><button id="overlayBackBtn" class="secondary">GAME SELECT</button></div></div>
+<div id="mobileControls" class="mobile-controls"></div>
+<footer class="game-footer"><span id="controlHint">A / D MOVE · SPACE JUMP · ↓ SLIDE</span><span>HAxBRO / GAME LAB</span></footer>
+</section>
+<script type="module" src="/games/games.js?v=4"></script>
+</body>
+</html>

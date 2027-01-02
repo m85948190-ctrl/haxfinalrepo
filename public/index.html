@@ -3,108 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0b13">
-<meta name="description" content="HAxBRO AI — ask questions, explore the web, and build and refine apps in one welcoming AI workspace.">
-<title>HAxBRO AI — Your ideas, in motion</title>
+<meta name="theme-color" content="#f7f6f3">
+<title>HAxBRO AI — Your AI. Supercharged.</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090a12;--panel:#121522;--ink:#f4f5ff;--muted:#a4a8bd;--line:rgba(181,188,255,.15);--blue:#8fa8ff;--violet:#b89bff;--cyan:#83d7ed;--body:"DM Sans",Arial,sans-serif;--display:Manrope,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;background:radial-gradient(ellipse at 12% 4%,rgba(90,105,203,.18),transparent 33%),radial-gradient(ellipse at 88% 22%,rgba(148,92,185,.12),transparent 32%),linear-gradient(180deg,#0b0c16,#090a12 70%)}
-a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1160px,calc(100% - 52px));margin:auto}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font:800 17px var(--display);letter-spacing:-.07em}.brand-mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid rgba(171,183,255,.65);border-radius:12px;background:linear-gradient(140deg,rgba(121,143,255,.2),rgba(186,142,255,.12));box-shadow:0 0 24px rgba(113,130,255,.13);font-size:14px;letter-spacing:-.1em}.brand span:last-child span{font-weight:500;color:#aeb9ff}
-nav{display:flex;align-items:center;gap:25px;color:#c2c5d8;font-size:11px;font-weight:650}nav a{transition:color .2s ease}nav a:hover{color:#fff}.nav-cta{padding:11px 16px;border:1px solid rgba(173,183,255,.3);border-radius:999px;background:rgba(122,139,241,.11);color:#fff}
-.menu{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);color:#fff;font-size:19px}
-.hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center;padding:clamp(72px,10vw,124px) 0 88px;min-height:580px}
-.kicker{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#aeb8ff}
-.hero h1{font:650 clamp(48px,7vw,86px)/.99 var(--display);letter-spacing:-.085em;margin:22px 0 22px;text-wrap:balance}
-.hero h1 span{display:block;color:transparent;background:linear-gradient(105deg,#f2f3ff 0%,#aebaff 38%,#c8a7ff 68%,#8bd8ef 100%);background-size:180% auto;-webkit-background-clip:text;background-clip:text;animation:headlineShimmer 9s linear infinite}
-.hero-copy p{max-width:520px;margin:0;color:#aeb1c5;font-size:15px;line-height:1.9}
-.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 19px;border:1px solid rgba(170,181,255,.25);border-radius:999px;font-size:11px;font-weight:750;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
-.btn:hover{transform:translateY(-2px);border-color:rgba(184,193,255,.6);box-shadow:0 9px 28px rgba(89,99,178,.16)}
-.btn.primary{background:linear-gradient(110deg,#6478d5,#8c72c9 62%,#548eae);border-color:transparent;color:#fff;box-shadow:0 8px 28px rgba(101,113,213,.24)}
-.btn.secondary{background:rgba(255,255,255,.035);color:#e8e9f5}
-.btn b{font-size:16px;font-weight:500}
-.hero-visual{position:relative;display:grid;place-items:center;min-height:360px}
-.orbit{position:relative;display:grid;place-items:center;width:min(340px,75vw);aspect-ratio:1;border:1px solid rgba(160,171,255,.2);border-radius:50%;background:radial-gradient(circle,rgba(111,126,225,.14),rgba(102,83,170,.05) 46%,transparent 70%);box-shadow:inset 0 0 70px rgba(116,125,231,.07),0 0 80px rgba(97,113,222,.07);animation:orbitBreathe 7s ease-in-out infinite}
-.orbit:before,.orbit:after{content:"";position:absolute;inset:17px;border:1px solid rgba(144,166,255,.18);border-radius:50%;transform:rotate(-23deg) scaleY(.45);animation:orbitSpin 22s linear infinite}
-.orbit:after{inset:35px;border-color:rgba(195,151,255,.25);transform:rotate(38deg) scaleY(.52);animation-direction:reverse;animation-duration:28s}
-.core{position:relative;display:grid;place-items:center;width:116px;height:116px;border:1px solid rgba(207,215,255,.48);border-radius:34px;background:linear-gradient(145deg,rgba(129,146,255,.32),rgba(123,91,175,.2) 52%,rgba(67,164,190,.18));box-shadow:0 0 0 12px rgba(130,144,255,.04),0 0 55px rgba(124,138,255,.28),inset 0 1px 22px rgba(255,255,255,.18);transform:rotate(-8deg);animation:coreFloat 6s ease-in-out infinite}
-.core svg{width:58px;height:58px;filter:drop-shadow(0 0 15px rgba(191,207,255,.35))}
-.orbit-label{position:absolute;padding:10px 13px;border:1px solid rgba(163,174,255,.18);border-radius:999px;background:rgba(14,16,29,.78);backdrop-filter:blur(14px);color:#d7dcff;font-size:9px;font-weight:750;letter-spacing:.12em;box-shadow:0 10px 30px rgba(0,0,0,.18);animation:labelFloat 5s ease-in-out infinite}
-.orbit-label.one{top:12%;left:0}.orbit-label.two{right:-3%;top:38%;animation-delay:-1.8s}.orbit-label.three{bottom:9%;left:10%;animation-delay:-3.1s}
-.section{padding:20px 0 76px}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:22px}
-.section-head h2{font:650 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:-.07em;margin:10px 0 0}
-.section-head p{max-width:380px;margin:0;color:#9da2b9;font-size:12px;line-height:1.8}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{position:relative;min-height:226px;padding:25px 24px 22px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,rgba(24,27,46,.78),rgba(15,17,29,.86));box-shadow:inset 0 1px rgba(255,255,255,.035);overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-4px);border-color:rgba(161,172,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05)}
-.card:after{content:"";position:absolute;right:-70px;top:-90px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(126,141,255,.12),transparent 70%);pointer-events:none}
-.card-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(164,175,255,.24);border-radius:14px;background:rgba(123,137,235,.1);color:#b9c5ff;font-size:19px}
-.card:nth-child(2) .card-icon{background:rgba(185,139,255,.1);color:#d1b6ff;border-color:rgba(185,139,255,.24)}
-.card:nth-child(3) .card-icon{background:rgba(96,198,220,.1);color:#9ce1f1;border-color:rgba(96,198,220,.24)}
-.card h3{font:650 22px var(--display);letter-spacing:-.055em;margin:23px 0 9px}
-.card p{max-width:310px;margin:0;color:#a5a9bd;font-size:12px;line-height:1.8}
-.card-link{display:inline-flex;gap:10px;align-items:center;margin-top:17px;color:#c6cbff;font-size:10px;font-weight:800;letter-spacing:.1em}
-.developer-band{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 80px;padding:27px 30px;border:1px solid rgba(167,177,255,.2);border-radius:20px;background:linear-gradient(110deg,rgba(91,105,188,.13),rgba(138,100,174,.1),rgba(68,151,177,.08))}
-.developer-band h2{font:650 clamp(22px,3vw,32px)/1.1 var(--display);letter-spacing:-.06em;margin:8px 0}
-.developer-band p{margin:0;color:#a8adc1;font-size:12px;line-height:1.7}
-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:23px 0 30px;border-top:1px solid var(--line);color:#858aa2;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-footer .brand{color:#f4f5ff;font-size:14px}
-@keyframes headlineShimmer{to{background-position:180% center}}
-@keyframes orbitBreathe{0%,100%{transform:scale(.97)}50%{transform:scale(1.025)}}
-@keyframes orbitSpin{to{transform:rotate(337deg) scaleY(.45)}}
-@keyframes coreFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-9px) rotate(1deg)}}
-@keyframes labelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(max-width:820px){.hero{grid-template-columns:1fr;gap:20px;padding:76px 0 62px}.hero-visual{min-height:300px}.orbit{width:280px}.section-head{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr 1fr}.developer-band{align-items:flex-start;flex-direction:column}}
-@media(max-width:600px){.shell{width:calc(100% - 36px)}header{height:68px}nav{display:none;position:absolute;z-index:20;top:68px;left:0;right:0;padding:17px 20px 22px;background:#10121d;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}nav.open{display:flex}nav a{padding:13px 0}.menu{display:block}.hero{padding:60px 0 44px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero-copy p{font-size:13px}.hero-visual{min-height:260px}.orbit{width:238px}.core{width:88px;height:88px;border-radius:27px}.core svg{width:46px;height:46px}.orbit-label{font-size:8px;padding:8px 10px}.cards{grid-template-columns:1fr}.card{min-height:190px;padding:22px}.developer-band{padding:23px}.developer-band .btn{width:100%}footer{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{
+  --bg:#f7f6f3; --ink:#1a1a1a; --muted:#5c5c5c; --line:rgba(20,20,20,.12);
+  --orange:#e4570e; --green:#1f7a4d;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --serif:Newsreader,Georgia,serif;
+  --rail:220px;
+}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+a{color:inherit}
+.app{display:grid;grid-template-columns:var(--rail) 1fr;min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;background:#fff;z-index:8}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;padding:4px 8px 16px}
+.mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:600;background:var(--ink);color:#fff}
+.brand b{font-size:14px}.brand small{display:block;color:#6b6b6b;font-size:11px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{text-align:left;background:transparent;border:0;border-radius:9px;padding:9px 10px;color:#3a3a3a;font-size:13.5px}
+nav button[aria-current=page]{background:#f3f1ec;color:#111}
+nav button:hover{background:#f6f5f2}
+.rail-foot{margin-top:auto;color:#6b6b6b;font-size:11px;line-height:1.45;padding:10px}
+.stage{min-width:0}
+.top{height:54px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(247,246,243,.92);backdrop-filter:blur(12px);z-index:6}
+.menu{display:none;width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.view{display:none}.view.active{display:block}
+.site{position:relative;overflow:hidden}
+.lines{position:absolute;inset:-20% -10%;background:
+  linear-gradient(rgba(20,20,20,.06) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(20,20,20,.06) 1px,transparent 1px);
+  background-size:72px 72px;transform:perspective(600px) rotateX(58deg) translateY(-8%);
+  animation:drift 22s linear infinite;pointer-events:none;mask-image:linear-gradient(#000,transparent 78%)}
+@keyframes drift{to{background-position:0 72px}}
+.glow{display:none}
+.wrap{position:relative;width:min(1080px,calc(100% - 40px));margin:0 auto;padding:54px 0 80px}
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--green);font-weight:600}
+h1.hero{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6vw,78px);line-height:.98;letter-spacing:-.03em;margin:12px 0}
+h1.hero em{font-style:italic;color:var(--orange)}
+.lede{max-width:640px;color:var(--muted);font-size:16.5px;line-height:1.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:11px 16px;background:var(--orange);color:#fff;font-weight:560}
+.btn.ghost{background:#fff;color:#1a1a1a;border:1px solid rgba(20,20,20,.18)}
+.band{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;margin-top:54px}
+.globe-wrap{height:340px;border:1px solid var(--line);border-radius:18px;background:#fff;position:relative;overflow:hidden}
+canvas.globe{width:100%;height:100%;display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.card strong{display:block;margin-bottom:6px}
+.card span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.quote{margin-top:36px;border-left:2px solid var(--green);padding:4px 0 4px 16px;color:#1a1a1a;font-family:var(--serif);font-size:26px;line-height:1.25}
+.ask{min-height:calc(100vh - 54px);display:flex;flex-direction:column;position:relative;background:#f7f6f3}
+.ask-aura{position:absolute;left:50%;top:46%;width:min(640px,78vw);height:90px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(228,87,14,.16),rgba(31,122,77,.08) 50%,transparent 72%);filter:blur(14px);pointer-events:none;animation:aura 3.6s ease-in-out infinite;transition:top .55s ease,width .55s ease,opacity .4s}
+@keyframes aura{50%{transform:translate(-50%,-50%) scale(1.04);opacity:.85}}
+.ask.down .ask-aura{top:auto;bottom:16px;width:min(620px,78vw);height:56px;opacity:.65}
+.msgs{flex:1;overflow:auto;padding:28px 8vw 12px;display:flex;flex-direction:column;gap:16px}
+.center-empty{margin:auto;text-align:center;max-width:520px;position:relative;z-index:1}
+.center-empty h2{font-family:var(--serif);font-weight:500;font-size:42px;margin:0 0 8px}
+.bubble{max-width:740px}.bubble.user{margin-left:auto}
+.who{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;margin-bottom:6px}
+.body{white-space:pre-wrap;line-height:1.6;font-size:15px}
+.bubble.user .body{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.think{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#1a1a1a;font-size:12px}
+.orb{width:12px;height:12px;border-radius:4px;border:1.5px solid rgba(26,26,26,.2);border-top-color:var(--orange);border-right-color:var(--green);animation:spin .7s linear infinite}
+.orb.thick{border-width:2.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.composer-dock{width:min(680px,calc(100% - 36px));margin:0 auto;padding:0 0 18px;position:relative;z-index:2}
+.ask:not(.down) .composer-dock{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%)}
+.ask:not(.down) .msgs{visibility:hidden}
+.composer{display:flex;gap:8px;align-items:flex-end;border:1px solid rgba(20,20,20,.14);background:#fff;border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 8px 24px rgba(20,20,20,.06)}
+textarea{flex:1;resize:none;border:0;background:transparent;min-height:24px;max-height:120px;outline:none;padding:8px 0;font-size:15px}
+.send{width:36px;height:36px;border:0;border-radius:11px;background:var(--orange);color:#fff;font-size:16px}
+.modes{display:flex;gap:6px;padding:12px 8vw 0;position:relative;z-index:2}
+.modes button,.ghost{background:#fff;border:1px solid rgba(20,20,20,.16);border-radius:999px;padding:6px 10px;color:#1a1a1a;font-size:12px}
+.modes button[aria-pressed=true]{border-color:transparent;background:var(--green);color:#fff}
+.connect-bar{display:flex;gap:8px;flex-wrap:wrap;padding:10px 8vw 0;position:relative;z-index:2}
+.connect-bar input,.connect-bar select,.panel input,.panel select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.note{color:#6b6b6b;font-size:12px;margin:8px 2px 0}
+.tool{min-height:calc(100vh - 54px);display:flex;flex-direction:column}
+.tool-bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tool-bar p{margin:0;color:var(--muted);font-size:13.5px;max-width:720px}
+iframe.frame{flex:1;border:0;min-height:72vh;background:#fff}
+.popup{position:fixed;right:18px;bottom:18px;width:min(320px,calc(100% - 28px));background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 16px 40px rgba(20,20,20,.08);z-index:30}
+.popup b{display:block;margin-bottom:6px}
+.popup p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+.studio{display:grid;grid-template-columns:1fr 340px;min-height:calc(100vh - 54px)}
+.stage3d{position:relative;min-height:460px;background:#fff}
+.stage3d canvas{width:100%;height:100%;min-height:460px;display:block}
+.caption{position:absolute;left:24px;right:24px;bottom:24px}
+.caption h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4vw,48px);margin:0 0 8px;line-height:1}
+.panel{border-left:1px solid var(--line);padding:16px;background:#f7f6f3}
+.panel h3{margin:0 0 8px;font-size:15px}
+.panel label{display:block;font-size:11px;color:#5c5c5c;margin:10px 0 4px}
+.play{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:220px;background:#000}
+.play iframe{width:100%;height:280px;border:0}
+.search{width:min(820px,calc(100% - 32px));margin:28px auto 60px}
+.search form{display:flex;gap:8px}
+.search input{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.result{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff}
+.result p{color:var(--muted);font-size:13.5px}
+.err{color:#9f1239}
+.backdrop{display:none}
+@media(max-width:960px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;transform:translateX(-110%);width:min(84vw,260px);transition:.2s}
+  .rail.open{transform:none}
+  .backdrop.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:7}
+  .menu{display:grid;place-items:center}
+  .band,.cards,.studio{grid-template-columns:1fr}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .msgs,.composer-dock,.modes,.connect-bar{padding-left:16px;padding-right:16px}
+}
 </style>
 </head>
 <body>
-<div class="shell">
-<header>
-<a class="brand" href="/" aria-label="HAxBRO AI home"><span class="brand-mark">H</span><span>HAxBRO <span>AI</span></span></a>
-<nav id="nav" aria-label="Main navigation"><a href="#what-you-can-do">What you can do</a><a href="/connect-ais/">For developers</a><a class="nav-cta" href="/app/?guest=1&mode=ask">Open HAxBRO AI ↗</a></nav>
-<button class="menu" id="menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
-</header>
-<main>
-<section class="hero">
-<div class="hero-copy">
-<div class="kicker">HAxBRO AI · INTELLIGENCE, REIMAGINED</div>
-<h1>Your ideas,<span>in motion.</span></h1>
-<p>A welcoming AI workspace to ask questions, explore the web, and build or improve apps. Start with what you want to do — HAxBRO helps you take the next step.</p>
-<div class="hero-actions"><a class="btn primary" href="/app/?guest=1&mode=ask">Open HAxBRO AI <b>↗</b></a><a class="btn secondary" href="#what-you-can-do">See what you can do <b>↓</b></a></div>
-</div>
-<div class="hero-visual" aria-hidden="true">
-<div class="orbit">
-<div class="core"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M49 15l-6 6M21 43l-6 6" stroke="#E8EBFF" stroke-width="2.2" stroke-linecap="round"/><rect x="17" y="19" width="30" height="27" rx="10" stroke="#F2F3FF" stroke-width="2.2"/><circle cx="27" cy="31" r="2.5" fill="#F2F3FF"/><circle cx="37" cy="31" r="2.5" fill="#F2F3FF"/><path d="M26 38c3.5 3 8.5 3 12 0" stroke="#F2F3FF" stroke-width="2" stroke-linecap="round"/></svg></div>
-<span class="orbit-label one">ASK · GET CLARITY</span><span class="orbit-label two">EXPLORE · FIND ANSWERS</span><span class="orbit-label three">BUILD · MAKE IDEAS REAL</span>
-</div>
-</div>
+<div class="backdrop" id="backdrop"></div>
+<div class="app">
+<aside class="rail" id="rail">
+  <a class="brand" href="#workspace"><span class="mark">H</span><span><b>HAxBRO AI</b><small>Supercharge your AI</small></span></a>
+  <nav id="nav"></nav>
+  <div class="rail-foot">A plugin and a workspace. Connect ChatGPT, Claude, or Grok and use HAxBRO to actually build.</div>
+</aside>
+<div class="stage">
+<header class="top"><button class="menu" id="menu" aria-label="Menu">☰</button><div><strong id="crumb">HAxBRO</strong><div id="sub" style="color:#6b6b6b;font-size:12px">Plugin</div></div></header>
+
+<section class="view active" id="view-workspace" data-title="HAxBRO" data-sub="What this is">
+  <div class="site">
+    <div class="lines"></div><div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap">
+      <div class="kicker">Your AI. Supercharged by HAxBRO.</div>
+      <h1 class="hero">This is the plugin<br>your model has been <em>missing.</em></h1>
+      <p class="lede">HAxBRO is not another chatbot competing with the one you already pay for. Connect it to ChatGPT, Claude, or Grok and those models get a place to execute: real 3D games, app previews, live search, files, and tools. Asking stays free to start. Building is what the connection unlocks.</p>
+      <div class="row">
+        <button class="btn" data-go="connect">Connect your AI</button>
+        <button class="btn ghost" data-go="ask">Open Ask</button>
+        <button class="btn ghost" data-go="games">Generate a 3D game</button>
+      </div>
+      <div class="band">
+        <div>
+          <h2 style="font-family:var(--serif);font-weight:500;font-size:36px;margin:0 0 10px">What you get when it is connected</h2>
+          <p class="lede">The same assistants people already trust for long reasoning can hand work to HAxBRO instead of stopping at a paragraph. That is the turning point: intelligence on one side, execution on this one.</p>
+        </div>
+        <div class="globe-wrap"><canvas class="globe" id="homeGlobe"></canvas></div>
+      </div>
+      <div class="cards">
+        <article class="card"><strong>3D games</strong><span>Describe a world. A connected model writes a playable browser scene with a real depth, camera, and motion, rendered here.</span></article>
+        <article class="card"><strong>Ask</strong><span>A separate conversation with a blue-violet aura. It talks to KAI, HAxBRO’s own chat bridge. No API key.</span></article>
+        <article class="card"><strong>Build</strong><span>Connect your AI to build real things. The pane beside it is a mockup and preview of what will be assembled, not a fake finished product.</span></article>
+        <article class="card"><strong>Search</strong><span>Live web search through the existing research endpoint, with sources kept separate from any written answer.</span></article>
+        <article class="card"><strong>Tools</strong><span>Research, pages, weather, GitHub, documents, and the knowledge bridge already running on this project.</span></article>
+        <article class="card"><strong>One connection</strong><span>Claude and Grok can share the HAxBRO MCP server. ChatGPT connects the same way. Your model stays yours.</span></article>
+      </div>
+      <p class="quote">Premium capability, without renting a second brain. You keep Grok, Claude, or ChatGPT. HAxBRO is how they ship.</p>
+    </div>
+  </div>
 </section>
-<section class="section" id="what-you-can-do">
-<div class="section-head"><div><div class="kicker">START WITH A SIMPLE CHOICE</div><h2>What would you like to do?</h2></div><p>No technical setup needed to start chatting. Open the workspace and choose the task that makes sense to you.</p></div>
-<div class="cards">
-<a class="card" href="/app/?guest=1&mode=ask"><div class="card-icon">✧</div><h3>Ask</h3><p>Ask questions, get explanations, and receive answers supported by live web research when it is useful.</p><span class="card-link">START A CONVERSATION ↗</span></a>
-<a class="card" href="/app/?guest=1&mode=build"><div class="card-icon">◈</div><h3>Build</h3><p>Create supported apps, preview what you have made, and ask HAxBRO to change or improve your existing project.</p><span class="card-link">OPEN THE APP WORKSPACE ↗</span></a>
-<a class="card" href="/app/?guest=1&mode=explore"><div class="card-icon">⌕</div><h3>Explore</h3><p>Search for information and read public websites, then ask HAxBRO to explain the findings in plain language.</p><span class="card-link">EXPLORE THE WEB ↗</span></a>
-</div>
+
+<section class="view" id="view-ask" data-title="Ask AI" data-sub="Conversation">
+  <div class="ask" id="ask">
+    <div class="ask-aura"></div>
+    <div class="connect-bar"><span class="note" style="margin:0">Powered by KAI, HAxBRO’s own chat bridge. No API key.</span></div>
+    <div class="modes" id="modes">
+      <button type="button" data-mode="normal" aria-pressed="true">Normal</button>
+      <button type="button" data-mode="work" aria-pressed="false">Work</button>
+      <button type="button" data-mode="expert" aria-pressed="false">Expert</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="composer-dock">
+      <form class="composer" id="askForm">
+        <textarea id="askInput" rows="1" placeholder="Ask HAxBRO" aria-label="Message"></textarea>
+        <button class="send" aria-label="Send">↑</button>
+      </form>
+      <div class="note">Ask uses the KAI plugin bridge already running on this project. You do not paste a provider key.</div>
+    </div>
+  </div>
 </section>
-<section class="developer-band">
-<div><div class="kicker">ALREADY BUILDING WITH AI?</div><h2>Give your AI more to work with.</h2><p>Connect your own AI to HAxBRO's independent web intelligence and supported tools.</p></div>
-<a class="btn secondary" href="/connect-ais/">Developer connections <b>↗</b></a>
+
+<section class="view" id="view-build" data-title="Build & Create" data-sub="Preview">
+  <div class="tool">
+    <div class="tool-bar">
+      <p><strong>Connect your AI to build real things.</strong> This area is a mockup and preview of what will be built here. The App Maker underneath is the existing preview tool, not a promise of unpublished features.</p>
+      <a class="ghost" href="/app-maker-original/" target="_blank" rel="noopener">Full screen</a>
+    </div>
+    <iframe class="frame" data-src="/app-maker-original/" title="Build preview"></iframe>
+  </div>
 </section>
-</main>
-<footer><a class="brand" href="/"><span class="brand-mark">H</span><span>HAxBRO <span>AI</span></span></a><span>INDEPENDENTLY BUILT · INTELLIGENCE, REIMAGINED</span><a href="/app/?guest=1&mode=ask">OPEN HAXBRO AI ↗</a></footer>
+
+<section class="view" id="view-games" data-title="Game studio" data-sub="3D">
+  <div class="studio">
+    <div class="stage3d">
+      <canvas id="gameGlobe"></canvas>
+      <div class="caption">
+        <div class="kicker">Game workspace</div>
+        <h2>Connect your AI to generate real 3D games.</h2>
+        <p class="lede">Not a catalog of old mini-games. A studio. Your model writes the scene. HAxBRO runs it.</p>
+      </div>
+    </div>
+    <aside class="panel">
+      <h3>KAI game bridge</h3>
+      <p class="note">The studio uses HAxBRO’s own game-builder plugin. No outside API key.</p>
+      <label>What should the game be?</label>
+      <textarea id="gPrompt" rows="4" style="width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px">A small 3D orbit game: a glowing craft circles a planet and the player clicks to change orbit.</textarea>
+      <button class="btn" id="genGame" style="margin-top:12px;width:100%">Generate 3D game</button>
+      <p class="note" id="gameStatus"></p>
+      <div class="play" id="play" hidden><iframe id="playFrame" title="Generated game" sandbox="allow-scripts"></iframe></div>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="view-search" data-title="Search" data-sub="Sources">
+  <div class="search">
+    <h2 style="font-family:var(--serif);font-weight:500;font-size:40px;margin:0 0 12px">Search, then read the source.</h2>
+    <form id="searchForm"><input id="q" placeholder="Look something up" aria-label="Search"><button class="btn" type="submit">Search</button></form>
+    <div id="results"></div>
+  </div>
+</section>
+
+<section class="view" id="view-connect" data-title="Connect" data-sub="MCP">
+  <div class="wrap">
+    <div class="kicker">One server</div>
+    <h2 style="font-family:var(--serif);font-weight:500;font-size:48px;margin:8px 0">Connect your AIs.</h2>
+    <p class="lede">Point ChatGPT, Claude, or Grok at the HAxBRO MCP bridge. They keep their own conversation. HAxBRO supplies execution: build, search, files, browser workflows, and this studio.</p>
+    <p style="font-family:ui-monospace,monospace;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff">https://haxbro.pages.dev/mcp</p>
+    <div class="row"><a class="btn" href="/connect-ais/">Open the connection guide</a></div>
+  </div>
+</section>
 </div>
+</div>
+<div class="popup" id="popup" hidden>
+  <b>Build is a preview</b>
+  <p>Connect your AI to build real things. What you see in this workspace is the mockup and preview surface where that build will land.</p>
+  <button class="ghost" id="popupClose" style="margin-top:10px" type="button">Got it</button>
+</div>
+<script src="/code-writer/understanding.js?v=4"></script>
+<script src="/code-writer/blueprint-builder.js?v=2"></script>
+<script src="/code-writer/productivity-dashboard.js?v=1"></script>
+<script src="/code-writer/engine.js?v=8"></script>
+<script src="/app-maker-original/codewriter-engine.js?v=5"></script>
+<script src="/app-maker-original/code-engine.js?v=44"></script>
+<script src="/kai-local-intelligence.js?v=53"></script>
+<script src="/kai51-local.js?v=166"></script>
+<script src="/kai-capability-bridge.js?v=24"></script>
 <script>
-(()=>{const button=document.getElementById("menu"),nav=document.getElementById("nav");button?.addEventListener("click",()=>{const open=nav.classList.toggle("open");button.setAttribute("aria-expanded",String(open));button.textContent=open?"×":"☰"});nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");button?.setAttribute("aria-expanded","false");if(button)button.textContent="☰"}));})();
+const ITEMS=[['workspace','Workspace'],['ask','Ask AI'],['build','Build & Create'],['games','Game studio'],['search','Search'],['connect','Connect your AIs']];
+const nav=document.getElementById('nav');
+nav.innerHTML=ITEMS.map(([id,l])=>`<button type="button" data-view="${id}">${l}</button>`).join('');
+const rail=document.getElementById('rail'), backdrop=document.getElementById('backdrop');
+document.getElementById('menu').onclick=()=>{rail.classList.add('open');backdrop.classList.add('show')};
+backdrop.onclick=()=>{rail.classList.remove('open');backdrop.classList.remove('show')};
+function show(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));
+  nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.view===id?'page':'false'));
+  const v=document.getElementById('view-'+id);
+  document.getElementById('crumb').textContent=v.dataset.title;
+  document.getElementById('sub').textContent=v.dataset.sub;
+  v.querySelectorAll('iframe[data-src]').forEach(f=>{ if(!f.src) f.src=f.dataset.src; });
+  rail.classList.remove('open'); backdrop.classList.remove('show');
+  document.getElementById('popup').hidden = id!=='build';
+  location.hash=id;
+  if(id==='workspace'||id==='games') requestAnimationFrame(()=>drawGlobes());
+}
+nav.onclick=e=>{const b=e.target.closest('button'); if(b) show(b.dataset.view)};
+document.body.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b) show(b.dataset.go)});
+document.getElementById('popupClose').onclick=()=>document.getElementById('popup').hidden=true;
+
+function globe(canvas){
+  if(!canvas||canvas.dataset.ready) return; canvas.dataset.ready='1';
+  const ctx=canvas.getContext('2d'); let t=0;
+  function frame(){
+    const r=canvas.getBoundingClientRect(); const d=Math.min(2,devicePixelRatio||1);
+    canvas.width=r.width*d; canvas.height=r.height*d; ctx.setTransform(d,0,0,d,0,0);
+    const w=r.width,h=r.height,cx=w/2,cy=h*0.46,R=Math.min(w,h)*0.28; t+=0.008;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='rgba(26,26,26,.28)'; ctx.lineWidth=1;
+    for(let lat=-60;lat<=60;lat+=20){
+      ctx.beginPath();
+      for(let lon=0;lon<=360;lon+=8){
+        const la=lat*Math.PI/180, lo=lon*Math.PI/180+t;
+        const x=cx+R*Math.cos(la)*Math.sin(lo), y=cy+R*Math.sin(la), z=Math.cos(la)*Math.cos(lo);
+        if(z<-0.05) continue; lon===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      } ctx.stroke();
+    }
+    for(let lon=0;lon<180;lon+=20){
+      ctx.beginPath();
+      for(let lat=-90;lat<=90;lat+=6){
+        const la=lat*Math.PI/180, lo=(lon*Math.PI/180)+t;
+        const x=cx+R*Math.cos(la)*Math.sin(lo), y=cy+R*(Math.sin(la)), z=Math.cos(la)*Math.cos(lo);
+        if(z<-0.02) continue; ctx.lineTo(x,y);
+      } ctx.stroke();
+    }
+    ctx.fillStyle='#e4570e';
+    const px=cx+R*0.72*Math.sin(t*1.4), py=cy+R*0.25*Math.cos(t*1.4);
+    ctx.beginPath(); ctx.arc(px,py,4,0,7); ctx.fill();
+    if(canvas.isConnected && canvas.closest('.view')?.classList.contains('active') || canvas.id==='homeGlobe' && document.getElementById('view-workspace').classList.contains('active') || canvas.id==='gameGlobe' && document.getElementById('view-games').classList.contains('active'))
+      requestAnimationFrame(frame);
+    else canvas.dataset.ready='';
+  }
+  requestAnimationFrame(frame);
+}
+function drawGlobes(){ globe(document.getElementById('homeGlobe')); globe(document.getElementById('gameGlobe')); }
+
+const SKEY='haxbro_threads_v2';
+let threads=[]; try{threads=JSON.parse(sessionStorage.getItem(SKEY)||'[]')}catch{threads=[]}
+let active=threads[0]?.id||null, mode='normal', started=false;
+function persist(){sessionStorage.setItem(SKEY,JSON.stringify(threads.slice(0,20)))}
+function cur(){return threads.find(t=>t.id===active)}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&','<':'<','>':'>'}[c]))}
+function render(){
+  const box=document.getElementById('msgs'); const t=cur();
+  document.getElementById('ask').classList.toggle('down', !!(t&&t.messages.length));
+  if(!t||!t.messages.length){box.innerHTML='<div class="center-empty"><h2>Ask HAxBRO.</h2><p class="lede">The composer sits in the aura until the first message, then drops so the conversation can breathe.</p></div>';return}
+  box.innerHTML=t.messages.map(m=>`<article class="bubble ${m.role}"><div class="who">${m.role==='user'?'You':'HAxBRO'}</div><div class="body">${m.html||esc(m.content||'')}</div></article>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+function ensure(){ if(cur()) return; const t={id:crypto.randomUUID(),messages:[]}; threads.unshift(t); active=t.id; }
+const steps=['Thinking','Accessing tools','Writing the response','Invoking the computer'];
+async function think(holder){
+  for(let i=0;i<steps.length;i++){
+    holder.html=`<div class="think"><span class="orb ${i>0?'thick':''}"></span><span>${steps[i]}</span></div>`;
+    render(); await new Promise(r=>setTimeout(r,700));
+  }
+}
+document.getElementById('modes').onclick=e=>{const b=e.target.closest('button'); if(!b)return; mode=b.dataset.mode; document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))};
+const ta=document.getElementById('askInput');
+ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'});
+document.getElementById('askForm').onsubmit=async e=>{
+  e.preventDefault(); const text=ta.value.trim(); if(!text) return; ensure();
+  const t=cur(); t.messages.push({role:'user',content:text}); ta.value=''; ta.style.height='auto';
+  const hold={role:'assistant',content:''}; t.messages.push(hold); render();
+  const history=t.messages.slice(0,-1).slice(-10).map(m=>(m.role==='assistant'?'HAxBRO AI':'USER')+': '+String(m.content||'')).join('\n\n');
+  const routedText=(mode==='work'?'WORK MODE: Focus on completing the requested task. ':mode==='expert'?'EXPERT MODE: Give a rigorous, technically detailed answer. ':'')+
+    (history?'\n\nCONVERSATION SO FAR (preserve context and answer the latest turn):\n'+history:'')+
+    '\n\nCURRENT USER MESSAGE:\n'+text;
+  try{
+    hold.html='<div class="think"><span class="orb"></span><span>Connecting to AlgoChat through the HAxBRO KAI bridge…</span></div>'; render();
+    const response=await fetch('/api/kai/dual-browser-search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:routedText})});
+    const data=await response.json().catch(()=>({}));
+    const answer=String(data?.answerContext?.find(x=>x&&x.response)?.response||data?.engines?.find(x=>x&&x.ok&&x.response)?.response||'').trim();
+    if(!response.ok||!data?.ok||!answer) throw new Error(data?.failures?.[0]?.error||data?.engines?.find(x=>x&&!x.ok)?.error||data?.error||'AlgoChat did not return a verified answer.');
+    hold.content=answer;
+  }catch(error){hold.content='HAxBRO KAI could not reach AlgoChat: '+String(error?.message||error)+'. No random local answer was substituted.';}
+  hold.html=''; persist(); render();
+};
+
+async function makeGame(){
+  const status=document.getElementById('gameStatus'); const prompt=document.getElementById('gPrompt').value.trim();
+  status.textContent='Asking the KAI game bridge for a playable scene…';
+  const instruction='Return ONE complete HTML document only, no markdown fences. Use three.js from https://unpkg.com/three@0.160.0/build/three.min.js. Make a small playable 3D game for this idea: '+prompt;
+  try{
+    const kai=window.HAxBROKai51Bootstrap;
+    if(!kai?.unifiedGenerate) throw new Error('HAxBRO local KAI runtime did not load. Reload the workspace and try again.');
+    const result=await kai.unifiedGenerate(instruction,[],{disableToolAgent:true,searchMode:'normal',onStage:(stage,detail)=>{status.textContent=String(detail||stage||'KAI is generating the game');}});
+    let html=String(result?.response||'');
+    const start=html.indexOf('<');
+    if(start<0){ status.textContent='The model did not return HTML. Nothing was faked.'; return; }
+    document.getElementById('play').hidden=false;
+    document.getElementById('playFrame').srcdoc=html.slice(start);
+    status.textContent='Scene loaded from the model response.';
+  }catch(err){ status.textContent=err.message||'Generation failed.'; }
+}
+document.getElementById('genGame').onclick=makeGame;
+
+document.getElementById('searchForm').onsubmit=async e=>{
+  e.preventDefault(); const q=document.getElementById('q').value.trim(); const box=document.getElementById('results');
+  if(!q) return; box.innerHTML='<p class="note">Searching…</p>';
+  try{
+    const res=await fetch('/api/web-search',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:q,mode:'fast'})});
+    const data=await res.json().catch(()=>({}));
+    const items=data.results||data.sources||data.items||[];
+    if(!res.ok){box.innerHTML=`<p class="err">${esc(data.error||'Search failed')}</p>`;return}
+    if(!items.length){box.innerHTML='<p class="note">No sources returned.</p>';return}
+    box.innerHTML=items.slice(0,8).map(s=>`<article class="result"><a href="${esc(s.url||s.link||'#')}" target="_blank" rel="noopener">${esc(s.title||'Untitled')}</a><p>${esc(String(s.snippet||s.description||s.text||'').slice(0,260))}</p></article>`).join('');
+  }catch{box.innerHTML='<p class="err">Could not reach search.</p>'}
+};
+const hash=(location.hash||'#workspace').slice(1);
+show(ITEMS.some(i=>i[0]===hash)?hash:'workspace');
 </script>
 </body>
 </html>

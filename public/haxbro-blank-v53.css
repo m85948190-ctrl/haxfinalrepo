@@ -1,0 +1,4 @@
+/* HAxBRO blank-front-end staging state. Presentation only: preserve every DOM node, script, route, API and backend integration. */
+html,body{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#000!important}
+body>*{display:none!important;visibility:hidden!important}
+body{background:#000!important}
